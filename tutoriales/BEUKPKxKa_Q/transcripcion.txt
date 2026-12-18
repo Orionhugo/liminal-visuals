@@ -1,0 +1,165 @@
+# TouchDesigner Tutorial: Interactive Particle (Image to Particle)
+# Axi0m · https://www.youtube.com/watch?v=BEUKPKxKa_Q · 10 min
+
+[00:05] In this video, I'll explain how to
+[00:07] In this video, I'll explain how to detect motion from a video and convert
+[00:09] detect motion from a video and convert it into particles using pops.
+[00:12] it into particles using pops. Also, the version I made into a TOX and
+[00:14] Also, the version I made into a TOX and turned into a tool is available on my
+[00:16] turned into a tool is available on my Patreon, so please feel free to use it
+[00:18] Patreon, so please feel free to use it if you're interested.
+[00:21] if you're interested. This project is made up of the following
+[00:23] This project is made up of the following sections.
+[00:24] sections. Optical flow setup.
+[00:30] Particle flow setup.
+[00:32] Particle flow setup. Color lookup and particle instancing.
+[00:36] Color lookup and particle instancing. Rendering and post effects.
+[00:40] On this channel, I also post short
+[00:42] On this channel, I also post short tutorial videos mainly focused on
+[00:44] tutorial videos mainly focused on TouchDesigner. I'd be glad if you
+[00:46] TouchDesigner. I'd be glad if you subscribe to the channel.
+[00:49] subscribe to the channel. Project files and exclusive files are
+[00:51] Project files and exclusive files are also available on Patreon.
+[00:54] also available on Patreon. If you found this tutorial helpful, I
+[00:56] If you found this tutorial helpful, I would greatly appreciate your support
+[00:57] would greatly appreciate your support there.
+[01:02] We're going to add a movie file in top
+[01:04] We're going to add a movie file in top and load any video you like.
+[01:14] Open the palette tab and add optical
+[01:16] Open the palette tab and add optical flow.
+[01:18] flow. This converts the motion vectors of the
+[01:20] This converts the motion vectors of the input video into the red and green
+[01:22] input video into the red and green channels.
+[01:23] channels. This is a simple visualization of the
+[01:25] This is a simple visualization of the concept.
+[01:28] Set the optical flow threshold to any
+[01:31] Set the optical flow threshold to any value you like.
+[01:38] We're going to add a null top and
+[01:40] We're going to add a null top and connect it to the top to POP.
+[01:47] Later, [music] we will use the original
+[01:49] Later, [music] we will use the original video color on the pop particles, so add
+[01:51] video color on the pop particles, so add the text attribute to the top to POP.
+[02:00] &gt;&gt; We're going to add a delete pop, [music]
+[02:02] &gt;&gt; We're going to add a delete pop, [music] enter color zero, and delete the black
+[02:04] enter color zero, and delete the black points.
+[02:22] We're going to add a particle POP, enter
+[02:24] We're going to add a particle POP, enter any value you like for maximum
+[02:26] any value you like for maximum particles.
+[02:28] particles. Reference the maximum particles value to
+[02:30] Reference the maximum particles value to birth rate and divide it by two.
+[02:36] Set life expect, which controls the
+[02:38] Set life expect, which controls the particle lifetime, to one.
+[02:41] particle lifetime, to one. Then set life variance, which randomizes
+[02:43] Then set life variance, which randomizes the timing of particle death, to 0.5.
+[02:46] the timing of particle death, to 0.5. We're going to add a keyboard and chop
+[02:48] We're going to add a keyboard and chop and reference it to initialize and start
+[02:50] and reference it to initialize and start on the particle POP.
+[02:52] on the particle POP. This allows us to reset the feedback
+[02:54] This allows us to reset the feedback when we create the feedback loop by
+[02:56] when we create the feedback loop by pressing one on the keyboard.
+[02:59] pressing one on the keyboard. Move to the attributes tab and enter
+[03:01] Move to the attributes tab and enter color and text color will be used to
+[03:03] color and text color will be used to calculate the force applied to the
+[03:04] calculate the force applied to the particles and text will be used for
+[03:06] particles and text will be used for coloring.
+[03:09] coloring. We're going to add a math mix pop and
+[03:11] We're going to add a math mix pop and rename it flow.
+[03:16] To create a constant value used for
+[03:18] To create a constant value used for calculating the force applied to the
+[03:20] calculating the force applied to the particles, go to the uniforms tab and
+[03:22] particles, go to the uniforms tab and enter flow scale in name.
+[03:27] Move to the combine tab. First, convert
+[03:30] Move to the combine tab. First, convert the color information into X and Y
+[03:32] the color information into X and Y information.
+[03:37] Then multiply it by the particle
+[03:38] Then multiply it by the particle lifetime, so the particle movement
+[03:40] lifetime, so the particle movement becomes smaller as it moves farther away
+[03:43] becomes smaller as it moves farther away from the outline of the image.
+[04:02] &gt;&gt; Also, by multiplying this force by a
+[04:04] &gt;&gt; Also, by multiplying this force by a negative value, the force will spread
+[04:06] negative value, the force will spread outward from the outline of the image.
+[04:21] We're going to add a noise pop and
+[04:23] We're going to add a noise pop and rename it curl.
+[04:25] rename it curl. This adds a small amount of noise to the
+[04:27] This adds a small amount of noise to the force applied to the particles.
+[05:01] Drag and drop curl onto the particle pop
+[05:03] Drag and drop curl onto the particle pop and create a feedback loop.
+[05:15] To make each particle smaller as it
+[05:17] To make each particle smaller as it moves farther away from the outline of
+[05:18] moves farther away from the outline of the image, we're going to add a math mix
+[05:21] the image, we're going to add a math mix pop and rename it part scale.
+[05:28] Subtract part age from the life expect
+[05:30] Subtract part age from the life expect value of the particle POP.
+[05:33] value of the particle POP. This makes the particle size smaller as
+[05:35] This makes the particle size smaller as it gets closer to the end of its
+[05:36] it gets closer to the end of its lifetime.
+[05:53] &gt;&gt; We're going to add a random pop and add
+[05:55] &gt;&gt; We're going to add a random pop and add a small amount of randomness to the
+[05:56] a small amount of randomness to the particle size.
+[06:10] Enter any values you like for value A
+[06:12] Enter any values you like for value A and value B.
+[06:23] Now that we have finished calculating
+[06:25] Now that we have finished calculating the force using the color information,
+[06:27] the force using the color information, we're going to bring back the original
+[06:28] we're going to bring back the original color information from the video. We're
+[06:30] color information from the video. We're going to add a lookup texture pop and a
+[06:32] going to add a lookup texture pop and a select top.
+[06:37] Drag and drop the original video onto
+[06:39] Drag and drop the original video onto the select top.
+[06:45] Then drag and drop the select top onto
+[06:47] Then drag and drop the select top onto the lookup texture POP.
+[07:04] To delete the black particles, we're
+[07:06] To delete the black particles, we're going to add a delete POP enter color
+[07:08] going to add a delete POP enter color zero.
+[07:16] Set value to any value you like and
+[07:18] Set value to any value you like and create a threshold.
+[07:28] We're going to add a circle POP change
+[07:30] We're going to add a circle POP change connectivity to surface. To make the
+[07:32] connectivity to surface. To make the process lighter, set divisions to 16.
+[07:39] To make the particles smaller, set
+[07:41] To make the particles smaller, set uniform scale to 0.0005.
+[07:46] We're going to add a copy POP.
+[07:52] On the template tab, enter the part
+[07:54] On the template tab, enter the part scale attribute we created earlier into
+[07:56] scale attribute we created earlier into template scale.
+[07:58] template scale. Then move to the template attributes
+[07:59] Then move to the template attributes tab, add color, and copy the color
+[08:02] tab, add color, and copy the color information.
+[08:21] To render the particles, we're going to
+[08:23] To render the particles, we're going to add a geometry comp and a camera comp.
+[08:29] Set the camera comp so that the rendered
+[08:30] Set the camera comp so that the rendered view shows the same area as the original
+[08:33] view shows the same area as the original video.
+[08:36] We're going to add a constant MAT and
+[08:38] We're going to add a constant MAT and drag and drop it onto the geometry comp.
+[08:41] drag and drop it onto the geometry comp. We're going to add a render top and
+[08:42] We're going to add a render top and render the scene.
+[08:51] We're going to add a select top and drag
+[08:53] We're going to add a select top and drag and drop the original video onto the
+[08:55] and drop the original video onto the select top.
+[09:07] We're going to add a composite top.
+[09:10] We're going to add a composite top. Change operation to over so that the
+[09:12] Change operation to over so that the particles are placed on top of the
+[09:13] particles are placed on top of the original video.
+[09:15] original video. At this point, make sure the input order
+[09:17] At this point, make sure the input order of the composite top is correct.
+[09:20] of the composite top is correct. Input zero should be the render top and
+[09:22] Input zero should be the render top and input one should be the select top.
+[09:25] input one should be the select top. To draw the trails of the particles,
+[09:27] To draw the trails of the particles, we're going to add a feedback top, a
+[09:29] we're going to add a feedback top, a level top, and a composite [music] top.
+[09:43] &gt;&gt; Drag and drop the composite top onto the
+[09:45] &gt;&gt; Drag and drop the composite top onto the feedback top. Enter any value you like
+[09:48] feedback top. Enter any value you like for opacity on the level top.
+[09:50] for opacity on the level top. Drag and drop the keyboard in chop onto
+[09:52] Drag and drop the keyboard in chop onto reset pulse on the feedback top.
+[10:03] By changing values such as value on the
+[10:05] By changing values such as value on the delete pop, value A and value B on the
+[10:07] delete pop, value A and value B on the random pop, period [music] and amplitude
+[10:10] random pop, period [music] and amplitude on the noise pop named curl, flow scale
+[10:12] on the noise pop named curl, flow scale on the math mix pop named flow, maximum
+[10:15] on the math mix pop named flow, maximum particles on the particle pop, and force
+[10:17] particles on the particle pop, and force and threshold on optical flow, you can
+[10:19] and threshold on optical flow, you can adjust the particle movement however you
+[10:21] adjust the particle movement however you like.
+[10:29] We're going to add a bloom top.

@@ -1,0 +1,234 @@
+# GLSL Slit Scan Effect in TouchDesigner
+# The Interactive & Immersive HQ · https://www.youtube.com/watch?v=e2on3iwVcEo · 12 min
+
+[00:02] [music]
+[00:04] All right, welcome back everyone to the
+[00:06] All right, welcome back everyone to the Interactive Immersive HQ. My name is
+[00:08] Interactive Immersive HQ. My name is Lake Hecman and today we're going to be
+[00:10] Lake Hecman and today we're going to be taking a look at how to achieve this
+[00:12] taking a look at how to achieve this slit scan effect using just a couple
+[00:14] slit scan effect using just a couple lines of GLSL. Now, you'll be able to
+[00:18] lines of GLSL. Now, you'll be able to see with this video what the slit scan
+[00:20] see with this video what the slit scan effect is. I'm sure you're all familiar
+[00:22] effect is. I'm sure you're all familiar with it anyway. Um, but of course we can
+[00:24] with it anyway. Um, but of course we can use any video, including a live webcam
+[00:28] use any video, including a live webcam input, which I think is pretty fun.
+[00:30] input, which I think is pretty fun. You'll see
+[00:34] which is pretty fun. And we're going to
+[00:36] which is pretty fun. And we're going to have some nice parameters to be able to
+[00:40] have some nice parameters to be able to to control the scan. Whoa.
+[00:46] And then we'll also be able to control
+[00:48] And then we'll also be able to control things like how fast it's scanning.
+[00:54] things like how fast it's scanning. Okay. So, that's going to be what we're
+[00:56] Okay. So, that's going to be what we're looking at today. And so, and now let's
+[01:00] looking at today. And so, and now let's jump into things.
+[01:06] As you can see, our network is quite
+[01:09] As you can see, our network is quite simple
+[01:11] simple and
+[01:13] and it's really consists of just a video in
+[01:17] it's really consists of just a video in a fit, a feedback loop with a GLSL in
+[01:20] a fit, a feedback loop with a GLSL in the in the middle and an out.
+[01:23] the in the middle and an out. So, I am going to
+[01:29] get rid of everything here. Why not? So
+[01:32] get rid of everything here. Why not? So now I just have my video device, right?
+[01:34] now I just have my video device, right? And so you can see me. It's great. Uh
+[01:37] And so you can see me. It's great. Uh nothing I like more than myself on the
+[01:40] nothing I like more than myself on the big screen. Uh okay. So first I like to
+[01:44] big screen. Uh okay. So first I like to have a fit. Um in this case maybe it
+[01:48] have a fit. Um in this case maybe it would be smart to have a
+[01:52] would be smart to have a resolution parameter. Um although we
+[01:55] resolution parameter. Um although we could if you wanted actually for this I
+[01:58] could if you wanted actually for this I think it might be better to do this. So,
+[02:00] think it might be better to do this. So, we'll use an in.
+[02:03] we'll use an in. And then I'll use an info chop.
+[02:09] Drag my in on the info chop. And I'll
+[02:13] Drag my in on the info chop. And I'll grab my resolution channels.
+[02:16] grab my resolution channels. And that is what I will use to fit
+[02:23] my texture. And so this way, the reason
+[02:26] my texture. And so this way, the reason that I wanted to do this is uh where are
+[02:30] that I wanted to do this is uh where are we at here? Because then if I come and
+[02:33] we at here? Because then if I come and wire in, okay, a different texture.
+[02:35] wire in, okay, a different texture. Sure. Uh this one's different a
+[02:38] Sure. Uh this one's different a different texture, then our resolution
+[02:40] different texture, then our resolution is going to be automatically updating.
+[02:42] is going to be automatically updating. And since this effect is always really
+[02:44] And since this effect is always really applied as like a post-processing, uh I
+[02:46] applied as like a post-processing, uh I think it makes the most sense to have
+[02:48] think it makes the most sense to have the resolution dynamically update. So we
+[02:51] the resolution dynamically update. So we have that fit. Then we will add
+[02:54] have that fit. Then we will add ourselves a feedback, a GLSL,
+[03:00] ourselves a feedback, a GLSL, a null which gets dropped on the
+[03:02] a null which gets dropped on the feedback and our out. And that's
+[03:05] feedback and our out. And that's everything that we need. So I'm going to
+[03:08] everything that we need. So I'm going to open up my editor here.
+[03:17] Open up my editor here.
+[03:30] And there we go. Okay, great. Uh, so
+[03:33] And there we go. Okay, great. Uh, so first things first, let's just see our
+[03:36] first things first, let's just see our color
+[03:39] [clears throat] and then we'll reset the
+[03:40] [clears throat] and then we'll reset the feedback. And there we go. We've got our
+[03:42] feedback. And there we go. We've got our color, but it's not updating because
+[03:44] color, but it's not updating because obviously this feedback loop is
+[03:49] stuck. Uh, okay. So, slit scan. When I
+[03:52] stuck. Uh, okay. So, slit scan. When I say a slit scan, uh, what do I mean?
+[03:53] say a slit scan, uh, what do I mean? Well, what I really mean is we want to
+[03:56] Well, what I really mean is we want to kind of pull the texture apart if the
+[03:59] kind of pull the texture apart if the pixels are going to be either to the
+[04:01] pixels are going to be either to the left or to the right of wherever our our
+[04:03] left or to the right of wherever our our slit is. And so the idea being uh
+[04:08] slit is. And so the idea being uh originally if you imagine having let's
+[04:11] originally if you imagine having let's say like a piece of cardboard with a
+[04:12] say like a piece of cardboard with a really thin slit cut in the middle of it
+[04:15] really thin slit cut in the middle of it and you could look at your scene
+[04:19] and you could look at your scene slit scanning the scene by just looking
+[04:22] slit scanning the scene by just looking at a very thin element of the scene at a
+[04:25] at a very thin element of the scene at a time and then that got taken into the
+[04:27] time and then that got taken into the digital world by still viewing that one
+[04:31] digital world by still viewing that one little slit of the scene at a time. uh
+[04:33] little slit of the scene at a time. uh but then instead also kind of bleeding
+[04:37] but then instead also kind of bleeding out to the edges. And so it's actually
+[04:40] out to the edges. And so it's actually pretty straightforward. It means that we
+[04:42] pretty straightforward. It means that we need to have a concept of a slit. And so
+[04:46] need to have a concept of a slit. And so I'm going to give myself a vec 2 called
+[04:49] I'm going to give myself a vec 2 called uslit. And the reason for this is
+[04:51] uslit. And the reason for this is because I want a left and a right side.
+[04:54] because I want a left and a right side. I'll make sure to add that to my GLSL
+[04:58] I'll make sure to add that to my GLSL also. And then we'll say like 0 2 and 08
+[05:01] also. And then we'll say like 0 2 and 08 maybe.
+[05:04] maybe. And then I know I'm going to need a uh U
+[05:07] And then I know I'm going to need a uh U scan speed also. And so
+[05:12] scan speed also. And so uniform float U scan speed. There we go.
+[05:17] uniform float U scan speed. There we go. Uh so I have my uniforms. They're all
+[05:18] Uh so I have my uniforms. They're all linked up. And so now I just need to
+[05:20] linked up. And so now I just need to focus on the logic. And so, like I said,
+[05:23] focus on the logic. And so, like I said, what we really want is something that
+[05:26] what we really want is something that says if vuv.s is less than uslit.x,
+[05:35] then what do I want?
+[05:39] then what do I want? Then I want to um if this pixel is to
+[05:45] Then I want to um if this pixel is to the left of our slit, then we want to um
+[05:53] the left of our slit, then we want to um instead look up from the pixel
+[05:57] instead look up from the pixel to the right
+[06:00] to the right and propagate. And so what that means
+[06:05] and propagate. And so what that means is that our color here will be equal to
+[06:10] is that our color here will be equal to and in this case we're going to use the
+[06:11] and in this case we're going to use the texture again
+[06:13] texture again std 2D
+[06:16] std 2D inputs
+[06:18] inputs zero. And here we're going to do a vect
+[06:21] zero. And here we're going to do a vect 2 vuv. s plus
+[06:26] 2 vuv. s plus something uh
+[06:33] vuv.t
+[06:34] vuv.t like this. Okay. Um and then
+[06:39] like this. Okay. Um and then this plus 01 is wrong. So what we need
+[06:43] this plus 01 is wrong. So what we need to do is to find another vec 2 called
+[06:46] to do is to find another vec 2 called texel size and that can be set equal to
+[06:49] texel size and that can be set equal to the built-in uniform utd
+[06:52] the built-in uniform utd output info.res res
+[06:56] output info.res res uh xy
+[07:01] and I can actually just multiply this by
+[07:04] and I can actually just multiply this by my use scan speed.
+[07:09] And so that will give us the basically
+[07:10] And so that will give us the basically like step size. And so instead of having
+[07:14] like step size. And so instead of having a hard-coded then we can add uh just
+[07:18] a hard-coded then we can add uh just tixel size.x.
+[07:22] And now we can start to see our little
+[07:24] And now we can start to see our little slit already working.
+[07:28] slit already working. We need to add the other side.
+[07:31] We need to add the other side. And so we can do that by using just
+[07:33] And so we can do that by using just another easy else if
+[07:38] uh oops sorry that was wrong. Um
+[07:45] uh oops sorry that was wrong. Um there we go.
+[07:47] there we go. else if,
+[07:51] but this time we want it if our x
+[07:54] but this time we want it if our x coordinate is greater than our slit.
+[07:59] coordinate is greater than our slit. Right? So here we're using our 08. And
+[08:02] Right? So here we're using our 08. And then in this case, we're going to want
+[08:03] then in this case, we're going to want to send it the other direction. So we'll
+[08:04] to send it the other direction. So we'll just change this. And then this will be
+[08:07] just change this. And then this will be uh if the pixel is to the right of our
+[08:09] uh if the pixel is to the right of our slit, then we want to instead look up
+[08:11] slit, then we want to instead look up from the pixel to the left in the
+[08:17] from the pixel to the left in the feedback layer and propagate.
+[08:20] feedback layer and propagate. And so now you'll see that our slit is
+[08:22] And so now you'll see that our slit is already working.
+[08:25] And now the last thing that we need to
+[08:29] And now the last thing that we need to do is kind of make it work so that the
+[08:33] do is kind of make it work so that the input here
+[08:35] input here is updating, right? Like I should be
+[08:37] is updating, right? Like I should be able to see my face moving around. And
+[08:39] able to see my face moving around. And so that's actually pretty easy. We can
+[08:41] so that's actually pretty easy. We can define this ve color,
+[08:44] define this ve color, declare it, and then in the very end
+[08:48] declare it, and then in the very end here, we'll use an else statement.
+[08:51] here, we'll use an else statement. And we'll just set our color equal to
+[08:55] And we'll just set our color equal to the actual input, input one,
+[08:59] the actual input, input one, [clears throat]
+[09:00] [clears throat] uh, which will be our fit wire directly
+[09:02] uh, which will be our fit wire directly into the shader. And so now
+[09:07] into the shader. And so now now we have this slit scan effect where
+[09:09] now we have this slit scan effect where the inside center of the image is
+[09:12] the inside center of the image is updating automatically. You can see me.
+[09:14] updating automatically. You can see me. Hello. Hi. Uh and then
+[09:18] Hello. Hi. Uh and then everything on the edges is kind of
+[09:19] everything on the edges is kind of getting scanned outward,
+[09:22] getting scanned outward, right? And so now we can open my
+[09:28] right? And so now we can open my parent parameters. There we go. I'll
+[09:31] parent parameters. There we go. I'll open the parameters to this GLSL. And I
+[09:33] open the parameters to this GLSL. And I do already have the
+[09:36] do already have the parameters defined. So I'm just going to
+[09:38] parameters defined. So I'm just going to wire them up.
+[09:40] wire them up. Slit right, left, and speed.
+[09:44] Slit right, left, and speed. And now this way, if I do that again,
+[09:49] And now this way, if I do that again, make this full screen,
+[09:55] then we can again see how this works.
+[10:00] then we can again see how this works. H.
+[10:02] H. Um, and so I think it's a pretty easy
+[10:06] Um, and so I think it's a pretty easy but also pretty fun effect.
+[10:10] but also pretty fun effect. And we can make it like really tiny or
+[10:12] And we can make it like really tiny or really
+[10:15] really big. Uh, and of course you could do this
+[10:17] big. Uh, and of course you could do this in uh the X and Y, both. Right now I
+[10:21] in uh the X and Y, both. Right now I just have it in X going each direction.
+[10:22] just have it in X going each direction. So there's a lot of different ways that
+[10:24] So there's a lot of different ways that you could take this. Uh, but I wanted to
+[10:28] you could take this. Uh, but I wanted to go through how to set this up in the
+[10:30] go through how to set this up in the most basic sense using the
+[10:33] most basic sense using the GLSL code that I went over with you
+[10:35] GLSL code that I went over with you guys. And so I would say strong
+[10:38] guys. And so I would say strong encouragement for a follow-up exercise
+[10:41] encouragement for a follow-up exercise is to try and implement this in the Y
+[10:42] is to try and implement this in the Y direction on your own and maybe get more
+[10:44] direction on your own and maybe get more creative. What if you could maybe have
+[10:47] creative. What if you could maybe have an orientation that's not either just
+[10:49] an orientation that's not either just straight up or straight left, right? Uh,
+[10:52] straight up or straight left, right? Uh, could you use a noise texture to drive
+[10:54] could you use a noise texture to drive this? And yeah, look forward to seeing
+[10:57] this? And yeah, look forward to seeing what you might come up with. So again,
+[11:00] what you might come up with. So again, this is uh if I go back in and enable my
+[11:04] this is uh if I go back in and enable my input,
+[11:05] input, we can use any input here to slit scan
+[11:08] we can use any input here to slit scan this and of course the video. Uh so
+[11:14] this and of course the video. Uh so that's it for today. Thank you for
+[11:16] that's it for today. Thank you for following along here at the Interactive
+[11:17] following along here at the Interactive Immersive HQ and until next time, happy
+[11:20] Immersive HQ and until next time, happy creating.
+[11:23] Hey folks, thanks for watching. If you
+[11:25] Hey folks, thanks for watching. If you like our YouTube content, I highly
+[11:27] like our YouTube content, I highly recommend you check out the interactive
+[11:28] recommend you check out the interactive and immersive HQ Pro. The HQ Pro is the
+[11:32] and immersive HQ Pro. The HQ Pro is the only comprehensive educational resource
+[11:34] only comprehensive educational resource and community for immersive design,
+[11:36] and community for immersive design, touch designer, and creative tech pros.
+[11:39] touch designer, and creative tech pros. In the HQ Pro trainings, we cover almost
+[11:42] In the HQ Pro trainings, we cover almost any topic you can think of, and we go
+[11:44] any topic you can think of, and we go way more in-depth than we do in our
+[11:46] way more in-depth than we do in our YouTube tutorials. We have a private
+[11:49] YouTube tutorials. We have a private group where Matthew Reagan, myself, and
+[11:51] group where Matthew Reagan, myself, and our other industry veteran and pioneer
+[11:53] our other industry veteran and pioneer teachers answer your questions every
+[11:55] teachers answer your questions every single day. If that sounds cool, click
+[11:58] single day. If that sounds cool, click the link in the description to learn
+[11:59] the link in the description to learn more. And if you enjoyed this video, hit
+[12:02] more. And if you enjoyed this video, hit that like button and don't forget to
+[12:03] that like button and don't forget to subscribe for more free Touch Designer
+[12:06] subscribe for more free Touch Designer and immersive content.

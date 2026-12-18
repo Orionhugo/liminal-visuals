@@ -1,0 +1,815 @@
+# morphing particles and pointclouds in touchdesigner using TOPs :: [TOUCHDESIGNER TUTORIAL]
+# wxll · https://www.youtube.com/watch?v=sE716KGZw0w · 27 min
+
+[00:01] Hi everyone. Today we'll be going over
+[00:02] Hi everyone. Today we'll be going over how I did this effect in TouchDesigner
+[00:05] how I did this effect in TouchDesigner using point clouds and tops.
+[00:08] using point clouds and tops. So here I use MediaPipe to control the
+[00:10] So here I use MediaPipe to control the morphing,
+[00:11] morphing, but for the sake of simplicity, we'll
+[00:13] but for the sake of simplicity, we'll just use our keyboard. So if you hold
+[00:15] just use our keyboard. So if you hold down the one key on your keyboard and
+[00:18] down the one key on your keyboard and release, it will morph in the exact same
+[00:20] release, it will morph in the exact same way as the demo video.
+[00:23] way as the demo video. Um we'll also just use two, but you can
+[00:25] Um we'll also just use two, but you can use as many point clouds as you like and
+[00:27] use as many point clouds as you like and you can use whatever models you like as
+[00:28] you can use whatever models you like as well.
+[00:29] well. So for a quick overview of the project,
+[00:32] So for a quick overview of the project, um we are going to learn how to create
+[00:34] um we are going to learn how to create an [music] instancing network using
+[00:36] an [music] instancing network using positions and color data.
+[00:38] positions and color data. Um we're going to set up a little
+[00:40] Um we're going to set up a little system to
+[00:42] system to control the particles exploding and then
+[00:44] control the particles exploding and then morphing back into place smoothly.
+[00:47] morphing back into place smoothly. Um how to make a quick little um cage
+[00:50] Um how to make a quick little um cage for the particles
+[00:51] for the particles and some really simple post-processing
+[00:53] and some really simple post-processing to create this really cool effect. So
+[00:55] to create this really cool effect. So without further ado, um let's get
+[00:57] without further ado, um let's get started.
+[00:58] started. All right. So the first thing we are
+[01:01] All right. So the first thing we are going to want to do is import our point
+[01:04] going to want to do is import our point cloud file. So hit tab
+[01:06] cloud file. So hit tab and then because we're using tops,
+[01:08] and then because we're using tops, um
+[01:09] um select point file in.
+[01:11] select point file in. And then this way you can add your point
+[01:13] And then this way you can add your point cloud file.
+[01:14] cloud file. It's important to note that if you hit
+[01:17] It's important to note that if you hit red, green, and blue,
+[01:19] red, green, and blue, you'll
+[01:20] you'll have these options, but not all point
+[01:22] have these options, but not all point cloud files have that.
+[01:24] cloud files have that. The general gist is for red, green, and
+[01:26] The general gist is for red, green, and blue, it's probably going to be either
+[01:28] blue, it's probably going to be either XYZ, RGB, [music]
+[01:30] XYZ, RGB, [music] or red, green, blue.
+[01:32] or red, green, blue. Um
+[01:33] Um select one of those for these.
+[01:35] select one of those for these. But for today, I'm just going to
+[01:38] But for today, I'm just going to copy and paste mine in cuz I already
+[01:40] copy and paste mine in cuz I already have them.
+[01:41] have them. So
+[01:43] So yeah, these don't look like the models,
+[01:44] yeah, these don't look like the models, but that's fine.
+[01:46] but that's fine. The first thing we are going to need to
+[01:49] The first thing we are going to need to figure out [music] is
+[01:51] figure out [music] is the sort of number problem.
+[01:53] the sort of number problem. What I mean by that is [music] if you
+[01:56] What I mean by that is [music] if you double click and then press
+[01:58] double click and then press You will see that there are 403
+[02:01] You will see that there are 403 thousand 225 pixels.
+[02:04] thousand 225 pixels. For the second model,
+[02:06] For the second model, there are not that many. There are less.
+[02:10] there are not that many. There are less. So, why does this matter?
+[02:11] So, why does this matter? So, for instancing, we can think of it
+[02:14] So, for instancing, we can think of it like
+[02:15] like particle number one,
+[02:17] particle number one, you know, has sort of its
+[02:19] you know, has sort of its position data and eventually its color
+[02:21] position data and eventually its color data.
+[02:22] data. When we morph them, [music] we need to
+[02:24] When we morph them, [music] we need to give it an instruction of like, "Hey,
+[02:26] give it an instruction of like, "Hey, particle one,
+[02:27] particle one, instead of being here, I want to move
+[02:29] instead of being here, I want to move [music] you to some other location with
+[02:31] [music] you to some other location with some other color."
+[02:33] some other color." And that's fine.
+[02:35] And that's fine. However,
+[02:36] However, as soon as we get to particle
+[02:40] as soon as we get to particle 239,122,
+[02:43] you know, this this doesn't exist.
+[02:45] you know, this this doesn't exist. So, this particle from the first model
+[02:48] So, this particle from the first model will try morphing into something that
+[02:49] will try morphing into something that does not exist.
+[02:51] does not exist. And then you will not be able to do the
+[02:52] And then you will not be able to do the effect.
+[02:54] effect. So, the main problem
+[02:55] So, the main problem we need to solve is how to make
+[02:57] we need to solve is how to make them the same size.
+[03:00] them the same size. This way, no matter what
+[03:02] This way, no matter what point cloud file you use, whether it's
+[03:03] point cloud file you use, whether it's too big or too small,
+[03:05] too big or too small, it will have the exact same amount of
+[03:06] it will have the exact same amount of points, and we can then do this effect
+[03:08] points, and we can then do this effect for however many point clouds we want.
+[03:11] for however many point clouds we want. So, let's first start with handling the
+[03:13] So, let's first start with handling the position data.
+[03:15] position data. So, first we are going to want to add a
+[03:18] So, first we are going to want to add a point transform.
+[03:20] point transform. This will allow us to, for example,
+[03:22] This will allow us to, for example, change the scale of all the points later
+[03:24] change the scale of all the points later on.
+[03:25] on. This isn't important now, but we'll get
+[03:27] This isn't important now, but we'll get back into it in a bit.
+[03:29] back into it in a bit. So,
+[03:31] So, one way we can solve the number issue is
+[03:34] one way we can solve the number issue is using two fit tops.
+[03:36] using two fit tops. So, if we drag and then hit tab, and
+[03:39] So, if we drag and then hit tab, and then fit,
+[03:41] then fit, what we can do is go to common,
+[03:43] what we can do is go to common, and we can set the output resolution to
+[03:46] and we can set the output resolution to two times.
+[03:48] two times. What this does is um it increases the
+[03:51] What this does is um it increases the resolution by two times. But, what's
+[03:53] resolution by two times. But, what's important is that if you double click,
+[03:55] important is that if you double click, you'll see that there are now over a
+[03:57] you'll see that there are now over a million
+[03:58] million particles. Way over a million.
+[04:01] particles. Way over a million. So,
+[04:02] So, we have a lot of particles.
+[04:04] we have a lot of particles. Um, but, you know, if we go to fit
+[04:06] Um, but, you know, if we go to fit again,
+[04:08] again, and we hit common,
+[04:10] and we hit common, we can then do output resolution to
+[04:12] we can then do output resolution to limit resolution.
+[04:14] limit resolution. And then, I like using 800 by 800, but
+[04:17] And then, I like using 800 by 800, but you might need to do less if your
+[04:20] you might need to do less if your computer can handle it, and you can do
+[04:22] computer can handle it, and you can do more if your computer can.
+[04:24] more if your computer can. By doing this, now we have 640,000.
+[04:30] By doing this, now we have 640,000. So,
+[04:31] So, this might not seem important, but now
+[04:33] this might not seem important, but now if we copy and paste all of these, and
+[04:35] if we copy and paste all of these, and do like copy, paste,
+[04:38] do like copy, paste, and make our second point cloud the
+[04:40] and make our second point cloud the input,
+[04:42] input, if we look at the fit
+[04:44] if we look at the fit for,
+[04:45] for, it also has 640,000.
+[04:49] it also has 640,000. So, this way sort of standardizes
+[04:51] So, this way sort of standardizes standardizes,
+[04:53] standardizes, um,
+[04:54] um, how many points [music] there are. So,
+[04:55] how many points [music] there are. So, they are all consistent. So, that's
+[04:56] they are all consistent. So, that's great.
+[04:57] great. So, the last thing we want to do is for
+[04:59] So, the last thing we want to do is for fit one,
+[05:01] fit one, for input smoothness and viewer
+[05:02] for input smoothness and viewer smoothness, select nearest pixel.
+[05:07] smoothness, select nearest pixel. And we want to do the same [music] for
+[05:09] And we want to do the same [music] for the other fit.
+[05:10] the other fit. And then, we want to do it for these two
+[05:12] And then, we want to do it for these two as well.
+[05:15] Great.
+[05:16] Great. And that just helps with the particles
+[05:18] And that just helps with the particles looking really crisp later on when we
+[05:20] looking really crisp later on when we render it.
+[05:21] render it. So, now we have all of our [music]
+[05:24] So, now we have all of our [music] position data sorted out. So, now let's
+[05:27] position data sorted out. So, now let's handle color.
+[05:28] handle color. So, what we are going to want to do is
+[05:30] So, what we are going to want to do is hit tab, and then do point file select,
+[05:33] hit tab, and then do point file select, and drag our point cloud
+[05:35] and drag our point cloud right over it.
+[05:37] right over it. So,
+[05:38] So, now it's referencing it.
+[05:40] now it's referencing it. You can see.
+[05:43] You can see. And then, same thing. Um,
+[05:45] And then, same thing. Um, click, and then do
+[05:46] click, and then do red,
+[05:48] red, green,
+[05:49] green, and blue.
+[05:52] and blue. Great. So, now
+[05:54] Great. So, now something is going on. They're
+[05:55] something is going on. They're different.
+[05:57] different. So, we need to make this into color. And
+[06:00] So, we need to make this into color. And the way you do that is attach a math
+[06:02] the way you do that is attach a math and then you divide by 127.
+[06:09] And then, if you do it correctly, it
+[06:11] And then, if you do it correctly, it should be red.
+[06:13] should be red. There you go.
+[06:13] There you go. And I can explain why this is
+[06:16] And I can explain why this is in another video, but it has something
+[06:19] in another video, but it has something to do with
+[06:20] to do with how color values are stored, and they're
+[06:23] how color values are stored, and they're not between values zero and one.
+[06:25] not between values zero and one. So, you can do the same thing with the
+[06:27] So, you can do the same thing with the fit trick.
+[06:28] fit trick. Select both of these.
+[06:31] Select both of these. Now,
+[06:32] Now, command C, command V, or copy and paste.
+[06:35] command C, command V, or copy and paste. And then,
+[06:36] And then, we should see 640,000
+[06:39] we should see 640,000 pixels.
+[06:42] And that we do.
+[06:43] And that we do. So, we do the same thing.
+[06:45] So, we do the same thing. Um
+[06:46] Um so, just copy and paste this entire
+[06:47] so, just copy and paste this entire network.
+[06:50] network. And then, drag your second point cloud
+[06:52] And then, drag your second point cloud to it.
+[06:53] to it. And then, great. Once again, we should
+[06:55] And then, great. Once again, we should see 640,000.
+[06:58] And that we do.
+[07:00] And that we do. So,
+[07:02] So, now
+[07:03] now we can set up for our switch system.
+[07:07] we can set up for our switch system. So,
+[07:08] So, go to switch
+[07:11] go to switch in tops. And then, [music] we need to
+[07:13] in tops. And then, [music] we need to connect the position
+[07:15] connect the position nodes to switch, and then do one again
+[07:18] nodes to switch, and then do one again for color.
+[07:19] for color. So, what you can do, if you're really
+[07:21] So, what you can do, if you're really organized, is say, for example, like
+[07:23] organized, is say, for example, like position, drag in, and then
+[07:26] position, drag in, and then color, drag in.
+[07:29] color, drag in. And then, sim- similarly, position
+[07:32] And then, sim- similarly, position butterfly,
+[07:35] butterfly, color
+[07:36] color butterfly.
+[07:37] butterfly. And these naming conventions are
+[07:40] And these naming conventions are completely arbitrary.
+[07:42] completely arbitrary. They be whatever you want. So, when
+[07:45] They be whatever you want. So, when people tell you to, you know, type POS
+[07:48] people tell you to, you know, type POS COL, it has nothing to do with syntax,
+[07:51] COL, it has nothing to do with syntax, at least for now.
+[07:52] at least for now. Um it's just for your own
+[07:54] Um it's just for your own discretion and whatever helps you
+[07:56] discretion and whatever helps you understand it.
+[07:57] understand it. So, if you wanted [music] to, you could
+[07:58] So, if you wanted [music] to, you could say for example, like I don't know,
+[08:00] say for example, like I don't know, position
+[08:02] position drag.
+[08:04] drag. That works, too.
+[08:05] That works, too. But, this is just a really
+[08:07] But, this is just a really clean and simple way of doing it.
+[08:09] clean and simple way of doing it. So, now we're going to want to
+[08:11] So, now we're going to want to attach both of our position nodes into
+[08:13] attach both of our position nodes into switch.
+[08:14] switch. Both of our color nodes into
+[08:16] Both of our color nodes into color switch.
+[08:18] color switch. So, now we can see in the switch one if
+[08:20] So, now we can see in the switch one if we press P,
+[08:22] we press P, that we have two inputs, one for the
+[08:24] that we have two inputs, one for the dragon and one for the butterfly, and
+[08:26] dragon and one for the butterfly, and for color, same thing.
+[08:28] for color, same thing. Important, um
+[08:30] Important, um for both of them,
+[08:32] for both of them, we want to blend between inputs.
+[08:35] we want to blend between inputs. This is because, for example, if you
+[08:38] This is because, for example, if you have values between zero and one, um so,
+[08:41] have values between zero and one, um so, you know, let's say you want to morph
+[08:42] you know, let's say you want to morph the dragon, you know, something halfway
+[08:44] the dragon, you know, something halfway between [music] the dragon and the
+[08:45] between [music] the dragon and the butterfly, um if you do blend between
+[08:47] butterfly, um if you do blend between inputs, it will allow you to have a sort
+[08:49] inputs, it will allow you to have a sort of blend, and that's what gives you that
+[08:51] of blend, and that's what gives you that really clean morphing effect, where
+[08:54] really clean morphing effect, where everything switches at the same time.
+[08:56] everything switches at the same time. Great.
+[08:57] Great. &gt;&gt; [music]
+[08:57] &gt;&gt; [music] &gt;&gt; And then we can sort of
+[08:59] &gt;&gt; And then we can sort of really neatly tie this up by adding a
+[09:01] really neatly tie this up by adding a null.
+[09:04] When I first used TouchDesigner, [music]
+[09:06] When I first used TouchDesigner, [music] I didn't really understand why people
+[09:07] I didn't really understand why people use nulls,
+[09:09] use nulls, but
+[09:11] but an analogy is that you can treat them
+[09:12] an analogy is that you can treat them [music] like periods in sentences.
+[09:15] [music] like periods in sentences. So, when you're writing an essay,
+[09:17] So, when you're writing an essay, you know, you don't have to use periods,
+[09:19] you know, you don't have to use periods, but it allows you to discern when you
+[09:22] but it allows you to discern when you finish an idea [music] and when you're
+[09:23] finish an idea [music] and when you're starting the next one.
+[09:25] starting the next one. And that's what we're doing.
+[09:27] And that's what we're doing. We have finished creating our system for
+[09:30] We have finished creating our system for position data and color data, so we add
+[09:32] position data and color data, so we add a null.
+[09:33] a null. And we can name it
+[09:35] And we can name it position data and color. So, that way,
+[09:37] position data and color. So, that way, if we make edits in our sentence or
+[09:39] if we make edits in our sentence or thoughts,
+[09:41] thoughts, then it will remain unaffected. But, at
+[09:44] then it will remain unaffected. But, at least we know that's where it ends.
+[09:46] least we know that's where it ends. So, we'll come back to this in a bit.
+[09:48] So, we'll come back to this in a bit. But, just so we can sort of see what's
+[09:50] But, just so we can sort of see what's going on, we can start setting up a
+[09:53] going on, we can start setting up a really simple
+[09:54] really simple render setup. So, hit a tab.
+[09:58] render setup. So, hit a tab. Go to comp, geometry.
+[10:00] Go to comp, geometry. Then we see this torus. Um let's get rid
+[10:03] Then we see this torus. Um let's get rid of that. So, double click.
+[10:05] of that. So, double click. Delete that.
+[10:06] Delete that. Hit tab. Go to sop, then add
+[10:10] Hit tab. Go to sop, then add and then P, and then add points.
+[10:13] and then P, and then add points. So, this will
+[10:15] So, this will make it such that when we instance, we
+[10:17] make it such that when we instance, we can add points. And then we need to
+[10:19] can add points. And then we need to convert that.
+[10:21] convert that. Convert and then it should be from
+[10:27] Convert and then it should be from from type convert to particles per
+[10:30] from type convert to particles per point.
+[10:31] point. And then particle type render [music]
+[10:33] And then particle type render [music] has points sprites.
+[10:35] has points sprites. And then we want to see it in both the
+[10:37] And then we want to see it in both the render and the
+[10:39] render and the geo comp. So,
+[10:41] geo comp. So, purple render, blue for display.
+[10:45] purple render, blue for display. Great. So, it looks like nothing has
+[10:47] Great. So, it looks like nothing has happened, which is expected. So, now
+[10:50] happened, which is expected. So, now let's add a camera. Go to comp,
+[10:53] let's add a camera. Go to comp, then camera,
+[10:55] then camera, light,
+[10:57] light, and then a render.
+[10:59] and then a render. So, then go to top,
+[11:01] So, then go to top, render,
+[11:02] render, and we still see nothing, which is
+[11:04] and we still see nothing, which is expected.
+[11:05] expected. So, now we are going to want to instance
+[11:08] So, now we are going to want to instance our
+[11:09] our lovely data that we prepared.
+[11:12] lovely data that we prepared. So, one way [music] we can think of
+[11:13] So, one way [music] we can think of instancing is that,
+[11:16] instancing is that, believe it or not,
+[11:17] believe it or not, each pixel [music] on their color
+[11:19] each pixel [music] on their color represents a
+[11:21] represents a coordinate in this sort of
+[11:24] coordinate in this sort of three-dimensional [music] space.
+[11:25] three-dimensional [music] space. Um I will get to that in another video.
+[11:27] Um I will get to that in another video. But,
+[11:29] But, you know, each pixel has its own
+[11:31] you know, each pixel has its own coordinate and geographical position
+[11:33] coordinate and geographical position baked into it through the color.
+[11:35] baked into it through the color. Um same thing for the actual color. So,
+[11:38] Um same thing for the actual color. So, this is the actual color that we'll
+[11:38] this is the actual color that we'll show.
+[11:40] show. Instead of me manually telling
+[11:42] Instead of me manually telling TouchDesigner, "Hey, I want you to put
+[11:44] TouchDesigner, "Hey, I want you to put particle two
+[11:45] particle two at, you know, this XYZ coordinate."
+[11:48] at, you know, this XYZ coordinate." We can just reference this and reference
+[11:49] We can just reference this and reference this
+[11:51] this um really simply.
+[11:53] um really simply. So, we can do so by going to geo1, go to
+[11:55] So, we can do so by going to geo1, go to instance, turn instancing on.
+[11:59] instance, turn instancing on. And then translate op is sort of like
+[12:00] And then translate op is sort of like the XYZ positions, so it's sort of like
+[12:03] the XYZ positions, so it's sort of like your coordinates.
+[12:04] your coordinates. So, we are going to want to take our
+[12:06] So, we are going to want to take our position top, drag it into translate op.
+[12:09] position top, drag it into translate op. And then for translate XYZ
+[12:11] And then for translate XYZ R
+[12:12] R G
+[12:14] G B.
+[12:15] B. Now we can see
+[12:16] Now we can see we have something. And I guess it turns
+[12:19] we have something. And I guess it turns out when I was making these models,
+[12:20] out when I was making these models, [music]
+[12:21] [music] um
+[12:22] um I didn't take away the
+[12:24] I didn't take away the bug one.
+[12:25] bug one. So, you can enjoy, too. But at least we
+[12:27] So, you can enjoy, too. But at least we can see our dragon.
+[12:29] can see our dragon. Great.
+[12:30] Great. And then to add color, we go to second
+[12:32] And then to add color, we go to second tab, instance [music] two. Go to the
+[12:34] tab, instance [music] two. Go to the color mode.
+[12:36] color mode. And drag the color top.
+[12:38] And drag the color top. And once again, R
+[12:40] And once again, R G
+[12:42] G and B.
+[12:43] and B. And we can see we have a red dragon.
+[12:46] And we can see we have a red dragon. Cool. So, now we can adjust the sizes of
+[12:50] Cool. So, now we can adjust the sizes of these points using material.
+[12:53] these points using material. So, hit tab.
+[12:54] So, hit tab. Go to mat.
+[12:56] Go to mat. And then point sprite.
+[12:58] And then point sprite. And then drag it onto
+[12:59] And then drag it onto &gt;&gt; [music]
+[12:59] &gt;&gt; [music] &gt;&gt; the geo.
+[13:00] &gt;&gt; the geo. And
+[13:01] And select the material.
+[13:03] select the material. Great.
+[13:03] Great. So, if you go to point sprite,
+[13:06] So, if you go to point sprite, to change the size [music] of these
+[13:07] to change the size [music] of these particles, we can change it here. So,
+[13:10] particles, we can change it here. So, you want it bigger, you just drag it up.
+[13:12] you want it bigger, you just drag it up. You want it smaller, you just drag it
+[13:15] You want it smaller, you just drag it down.
+[13:16] down. And great. I think 0.7
+[13:19] And great. I think 0.7 looks pretty cool.
+[13:21] looks pretty cool. So, it gives that, you know, what it is,
+[13:23] So, it gives that, you know, what it is, [music] but when it morphs, it's pretty
+[13:25] [music] but when it morphs, it's pretty obvious.
+[13:26] obvious. So, great.
+[13:28] So, great. Now we have that.
+[13:29] Now we have that. So, we now [music] need to switch
+[13:31] So, we now [music] need to switch between
+[13:33] between each one really cleanly. So, now we will
+[13:36] each one really cleanly. So, now we will create [music] our
+[13:38] create [music] our chop set up.
+[13:39] chop set up. So, we can
+[13:41] So, we can do things like switch between them,
+[13:43] do things like switch between them, explode the particles, and all that. So,
+[13:45] explode the particles, and all that. So, um here's how we do it.
+[13:47] um here's how we do it. So,
+[13:49] So, the first thing we're going to want to
+[13:49] the first thing we're going to want to do is
+[13:52] do is use chops. So, go to tab
+[13:55] use chops. So, go to tab chop
+[13:56] chop and then keyboard in.
+[13:59] and then keyboard in. So, for keyboard in,
+[14:02] So, for keyboard in, if we select it to [music] one, we hit
+[14:04] if we select it to [music] one, we hit the number one key,
+[14:06] the number one key, let go, and it works.
+[14:08] let go, and it works. We can set this to any number, so five
+[14:10] We can set this to any number, so five as well works.
+[14:12] as well works. You can even set it to letters.
+[14:14] You can even set it to letters. But for this video, let us stick to one.
+[14:17] But for this video, let us stick to one. So,
+[14:18] So, when
+[14:20] when it's morphing, there are a couple of
+[14:22] it's morphing, there are a couple of things going on.
+[14:23] things going on. So, first the
+[14:25] So, first the particle explode
+[14:27] particle explode um while still being a dragon or the
+[14:29] um while still being a dragon or the first model.
+[14:32] first model. After you release the keyboard,
+[14:34] After you release the keyboard, it
+[14:35] it will
+[14:36] will switch all the coordinates,
+[14:38] switch all the coordinates, get rid of the
+[14:40] get rid of the explosion, and then cleanly morph into
+[14:43] explosion, and then cleanly morph into the second model. So, we need to sort of
+[14:46] the second model. So, we need to sort of account for that
+[14:47] account for that delay or sort of those like chain of
+[14:49] delay or sort of those like chain of events.
+[14:51] events. So, the first thing we'll do is set it
+[14:53] So, the first thing we'll do is set it so that when we hit one,
+[14:55] so that when we hit one, we have some number that will act as how
+[14:58] we have some number that will act as how much the particles split.
+[15:01] much the particles split. So, to do that, we can first use a map.
+[15:06] So, to do that, we can first use a map. So, map, go to range,
+[15:09] So, map, go to range, and then we can set the from range and
+[15:10] and then we can set the from range and the
+[15:11] the &gt;&gt; [music]
+[15:11] &gt;&gt; [music] &gt;&gt; two range to values we want to use.
+[15:15] &gt;&gt; two range to values we want to use. So, what this does is for the from
+[15:17] So, what this does is for the from range, it says, "Okay, from my input,
+[15:21] range, it says, "Okay, from my input, this is [music] the range of values and
+[15:24] this is [music] the range of values and I want to scale those values to this new
+[15:27] I want to scale those values to this new range. So, if we hit one, the new max,
+[15:30] range. So, if we hit one, the new max, instead of one, should be
+[15:32] instead of one, should be Now, the max is 0.37. So, we hit one,
+[15:35] Now, the max is 0.37. So, we hit one, we have that.
+[15:37] we have that. Um [music] and what I mean by scale down
+[15:39] Um [music] and what I mean by scale down is, for example, this part you don't
+[15:41] is, for example, this part you don't have to follow,
+[15:43] have to follow, but
+[15:46] let's say we have it, right? [music] So,
+[15:47] let's say we have it, right? [music] So, now when we click it, we get the value
+[15:49] now when we click it, we get the value 0.5.
+[15:51] 0.5. Instead of the value being half of one,
+[15:54] Instead of the value being half of one, it should now be half of 0.37.
+[15:56] it should now be half of 0.37. Um and if we hold one,
+[15:58] Um and if we hold one, we can see that work.
+[16:00] we can see that work. So, that's what I mean by it scaled the
+[16:02] So, that's what I mean by it scaled the values down.
+[16:04] values down. Great.
+[16:04] Great. &gt;&gt; [music]
+[16:04] &gt;&gt; [music] &gt;&gt; So, instead of just it being like, okay,
+[16:08] &gt;&gt; So, instead of just it being like, okay, I hold the keyboard, it's immediately
+[16:10] I hold the keyboard, it's immediately that value, we want a sort of gradient,
+[16:12] that value, we want a sort of gradient, so it [music] happens smoothly.
+[16:14] so it [music] happens smoothly. So, what we can do is use lag.
+[16:17] So, what we can do is use lag. And if you want smoother animations for
+[16:18] And if you want smoother animations for anything, this is your go-to.
+[16:22] anything, this is your go-to. So,
+[16:23] So, now if we hold one,
+[16:24] now if we hold one, the value changes really smoothly.
+[16:28] the value changes really smoothly. So, we'll see here that now there are
+[16:29] So, we'll see here that now there are also two values. So, what do they mean?
+[16:32] also two values. So, what do they mean? The first one means the lag, or how long
+[16:34] The first one means the lag, or how long it takes to get to the value when values
+[16:37] it takes to get to the value when values increase,
+[16:38] increase, and the second one for when it
+[16:39] and the second one for when it decreases.
+[16:40] decreases. So, to make this really exaggerated,
+[16:43] So, to make this really exaggerated, let's set this to 5 and 1 and 0.1.
+[16:46] let's set this to 5 and 1 and 0.1. So, what this means is that
+[16:49] So, what this means is that it will take 5 seconds for
+[16:51] it will take 5 seconds for it going
+[16:53] it going from 0 to 0.37.
+[16:56] from 0 to 0.37. And to go back down to zero is super
+[16:58] And to go back down to zero is super quick. So, if I hold one, it'll take a
+[17:00] quick. So, if I hold one, it'll take a while to get to max value, and when I
+[17:01] while to get to max value, and when I let go, it's really quick. So, hold one.
+[17:04] let go, it's really quick. So, hold one. As you can see, it's taking its sweet
+[17:06] As you can see, it's taking its sweet time getting to 0.37, but if you let go,
+[17:08] time getting to 0.37, but if you let go, it's gone immediately.
+[17:10] it's gone immediately. So, it's subtle, but it's important
+[17:13] So, it's subtle, but it's important because for the animation visual, you
+[17:15] because for the animation visual, you want a really slow
+[17:16] want a really slow expansion, but a really quick morph.
+[17:19] expansion, but a really quick morph. So, what we can do is
+[17:21] So, what we can do is play around with it, but I liked 0.7 and
+[17:24] play around with it, but I liked 0.7 and 0.2.
+[17:28] Or rather,
+[17:29] Or rather, 0.5.
+[17:30] 0.5. Great.
+[17:31] Great. And once again, we can sort of like add
+[17:33] And once again, we can sort of like add a period to
+[17:35] a period to our plot and add a null.
+[17:38] our plot and add a null. So, now we know that this is the
+[17:39] So, now we know that this is the amplitude.
+[17:41] amplitude. And once again, this is a generic naming
+[17:43] And once again, this is a generic naming convention. You can name this whatever
+[17:44] convention. You can name this whatever you want. You can leave it at null one,
+[17:47] you want. You can leave it at null one, but this just makes it such that we
+[17:49] but this just makes it such that we know, okay, this value is for the
+[17:51] know, okay, this value is for the amplitude.
+[17:53] amplitude. Great.
+[17:54] Great. The second thing we need to do is now
+[17:55] The second thing we need to do is now add a count.
+[17:56] add a count. So,
+[17:57] So, we need to know that
+[17:59] we need to know that when you let go of it, it will start
+[18:02] when you let go of it, it will start morphing into the [music] next and blend
+[18:03] morphing into the [music] next and blend into the second input. So, we need a way
+[18:06] into the second input. So, we need a way to figure out
+[18:08] to figure out as this value decreases, it will count
+[18:10] as this value decreases, it will count up one.
+[18:12] up one. So,
+[18:13] So, first we do a lag for a really smooth
+[18:16] first we do a lag for a really smooth values.
+[18:17] values. Once again,
+[18:19] Once again, 0.5
+[18:21] 0.5 to 0.2.
+[18:23] to 0.2. And to do the count part, we use a count
+[18:26] And to do the count part, we use a count chop.
+[18:27] chop. So, count.
+[18:28] So, count. And then,
+[18:31] And then, we need it to trigger on decreasing
+[18:33] we need it to trigger on decreasing values.
+[18:35] values. So,
+[18:37] So, set to 0.7. So, this means that
+[18:40] set to 0.7. So, this means that when the value goes from, you know, one
+[18:42] when the value goes from, you know, one to zero, right, decreasing values, when
+[18:45] to zero, right, decreasing values, when it gets below 0.7, it will count up. So,
+[18:48] it gets below 0.7, it will count up. So, we hit one,
+[18:49] we hit one, we release,
+[18:51] we release, it counts to one.
+[18:53] it counts to one. Great.
+[18:54] Great. Now, we only have two inputs. So, what
+[18:56] Now, we only have two inputs. So, what happens if we do it again?
+[18:59] happens if we do it again? Now, we are at zero, one, and two. So,
+[19:02] Now, we are at zero, one, and two. So, that's not good.
+[19:04] that's not good. So, we need to clamp these values. So,
+[19:05] So, we need to clamp these values. So, go to count,
+[19:06] go to count, limit,
+[19:08] limit, loop min and max, and then we can do it
+[19:10] loop min and max, and then we can do it to one.
+[19:12] to one. or something.
+[19:14] or something. So now, if we hold one,
+[19:16] So now, if we hold one, do it again, but it will go back to the
+[19:18] do it again, but it will go back to the first input, zero.
+[19:21] first input, zero. And we just change this value for
+[19:22] And we just change this value for however many point clouds we have. So if
+[19:24] however many point clouds we have. So if we have three point [music]
+[19:25] we have three point [music] point clouds,
+[19:27] point clouds, so if we have three point clouds,
+[19:30] so if we have three point clouds, it'll be two.
+[19:32] it'll be two. So go
+[19:34] So go first input, the second input, the third
+[19:36] first input, the second input, the third input, back to the first input.
+[19:37] input, back to the first input. &gt;&gt; [music]
+[19:39] &gt;&gt; [music] &gt;&gt; Great.
+[19:40] &gt;&gt; Great. And then,
+[19:41] And then, once again, just to make it a little
+[19:42] once again, just to make it a little smoother, we add another lag. Keep at
+[19:44] smoother, we add another lag. Keep at these values, and then we add a null.
+[19:48] these values, and then we add a null. And then what we can do is we can name
+[19:50] And then what we can do is we can name this one index, but once again, these
+[19:53] this one index, but once again, these can be named whatever you want or
+[19:56] can be named whatever you want or however it best helps you keep track and
+[19:59] however it best helps you keep track and understand what everything is doing.
+[20:01] understand what everything is doing. So now, [music] if we wire them up, so
+[20:02] So now, [music] if we wire them up, so go back to the switch,
+[20:04] go back to the switch, for index,
+[20:06] for index, you click on this little star icon,
+[20:10] you click on this little star icon, then drag it into index.
+[20:13] then drag it into index. You'll see it turns blue and is an
+[20:14] You'll see it turns blue and is an arrow, which means it's being
+[20:15] arrow, which means it's being referenced. Then similarly, we drag it.
+[20:20] referenced. Then similarly, we drag it. Great. So now, if we hold one,
+[20:23] Great. So now, if we hold one, it should switch really cleanly.
+[20:25] it should switch really cleanly. Let's see if I got that.
+[20:26] Let's see if I got that. It does.
+[20:29] It does. Great. So now, we need the particles to
+[20:31] Great. So now, we need the particles to explode. Um
+[20:33] explode. Um so,
+[20:34] so, here's how we do that.
+[20:36] here's how we do that. So, we're going to go back to
+[20:38] So, we're going to go back to &gt;&gt; [music]
+[20:38] &gt;&gt; [music] &gt;&gt; our position
+[20:40] &gt;&gt; our position network, and we're going to add a couple
+[20:42] network, and we're going to add a couple of things. And that's why it's really
+[20:44] of things. And that's why it's really nice to add this dot,
+[20:46] nice to add this dot, or not dot,
+[20:48] or not dot, this null that acts like a period,
+[20:50] this null that acts like a period, because now we can edit it again.
+[20:52] because now we can edit it again. And we are going to add noise.
+[20:55] And we are going to add noise. So, from the switch, drag
+[20:59] So, from the switch, drag that tab, and then hit noise.
+[21:01] that tab, and then hit noise. And then we see a bunch of things
+[21:02] And then we see a bunch of things happening.
+[21:04] happening. Once again, I can to into it in another
+[21:06] Once again, I can to into it in another video, [music]
+[21:07] video, [music] but pretty much
+[21:09] but pretty much whenever these colors are different, it
+[21:11] whenever these colors are different, it means the geographical [music]
+[21:12] means the geographical [music] position of each
+[21:14] position of each particle is different.
+[21:16] particle is different. So, if we hook it up,
+[21:19] So, if we hook it up, we're going to get something that does
+[21:20] we're going to get something that does not look like a butterfly, which is
+[21:22] not look like a butterfly, which is good.
+[21:23] good. And we control it.
+[21:25] And we control it. So, I'll do that.
+[21:27] So, I'll do that. And eventually, we are going to add this
+[21:29] And eventually, we are going to add this noise back to our original
+[21:33] noise back to our original position. So, we think of it as we are
+[21:35] position. So, we think of it as we are adding
+[21:36] adding distortion to our original position
+[21:39] distortion to our original position data.
+[21:40] data. So, the first thing we're going to want
+[21:41] So, the first thing we're going to want to do is hit P, pull up the menu,
+[21:45] to do is hit P, pull up the menu, output, set it to only noise.
+[21:48] output, set it to only noise. Um great. And then, for these values, we
+[21:52] Um great. And then, for these values, we can make it anything we want. So, please
+[21:54] can make it anything we want. So, please experiment, but these are the ones that
+[21:56] experiment, but these are the ones that I used
+[21:58] I used for the project.
+[22:02] Yeah. And then, monochrome off.
+[22:05] Yeah. And then, monochrome off. And then, put the second one as well.
+[22:07] And then, put the second one as well. And this makes it such that they're more
+[22:09] And this makes it such that they're more like lines.
+[22:11] like lines. Um
+[22:12] Um great. So, we can kind of see it's
+[22:14] great. So, we can kind of see it's working. But, how do we make it if I hit
+[22:16] working. But, how do we make it if I hit one,
+[22:17] one, go,
+[22:18] go, you know, so that no noise kind of noise
+[22:21] you know, so that no noise kind of noise is going on.
+[22:22] is going on. Um we're going to want to look at
+[22:23] Um we're going to want to look at amplitude.
+[22:24] amplitude. So,
+[22:26] So, going back to our chop network, go to
+[22:28] going back to our chop network, go to amp,
+[22:30] amp, make it active, drag it to amplitude
+[22:33] make it active, drag it to amplitude chop reference,
+[22:34] chop reference, and great. Now, we see our particle if
+[22:37] and great. Now, we see our particle if we hold one,
+[22:38] we hold one, we'll see that the amplitude will change
+[22:40] we'll see that the amplitude will change as well.
+[22:41] as well. Right. So, it's the first part of the
+[22:44] Right. So, it's the first part of the chop setup.
+[22:45] chop setup. And when we release it, it will
+[22:48] And when we release it, it will count
+[22:50] count the position, so it will switch to the
+[22:52] the position, so it will switch to the new position, while also the amplitude
+[22:54] new position, while also the amplitude goes down.
+[22:55] goes down. So,
+[22:56] So, okay.
+[22:57] okay. So, great. We hold,
+[23:00] So, great. We hold, let go, it will change index and also
+[23:03] let go, it will change index and also get rid of this noise.
+[23:06] get rid of this noise. Yeah.
+[23:07] Yeah. So, now we have a really clean
+[23:10] So, now we have a really clean morphing effect. So,
+[23:12] morphing effect. So, now we're going to want to
+[23:14] now we're going to want to sort of change
+[23:15] sort of change &gt;&gt; [music]
+[23:16] &gt;&gt; [music] &gt;&gt; the perspective of the dragon.
+[23:18] &gt;&gt; the perspective of the dragon. And we can do this by going to our point
+[23:21] And we can do this by going to our point transform.
+[23:24] transform. Much earlier on.
+[23:25] Much earlier on. So,
+[23:27] So, going to go back to this and then we can
+[23:30] going to go back to this and then we can just click it so we can see in the
+[23:31] just click it so we can see in the background.
+[23:33] background. And then one other thing is let us
+[23:36] And then one other thing is let us select everything.
+[23:37] select everything. Or rather, click render,
+[23:39] Or rather, click render, select everything, go to common,
+[23:41] select everything, go to common, and then we just want everything to look
+[23:42] and then we just want everything to look really clean. So,
+[23:44] really clean. So, viewer smoothness to nearest pixel
+[23:47] viewer smoothness to nearest pixel kind of helps out there. And then pixel
+[23:49] kind of helps out there. And then pixel format, this just kind of makes it like
+[23:52] format, this just kind of makes it like higher render or lower render. [music]
+[23:53] higher render or lower render. [music] So, make it 32-bit float.
+[23:56] So, make it 32-bit float. Great. So, now we have a sort of like a
+[23:58] Great. So, now we have a sort of like a wider color range.
+[24:00] wider color range. And great. So, we do it again.
+[24:01] And great. So, we do it again. Colors are much more vibrant
+[24:04] Colors are much more vibrant and everything's a lot more crisp and
+[24:06] and everything's a lot more crisp and good.
+[24:07] good. So, for this one,
+[24:10] So, for this one, you know, we want to kind of like rotate
+[24:11] you know, we want to kind of like rotate it, right? So, it's like just make use
+[24:13] it, right? So, it's like just make use of kind of play around. So, it's like
+[24:16] of kind of play around. So, it's like 90, maybe like another 90.
+[24:22] And then this one um I don't have like a
+[24:23] And then this one um I don't have like a perfect science to it, but honestly this
+[24:25] perfect science to it, but honestly this one's pretty
+[24:27] one's pretty cool.
+[24:29] cool. All right.
+[24:34] Let me go.
+[24:35] Let me go. Great. And then kind of
+[24:37] Great. And then kind of gives it that great.
+[24:39] gives it that great. And then for the dragon,
+[24:41] And then for the dragon, it's also pretty cool, actually.
+[24:44] it's also pretty cool, actually. Maybe I should have just do this
+[24:45] Maybe I should have just do this instead, but um
+[24:47] instead, but um yeah, you
+[24:48] yeah, you you got to just just play around with
+[24:50] you got to just just play around with values until
+[24:51] values until you get something that you like.
+[24:56] I'll see you guys with that.
+[24:59] Nice.
+[25:00] Nice. And then we are going to want to make it
+[25:03] And then we are going to want to make it spin. So,
+[25:05] spin. So, &gt;&gt; [music]
+[25:06] &gt;&gt; [music] &gt;&gt; want the box to have only the lines. So,
+[25:08] &gt;&gt; want the box to have only the lines. So, hit tab, material, and then go [music]
+[25:10] hit tab, material, and then go [music] to wireframe.
+[25:12] to wireframe. Then drag it on.
+[25:13] Then drag it on. So, now we have lines and then we can go
+[25:15] So, now we have lines and then we can go to wireframe mode topology.
+[25:18] to wireframe mode topology. Another way you can do it is tab,
+[25:20] Another way you can do it is tab, line,
+[25:21] line, and then drag it on here. And this we
+[25:24] and then drag it on here. And this we control things like um how wide it is,
+[25:26] control things like um how wide it is, how thin it is, and a lot [music] more
+[25:28] how thin it is, and a lot [music] more cool things. But, wireframe is easy for
+[25:30] cool things. But, wireframe is easy for now.
+[25:32] now. Okay. And then for the balls, we don't
+[25:35] Okay. And then for the balls, we don't want there to be shading at least for
+[25:37] want there to be shading at least for now, so we can use constant.
+[25:39] now, so we can use constant. Drag it on and then now that now they
+[25:41] Drag it on and then now that now they don't have any sort of reflections. And
+[25:43] don't have any sort of reflections. And then I kind of want the box to be
+[25:45] then I kind of want the box to be bigger, so we can go like 1.5.
+[25:48] bigger, so we can go like 1.5. Um
+[25:50] Um and the sphere that I'm going to be
+[25:51] and the sphere that I'm going to be using is smaller, so 0.03.
+[25:54] using is smaller, so 0.03. Nice.
+[25:55] Nice. And then for the geo, we can make this a
+[25:57] And then for the geo, we can make this a bit smaller, so like 0.8.
+[26:00] bit smaller, so like 0.8. And then yeah, so now it's containing
+[26:02] And then yeah, so now it's containing the box. We hit one.
+[26:05] the box. We hit one. Great. So, now our models are inside
+[26:07] Great. So, now our models are inside this rotating box.
+[26:08] this rotating box. And to add a background, we can do
+[26:11] And to add a background, we can do insert operator,
+[26:13] insert operator, um transform,
+[26:16] um transform, and then
+[26:17] and then set comp over background color and then
+[26:18] set comp over background color and then the alpha to one.
+[26:20] the alpha to one. Um
+[26:22] Um and then
+[26:23] and then right.
+[26:26] Great. Another way you can do this is um
+[26:30] Great. Another way you can do this is um like you do a
+[26:33] like you do a constant and then this will sort of be
+[26:35] constant and then this will sort of be your background.
+[26:37] your background. to the resolution of your project.
+[26:40] to the resolution of your project. And then use an over make
+[26:42] And then use an over make your effect over this background. And
+[26:45] your effect over this background. And then
+[26:46] then connect it that way.
+[26:48] connect it that way. And then you can make this black.
+[26:50] And then you can make this black. Great.
+[26:51] Great. So,
+[26:53] So, yeah.
+[26:54] yeah. So, now we have a morphing particle
+[26:55] So, now we have a morphing particle effect.
+[26:56] effect. Um if you want to go more into the
+[26:58] Um if you want to go more into the post-processing effects, the
+[27:01] post-processing effects, the file will be [music] in my Patreon,
+[27:04] file will be [music] in my Patreon, which is in the bio, but
+[27:05] which is in the bio, but yeah, so with a couple of nodes
+[27:08] yeah, so with a couple of nodes um and a little bit of chop magic, we
+[27:10] um and a little bit of chop magic, we have created this really cool effect.
+[27:13] have created this really cool effect. So, you can do a lot of things, too. So,
+[27:14] So, you can do a lot of things, too. So, for example, if you want these particles
+[27:16] for example, if you want these particles [music] to move, you can go to noise,
+[27:18] [music] to move, you can go to noise, trans noise to a 4D, and then transform
+[27:22] trans noise to a 4D, and then transform like translate 4D abs time.seconds. I'm
+[27:26] like translate 4D abs time.seconds. I'm using like really exaggerated number,
+[27:28] using like really exaggerated number, but now it will move while that happens.
+[27:31] but now it will move while that happens. You make it a bit
+[27:34] You make it a bit more chill.
+[27:36] more chill. Oh.
+[27:37] Oh. Maybe more chill.
+[27:40] Maybe more chill. Nice. Now, it's like moving really
+[27:41] Nice. Now, it's like moving really subtly. But, yeah. So, I hope you
+[27:44] subtly. But, yeah. So, I hope you enjoyed this tutorial. I hope it's the
+[27:46] enjoyed this tutorial. I hope it's the first of many. And
+[27:49] first of many. And please enjoy. Thank you so much.

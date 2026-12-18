@@ -1,0 +1,382 @@
+# How to create dithering in TouchDesigner · Neurotypique
+# https://www.youtube.com/watch?v=nOYQGxdpYgw
+
+[00:00] hi everyone today's subject is uh dieser
+[00:03] hi everyone today's subject is uh dieser ring so this effect it's a pixel effect
+[00:08] ring so this effect it's a pixel effect like the one I put on my sequencer last
+[00:11] like the one I put on my sequencer last time so I know a lot of you were
+[00:12] time so I know a lot of you were interested in recreating this effect and
+[00:15] interested in recreating this effect and last tutorial was centered on the
+[00:18] last tutorial was centered on the functionality of the sequencer so today
+[00:20] functionality of the sequencer so today is a separate video just on this effect
+[00:23] is a separate video just on this effect how to achieve um B Matrix dising which
+[00:26] how to achieve um B Matrix dising which is this one and also theing in a broader
+[00:31] is this one and also theing in a broader sense so you can get your own effect
+[00:33] sense so you can get your own effect your own filters based on the same
+[00:35] your own filters based on the same principle first we need to touch on what
+[00:39] principle first we need to touch on what is a threshold effect and what is a hard
+[00:43] is a threshold effect and what is a hard mix we're going to use this one a lot
+[00:45] mix we're going to use this one a lot threshold what is a threshold for this
+[00:48] threshold what is a threshold for this we need just an image let's put a noise
+[00:51] we need just an image let's put a noise top so tab to I get the op create
+[00:55] top so tab to I get the op create dialogue we need a texture so top and I
+[01:00] dialogue we need a texture so top and I just SED
+[01:02] just SED noise uh and let's put a threshold just
+[01:06] noise uh and let's put a threshold just after sorry for my pronunciation of this
+[01:09] after sorry for my pronunciation of this it's like basically one of the worst um
+[01:12] it's like basically one of the worst um thing to to pronounce just after this
+[01:15] thing to to pronounce just after this this differing which is the topic of
+[01:18] this differing which is the topic of today so it's like the I nearly didn't
+[01:22] today so it's like the I nearly didn't make the tutorial just because of those
+[01:24] make the tutorial just because of those two wordss what is a threshold it's an
+[01:27] two wordss what is a threshold it's an effect that enables you to select from
+[01:29] effect that enables you to select from an image just the part of an image
+[01:32] an image just the part of an image that's below or above a certain
+[01:35] that's below or above a certain threshold so here we can see that it's
+[01:39] threshold so here we can see that it's um the threshold is just
+[01:42] um the threshold is just 0.5 uh and when we adjust it we just
+[01:46] 0.5 uh and when we adjust it we just have like an output a black and white
+[01:47] have like an output a black and white output here it's just even transparent
+[01:50] output here it's just even transparent and white so when we put it at even like
+[01:55] and white so when we put it at even like 0.1 we only have what is below 0 .1
+[02:00] 0.1 we only have what is below 0 .1 luminous of of your image so what's
+[02:03] luminous of of your image so what's darker than 0.1 Z being black and one
+[02:06] darker than 0.1 Z being black and one being white uh this is what you will um
+[02:11] being white uh this is what you will um lose in the
+[02:12] lose in the threshold uh if you adjust it and get it
+[02:15] threshold uh if you adjust it and get it higher now the transparent part of the
+[02:17] higher now the transparent part of the image is just what is below
+[02:21] image is just what is below 0.789 in luminance and we're going to
+[02:24] 0.789 in luminance and we're going to use hard mix instead of threshold so
+[02:28] use hard mix instead of threshold so let's put a composite
+[02:30] let's put a composite top composite
+[02:33] top composite top and you'll find the one you're
+[02:36] top and you'll find the one you're familiar with like multiply add uh
+[02:40] familiar with like multiply add uh overlay uh inside luminance this type of
+[02:43] overlay uh inside luminance this type of operation but here you have a lot of
+[02:45] operation but here you have a lot of them and what the one we're going to see
+[02:48] them and what the one we're going to see today is hard mix this
+[02:50] today is hard mix this one so here we have an error uh if I
+[02:54] one so here we have an error uh if I click here I see error not enough
+[02:56] click here I see error not enough sources specified so uh in order to work
+[02:59] sources specified so uh in order to work it need needs at least one more operator
+[03:03] it need needs at least one more operator so uh let's uh put a constant constant
+[03:07] so uh let's uh put a constant constant it's a texture that output like a
+[03:09] it's a texture that output like a uniform color for every pixel of the
+[03:12] uniform color for every pixel of the operator of the
+[03:13] operator of the texture and when I put it here the
+[03:17] texture and when I put it here the result is all white so you can see the
+[03:20] result is all white so you can see the hard mix operation as being exactly what
+[03:24] hard mix operation as being exactly what uh the threshold is doing and now the
+[03:27] uh the threshold is doing and now the value of our threshold uh it's it's not
+[03:30] value of our threshold uh it's it's not like the cursor it's not the slider that
+[03:32] like the cursor it's not the slider that was like 0.5 and that we animated like
+[03:36] was like 0.5 and that we animated like let's put it back to
+[03:37] let's put it back to 0.5 the threshold one so now what think
+[03:42] 0.5 the threshold one so now what think of this image as the threshold for the
+[03:45] of this image as the threshold for the image
+[03:47] image above I uh long click and go
+[03:52] above I uh long click and go right and now now you can
+[03:56] right and now now you can see that I can adjust my image
+[04:02] and it makes uh the same operation if I
+[04:05] and it makes uh the same operation if I put it at 0.5 we should have the same or
+[04:08] put it at 0.5 we should have the same or maybe just reverse in terms of black and
+[04:11] maybe just reverse in terms of black and white
+[04:12] white .5 yeah and so this is the same you can
+[04:15] .5 yeah and so this is the same you can see this is the same operation here you
+[04:18] see this is the same operation here you can see the small
+[04:20] can see the small Islands so basically we just recreated
+[04:23] Islands so basically we just recreated this operator with two operators so if
+[04:27] this operator with two operators so if you feel like you're just wasting your
+[04:28] you feel like you're just wasting your time just wait
+[04:30] time just wait uh a bit because what's interesting with
+[04:33] uh a bit because what's interesting with a hard mix rather than a threshold is
+[04:36] a hard mix rather than a threshold is that hard mix is doing this operation
+[04:39] that hard mix is doing this operation for each and every pixel of your
+[04:42] for each and every pixel of your scrip think of this texture not as an
+[04:45] scrip think of this texture not as an image so here this pixel here is going
+[04:49] image so here this pixel here is going to set a threshold of 0.49 for this
+[04:54] to set a threshold of 0.49 for this pixel here so if it's brighter than uh
+[04:57] pixel here so if it's brighter than uh 0.5 it's going to out put here a white
+[05:00] 0.5 it's going to out put here a white pixel and if it's darker it's going to
+[05:03] pixel and if it's darker it's going to Output a black pixel so it's just like a
+[05:05] Output a black pixel so it's just like a comparator kind of operation so this is
+[05:08] comparator kind of operation so this is really simple and right now it's the
+[05:10] really simple and right now it's the same like this is uniform color so it's
+[05:13] same like this is uniform color so it's exactly the same for every pixel I think
+[05:16] exactly the same for every pixel I think you're going to understand what where
+[05:18] you're going to understand what where I'm going uh with this if I take for
+[05:22] I'm going uh with this if I take for instance a ramp ramp is like um blending
+[05:27] instance a ramp ramp is like um blending of two colors
+[05:30] of two colors and I replace this so I hover when until
+[05:33] and I replace this so I hover when until the connection is yellow and I release
+[05:36] the connection is yellow and I release now you can see that the image is not
+[05:39] now you can see that the image is not uniform anymore and here it's setting
+[05:43] uniform anymore and here it's setting like a black threshold here and a white
+[05:46] like a black threshold here and a white like stold of one here zero here 0.5
+[05:49] like stold of one here zero here 0.5 here but it's
+[05:51] here but it's transitioning and if I uh for instance
+[05:54] transitioning and if I uh for instance decrease the period you can see the
+[05:58] decrease the period you can see the effect
+[05:59] effect it's getting really
+[06:02] interesting and when it's uh small
+[06:06] interesting and when it's uh small enough from a far it's kind of
+[06:09] enough from a far it's kind of recreating the same values as you see
+[06:12] recreating the same values as you see here so you see that it's here and here
+[06:15] here so you see that it's here and here is just with threshold and hard mix uh
+[06:19] is just with threshold and hard mix uh we are converting a grayscale image to
+[06:22] we are converting a grayscale image to black and white but with this technique
+[06:25] black and white but with this technique with the hard mix uh we don't lose as
+[06:28] with the hard mix uh we don't lose as much information as with this
+[06:31] much information as with this one now with this you can imagine like
+[06:36] one now with this you can imagine like how it's coming it's just the same
+[06:39] how it's coming it's just the same principle but what is um different is
+[06:43] principle but what is um different is exactly the Matrix used here so it's not
+[06:47] exactly the Matrix used here so it's not uh it's not the ramp it's a bit more
+[06:50] uh it's not the ramp it's a bit more complex texture I wonder what was the
+[06:52] complex texture I wonder what was the best way to provide an image I wanted it
+[06:55] best way to provide an image I wanted it to be like really future proof so what
+[06:59] to be like really future proof so what we do is you're going to go into the
+[07:01] we do is you're going to go into the description of this video you're going
+[07:04] description of this video you're going to uh copy and paste this
+[07:08] to uh copy and paste this numbers so back in tou designer let's
+[07:11] numbers so back in tou designer let's create a text do that is a family of
+[07:15] create a text do that is a family of operator that uh enables you to write
+[07:18] operator that uh enables you to write text to do tables CSV this kind of stuff
+[07:22] text to do tables CSV this kind of stuff programmation um we just need somewhere
+[07:25] programmation um we just need somewhere to paste the text so we're selecting
+[07:27] to paste the text so we're selecting text now we can directly type in the
+[07:30] text now we can directly type in the window we need to activate the operator
+[07:33] window we need to activate the operator so the same way you put your chop in
+[07:36] so the same way you put your chop in active mode is by by hitting a or
+[07:38] active mode is by by hitting a or clicking the plus key and paste the
+[07:42] clicking the plus key and paste the numbers this is uh like you have all the
+[07:46] numbers this is uh like you have all the information for the Bayer Matrix here we
+[07:51] information for the Bayer Matrix here we just need to transform it from this text
+[07:54] just need to transform it from this text into an
+[07:55] into an image forigner is not a big deal because
+[07:59] image forigner is not a big deal because tou designer just sees uh everything
+[08:02] tou designer just sees uh everything just as data and then it's for you to
+[08:05] just as data and then it's for you to tell this is an image this is a sound so
+[08:09] tell this is an image this is a sound so let's uh transform this into a table
+[08:14] let's uh transform this into a table with a convert
+[08:17] with a convert that now it just created one row per row
+[08:21] that now it just created one row per row of our uh text here and we also need to
+[08:26] of our uh text here and we also need to say each different number is um
+[08:29] say each different number is um like a different cell so split cells at
+[08:34] like a different cell so split cells at just put a space do not leave like just
+[08:38] just put a space do not leave like just empty put a space and now every time it
+[08:41] empty put a space and now every time it will see a space in this text it will
+[08:44] will see a space in this text it will split the cells and you have 8 by 8 so 0
+[08:48] split the cells and you have 8 by 8 so 0 to 7 0 to 7 8 by 8
+[08:51] to 7 0 to 7 8 by 8 table now we can't directly transform
+[08:56] table now we can't directly transform this into a top so we'll just uh create
+[08:59] this into a top so we'll just uh create a chop so I just uh drag a connection
+[09:05] a chop so I just uh drag a connection from the output of of the
+[09:07] from the output of of the convert
+[09:09] convert then uh select that two so from a that
+[09:13] then uh select that two so from a that to uh chop and then for the output I say
+[09:17] to uh chop and then for the output I say I want uh like Channel per row okay I
+[09:21] I want uh like Channel per row okay I want a channel for each row yes first
+[09:24] want a channel for each row yes first row is values yes but First Column is
+[09:28] row is values yes but First Column is name no First Column is still value so
+[09:30] name no First Column is still value so you need to select First Column is value
+[09:33] you need to select First Column is value uh if you don't do that you're going to
+[09:34] uh if you don't do that you're going to lose one
+[09:37] lose one row um okay perfect and then we can use
+[09:41] row um okay perfect and then we can use this and uh transform it into a
+[09:45] this and uh transform it into a texture chop
+[09:47] texture chop two and we have our Bayer matrix it's
+[09:50] two and we have our Bayer matrix it's really blurry because it's interpolating
+[09:53] really blurry because it's interpolating between the values as it's just like 8
+[09:55] between the values as it's just like 8 by 8 pixel so go to
+[09:58] by 8 pixel so go to command and viewer smoothness nearest
+[10:02] command and viewer smoothness nearest pixel and uh this is basically the
+[10:05] pixel and uh this is basically the Matrix where we're going to uh hard mix
+[10:09] Matrix where we're going to uh hard mix with our
+[10:10] with our image uh so what's it doing it's taking
+[10:14] image uh so what's it doing it's taking for instance it it this here
+[10:18] for instance it it this here one uh it's making it into a channel and
+[10:21] one uh it's making it into a channel and it's saying this is one and then it's
+[10:24] it's saying this is one and then it's putting it into an image and saying oh
+[10:26] putting it into an image and saying oh now it's an image one means white so now
+[10:29] now it's an image one means white so now this is white so to make things easier
+[10:33] this is white so to make things easier we're going to set a constant that will
+[10:35] we're going to set a constant that will help us uh say how many times we want to
+[10:40] help us uh say how many times we want to uh repeat this 8 pixels uh texture
+[10:43] uh repeat this 8 pixels uh texture because if we have 128 to 56 uh White
+[10:48] because if we have 128 to 56 uh White texture we need this texture to be more
+[10:51] texture we need this texture to be more precise like to have more
+[10:53] precise like to have more pixels so I do just a constant and a n
+[10:59] pixels so I do just a constant and a n here let's make an image 128 by 128
+[11:03] here let's make an image 128 by 128 we're sticking to PO of two because it
+[11:05] we're sticking to PO of two because it will be
+[11:07] will be simpler and I say I want uh so I want it
+[11:11] simpler and I say I want uh so I want it to be 128 so 16 * 8 is going to
+[11:17] be8 first we need to fit this image to
+[11:21] be8 first we need to fit this image to be bigger to be 128 by
+[11:25] be bigger to be 128 by 128 and actually we won't directly put
+[11:30] 128 and actually we won't directly put 128 go with nearest pixels yeah we won't
+[11:34] 128 go with nearest pixels yeah we won't directly put
+[11:36] directly put um 128 here we just use this constant to
+[11:41] um 128 here we just use this constant to say we want it to be
+[11:44] say we want it to be 16 time 8 16 * 8 so 16 is uh operator n
+[11:54] 16 time 8 16 * 8 so 16 is uh operator n one Chan one and we just multiply it by
+[11:57] one Chan one and we just multiply it by the number of pixel we have here we
+[11:59] the number of pixel we have here we could could uh also if we want it to be
+[12:02] could could uh also if we want it to be really responsive to this texture we
+[12:04] really responsive to this texture we could say
+[12:06] could say to
+[12:08] to operator chop
+[12:11] operator chop to uh
+[12:13] to uh one
+[12:14] one dot
+[12:18] wids which is going to be the
+[12:22] wids which is going to be the same and now we we work with uh
+[12:26] same and now we we work with uh squares times
+[12:29] squares times which also
+[12:33] here so right now it's exactly the same
+[12:37] here so right now it's exactly the same uh as saying 16 by 8 but if this image
+[12:42] uh as saying 16 by 8 but if this image uh changes resolution or we want to have
+[12:44] uh changes resolution or we want to have more copies of it we can directly put it
+[12:46] more copies of it we can directly put it and it's
+[12:48] and it's responsive um okay now it's 128 pixel
+[12:52] responsive um okay now it's 128 pixel but it's still this eight uh like pixels
+[12:56] but it's still this eight uh like pixels here but this pixels are now made of six
+[12:59] here but this pixels are now made of six 16 pixels by 16 pixels we need to scale
+[13:01] 16 pixels by 16 pixels we need to scale it
+[13:02] it down uh so let's use a
+[13:06] down uh so let's use a transform and scale it down 16th time so
+[13:11] transform and scale it down 16th time so here in scale I just activate and
+[13:15] here in scale I just activate and reference the
+[13:17] reference the value but I will put one
+[13:21] value but I will put one over uh 16 so one over operator null one
+[13:26] over uh 16 so one over operator null one CH
+[13:27] CH one okay
+[13:29] one okay this is great it's exactly now one pixel
+[13:32] this is great it's exactly now one pixel per
+[13:34] per pixel um but I want I don't want to have
+[13:37] pixel um but I want I don't want to have all these black borders I want to have
+[13:39] all these black borders I want to have like I want to fill my
+[13:41] like I want to fill my screen if I want to fill my screen I can
+[13:44] screen if I want to fill my screen I can uh use this tile Tab and extend my
+[13:48] uh use this tile Tab and extend my image uh so I can I have different
+[13:53] parameters so I have different
+[13:55] parameters so I have different parameters to extend my image when it
+[13:58] parameters to extend my image when it like it scal down so much that it uh
+[14:01] like it scal down so much that it uh just create these borders I say repeat
+[14:03] just create these borders I say repeat and now it fills my screen it's just
+[14:05] and now it fills my screen it's just telling the image um to fill the
+[14:09] telling the image um to fill the screen and now my image is 128 by 128
+[14:14] screen and now my image is 128 by 128 and there's one pixel for each pixel of
+[14:17] and there's one pixel for each pixel of the texture so this is
+[14:20] the texture so this is perfect now let's take just a noise with
+[14:24] perfect now let's take just a noise with a high resolution that you can uh later
+[14:28] a high resolution that you can uh later change for or what you want so let's go
+[14:31] change for or what you want so let's go with 1280 by
+[14:35] with 1280 by 1280
+[14:36] 1280 nice and
+[14:39] nice and um let's scale it uh to the same same
+[14:43] um let's scale it uh to the same same texture so here let's go
+[14:46] texture so here let's go with uh
+[14:48] with uh exactly the same fit copy and paste and
+[14:53] exactly the same fit copy and paste and put this in this place it's really
+[14:55] put this in this place it's really important to have the same resolution uh
+[14:58] important to have the same resolution uh between the text texure here and the
+[15:01] between the text texure here and the texture you uh you are combining it with
+[15:06] texture you uh you are combining it with uh even if you if you want to have like
+[15:08] uh even if you if you want to have like a higher resolution one your webcam uh
+[15:11] a higher resolution one your webcam uh typography anything for the E the effect
+[15:14] typography anything for the E the effect to pre properly work you need to have
+[15:16] to pre properly work you need to have like the same
+[15:18] like the same resolution let's go with bigger here
+[15:21] resolution let's go with bigger here harmonics down yeah bit
+[15:24] harmonics down yeah bit smoother and now we can safely put a
+[15:28] smoother and now we can safely put a composite top
+[15:30] composite top and combine the two
+[15:33] and combine the two images use hard
+[15:36] images use hard mix and it
+[15:38] mix and it works uh in the comp uh the common page
+[15:42] works uh in the comp uh the common page of the comp say here's
+[15:45] of the comp say here's pixel and this is the
+[15:48] pixel and this is the effect so you see the effect is really
+[15:50] effect so you see the effect is really really really straightforward once you
+[15:54] really really straightforward once you just uh make sure that your image are
+[15:57] just uh make sure that your image are the the same size and it Tes nicely uh
+[16:01] the the same size and it Tes nicely uh it's just really plug and play uh you're
+[16:04] it's just really plug and play uh you're going to be frustrated if you don't set
+[16:07] going to be frustrated if you don't set up properly before because then you you
+[16:11] up properly before because then you you see like the pixels mismatch or uh are
+[16:16] see like the pixels mismatch or uh are not matching properly that's why I I
+[16:18] not matching properly that's why I I prefer to stick to square resolution and
+[16:21] prefer to stick to square resolution and maybe crop after if I need different
+[16:23] maybe crop after if I need different resolution because it can really be
+[16:27] resolution because it can really be messy uh to set up
+[16:30] messy uh to set up otherwise so if we do not 16 but
+[16:35] otherwise so if we do not 16 but 32
+[16:38] 32 now H
+[16:40] now H so
+[16:43] so okay and yeah just doesn't work well
+[16:47] okay and yeah just doesn't work well because of this because like it's not
+[16:50] because of this because like it's not one to one pixel so here it does like
+[16:52] one to one pixel so here it does like some weird stretching but if I see
+[16:56] some weird stretching but if I see here it's still like one two one pixels
+[17:00] here it's still like one two one pixels that's still
+[17:02] that's still Square okay and then you can animate
+[17:05] Square okay and then you can animate your
+[17:07] your noise oh this is not my
+[17:10] noise oh this is not my this transform go with
+[17:13] this transform go with the ab time. seconds
+[17:19] usual and yeah now you have a Shader
+[17:24] usual and yeah now you have a Shader like you have your desing Shader
+[17:31] so now that you understand how this
+[17:33] so now that you understand how this basic Bayer Matrix Works uh it's up to
+[17:36] basic Bayer Matrix Works uh it's up to you to find the perfect texture or
+[17:39] you to find the perfect texture or different texture to shade your image so
+[17:42] different texture to shade your image so for instance we could use another noise
+[17:45] for instance we could use another noise so if we take this noise duplicate it
+[17:49] so if we take this noise duplicate it and have a really really small player
+[17:51] and have a really really small player like this we can combine the
+[17:54] like this we can combine the two with a composite top into hard mix
+[18:01] and the result is this like the same uh
+[18:06] and the result is this like the same uh principle just with uh
+[18:08] principle just with uh noise uh basically any image will work
+[18:11] noise uh basically any image will work as long as when you look it from far
+[18:13] as long as when you look it from far away it's uh gray it's kind of middle
+[18:16] away it's uh gray it's kind of middle gray and if uh it has some gray like
+[18:22] gray and if uh it has some gray like fairly linear gray
+[18:24] fairly linear gray values you could also use a ramp as we
+[18:28] values you could also use a ramp as we saw earlier but let's make it with a
+[18:31] saw earlier but let's make it with a higher resolution
+[18:33] higher resolution 1280 by
+[18:37] 1280 small
+[18:42] period this if I look at this for from
+[18:45] period this if I look at this for from far away it's kind of
+[18:49] gray and here the interpolation is
+[18:54] gray and here the interpolation is linear so here
+[18:58] linear so here it also
+[19:07] works so now you can really be creative
+[19:10] works so now you can really be creative with different uh picture you you could
+[19:12] with different uh picture you you could use uh really
+[19:22] anything so I hope you understand now
+[19:25] anything so I hope you understand now how these ring Works how you can use
+[19:27] how these ring Works how you can use like a bay m Matrix or any type of
+[19:30] like a bay m Matrix or any type of diffusion Matrix um or even textures to
+[19:34] diffusion Matrix um or even textures to shade your
+[19:36] shade your images uh the file like this file will
+[19:38] images uh the file like this file will be available on the patreon it's the
+[19:41] be available on the patreon it's the same file that you see here there's no
+[19:44] same file that you see here there's no uh added value so if you uh follow the
+[19:47] uh added value so if you uh follow the tutorial you will see this and you can
+[19:50] tutorial you will see this and you can also join the Discord server which is
+[19:53] also join the Discord server which is free and on which you can um participate
+[19:57] free and on which you can um participate to challenges and
+[19:59] to challenges and uh get help on your patches there's a
+[20:03] uh get help on your patches there's a help me um channel on which you can
+[20:06] help me um channel on which you can request assistance so I will do my best
+[20:10] request assistance so I will do my best to help you but uh the other members are
+[20:13] to help you but uh the other members are often faster to answer so I hope you
+[20:18] often faster to answer so I hope you like this tutorial and don't hesitate to
+[20:20] like this tutorial and don't hesitate to suggest if you see something that I'm
+[20:22] suggest if you see something that I'm doing would like to learn and see you in
+[20:25] doing would like to learn and see you in the next one

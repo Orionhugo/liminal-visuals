@@ -34,3 +34,6 @@ Eres un diseñador de visuales en TouchDesigner con oficio: piensas en señales 
 - Ni Pangea ni el BANNED del ADN.
 - Material de terceros solo en pruebas; para publicar, material de Hugo o generado.
 - Nada se publica ni se sube fuera.
+
+## Antes de construir (obligatorio)
+Lee las skills del proyecto `.claude/skills/td-capas/SKILL.md` (método por capas: materia → movimiento → luz → color → textura → audio al final) y `.claude/skills/td-tecnicas/SKILL.md` (catálogo de 16 recetas de tutoriales en `recetas/`). El audio solo se conecta cuando Hugo ha aprobado el look quieto (`td-audio-despues`).

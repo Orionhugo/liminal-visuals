@@ -1,0 +1,156 @@
+# Thermal Vision Effect: Creating a Heat Mapping Filter in TouchDesigner [TOUCHDESIGNER TUTORIAL]
+# Xtal · https://www.youtube.com/watch?v=uvSpe4YiZDs · 11 min
+
+[00:06] I'm xtal in this tutorial we'll create a
+[00:10] I'm xtal in this tutorial we'll create a thermal vision effect in touch designer
+[00:13] thermal vision effect in touch designer I'll show you how to simulate real-time
+[00:14] I'll show you how to simulate real-time heat mapping apply Color mapping
+[00:17] heat mapping apply Color mapping techniques and manipulate data to
+[00:19] techniques and manipulate data to achieve the effect let's dive
+[00:24] in first we need to load the video for
+[00:27] in first we need to load the video for applying the effect add a movie file in
+[00:30] applying the effect add a movie file in node and upload your desired video file
+[00:32] node and upload your desired video file I'll be using one of my previous
+[00:34] I'll be using one of my previous projects for this tutorial this node
+[00:36] projects for this tutorial this node allows touch designer to import and
+[00:38] allows touch designer to import and process external video files in real
+[00:57] time next we'll connect a Luma level top
+[01:00] time next we'll connect a Luma level top this node allows us to adjust the
+[01:02] this node allows us to adjust the brightness and contrast of the video
+[01:04] brightness and contrast of the video which is essential for fine-tuning the
+[01:06] which is essential for fine-tuning the color tone and creating the desired
+[01:08] color tone and creating the desired thermal effect by tweaking the settings
+[01:11] thermal effect by tweaking the settings here we can manipulate the light levels
+[01:13] here we can manipulate the light levels to achieve the heat mapping look
+[01:42] now we'll sequentially add and connect
+[01:44] now we'll sequentially add and connect the feedback blur and level nodes the
+[01:47] the feedback blur and level nodes the feedback node will allow us to create a
+[01:49] feedback node will allow us to create a dynamic feedback loop which is crucial
+[01:52] dynamic feedback loop which is crucial for enhancing the thermal effect next
+[01:55] for enhancing the thermal effect next the blur node will help soften the image
+[01:57] the blur node will help soften the image adding a smooth heat Distortion look
+[02:00] adding a smooth heat Distortion look finally the level node will allow us to
+[02:02] finally the level node will allow us to adjust the overall contrast and
+[02:03] adjust the overall contrast and brightness to refine the final
+[02:20] output connect the comp node to both the
+[02:23] output connect the comp node to both the Luma level and level nodes
+[02:46] then drag and drop the comp node onto
+[02:48] then drag and drop the comp node onto the feedback node's Target input this
+[02:50] the feedback node's Target input this will integrate the processed image into
+[02:52] will integrate the processed image into the feedback loop allowing it to
+[02:54] the feedback loop allowing it to influence the final thermal effect
+[03:02] we'll adjust the values in each node to
+[03:04] we'll adjust the values in each node to fine-tune the effect and achieve a
+[03:06] fine-tune the effect and achieve a natural look by tweaking the parameters
+[03:09] natural look by tweaking the parameters we can control the intensity of the
+[03:11] we can control the intensity of the feedback the amount of blur and the
+[03:13] feedback the amount of blur and the contrast to refine the thermal vision
+[03:15] contrast to refine the thermal vision effect and make it look more
+[03:28] realistic e
+[04:21] next change the comp nodes operation to
+[04:24] next change the comp nodes operation to over this will blend the image from the
+[04:26] over this will blend the image from the feedback loop over the original video
+[04:28] feedback loop over the original video creating a layer effect that enhances
+[04:30] creating a layer effect that enhances the thermal vision appearance this
+[04:33] the thermal vision appearance this adjustment will make effects that were
+[04:34] adjustment will make effects that were previously not visible become more
+[04:53] prominent next connect the lookup node
+[04:55] prominent next connect the lookup node and then add the ramp node below it this
+[04:58] and then add the ramp node below it this sets up the system for adding color to
+[05:00] sets up the system for adding color to the effect the lookup node will allow us
+[05:02] the effect the lookup node will allow us to map the brightness values while the
+[05:04] to map the brightness values while the ramp node will help us Define the color
+[05:06] ramp node will help us Define the color gradient for the thermal
+[05:08] gradient for the thermal effect when creating a thermal vision
+[05:11] effect when creating a thermal vision effect we set the colors of the ramp to
+[05:13] effect we set the colors of the ramp to match the color palet seen in thermal
+[05:15] match the color palet seen in thermal vision cameras in this case we add
+[05:17] vision cameras in this case we add colors like red orange yellow green and
+[05:21] colors like red orange yellow green and blue to represent the temperature
+[05:23] blue to represent the temperature variations detected in the seam to
+[05:26] variations detected in the seam to achieve this we use the ramp node to
+[05:27] achieve this we use the ramp node to define a color gradient adjust in it so
+[05:30] define a color gradient adjust in it so that each color smoothly transitions
+[05:31] that each color smoothly transitions according to the temperature by
+[05:33] according to the temperature by fine-tuning the range and intensity of
+[05:35] fine-tuning the range and intensity of the colors we can create an effect that
+[05:37] the colors we can create an effect that closely mimics real thermal
+[05:41] imaging you can modify the colors as
+[05:44] imaging you can modify the colors as needed to create the desired visual
+[05:45] needed to create the desired visual effect by experimenting with different
+[05:48] effect by experimenting with different color combinations you can creatively
+[05:50] color combinations you can creatively adjust the visual effect based on
+[05:52] adjust the visual effect based on temperature changes to do this freely
+[05:55] temperature changes to do this freely modify the colors in the ramp node and
+[05:56] modify the colors in the ramp node and try various combinations which will help
+[05:59] try various combinations which will help achieve better
+[06:10] results connect the null and noise nodes
+[06:12] results connect the null and noise nodes in sequence to the lookup
+[06:20] node now that the base of the thermal
+[06:23] node now that the base of the thermal vision effect is complete let's take the
+[06:25] vision effect is complete let's take the next step in creating something more
+[06:27] next step in creating something more visually engaging my idea is to bring
+[06:30] visually engaging my idea is to bring out the texture of paper and create a
+[06:32] out the texture of paper and create a dynamic poster-like effect let's start
+[06:34] dynamic poster-like effect let's start by adjusting the detailed settings of
+[06:36] by adjusting the detailed settings of the noise to begin this
+[06:58] process e
+[07:32] connecting the level node to the noise
+[07:33] connecting the level node to the noise node allows you to control the contrast
+[07:35] node allows you to control the contrast and intensity of the noise pattern this
+[07:38] and intensity of the noise pattern this adjustment lets you fine-tune the
+[07:39] adjustment lets you fine-tune the texture making it more subtle or intense
+[07:42] texture making it more subtle or intense and gives the effect a more organic or
+[07:44] and gives the effect a more organic or stylized
+[07:57] look next connect a blur note to soften
+[08:00] look next connect a blur note to soften the texture and smooth out the noise
+[08:17] pattern after connecting a displaced
+[08:20] pattern after connecting a displaced node to the blur node connect the
+[08:22] node to the blur node connect the previously dropped noise as the second
+[08:24] previously dropped noise as the second input this process adds more complex and
+[08:27] input this process adds more complex and detailed Distortion Effects by using
+[08:28] detailed Distortion Effects by using noise after after applying the blur
+[08:48] effect adjust the noise to create the
+[08:51] effect adjust the noise to create the desired effect
+[09:09] bring in a comp top and connect it after
+[09:12] bring in a comp top and connect it after the blur node change the comp operation
+[09:14] the blur node change the comp operation to Overlay and then connect the noise to
+[09:16] to Overlay and then connect the noise to the comp node
+[09:34] the reason for using the comp node is to
+[09:36] the reason for using the comp node is to combine multiple images to create a
+[09:38] combine multiple images to create a final visual effect the overlay
+[09:40] final visual effect the overlay operation is chosen because it Blends
+[09:42] operation is chosen because it Blends two images enhancing the bright areas
+[09:45] two images enhancing the bright areas while leaving the dark areas intact this
+[09:47] while leaving the dark areas intact this allows for a natural integration of the
+[09:49] allows for a natural integration of the noise over the image this process helps
+[09:51] noise over the image this process helps emphasize textures and details making
+[09:53] emphasize textures and details making the moving paper-like effect richer and
+[09:55] the moving paper-like effect richer and more
+[09:57] Dynamic finally connect the null node to
+[10:00] Dynamic finally connect the null node to the out node and then link the movie
+[10:03] the out node and then link the movie file out node to export the final video
+[10:06] file out node to export the final video the null node serves as a clean output
+[10:08] the null node serves as a clean output Point ensuring the signal is correctly
+[10:10] Point ensuring the signal is correctly routed the out node passes the signal to
+[10:13] routed the out node passes the signal to the final output stage while the movie
+[10:15] the final output stage while the movie file out node encodes and saves the
+[10:18] file out node encodes and saves the composition in the desired video format
+[10:20] composition in the desired video format completing the process of rendering and
+[10:22] completing the process of rendering and exporting the thermal vision effect
+[10:34] here we've created the thermal vision
+[10:35] here we've created the thermal vision effect together I hope this tutorial has
+[10:38] effect together I hope this tutorial has helped you gain confidence in learning
+[10:40] helped you gain confidence in learning new techniques and inspired you to work
+[10:43] new techniques and inspired you to work creatively through this process I also
+[10:46] creatively through this process I also hope you've gained valuable experience
+[10:48] hope you've gained valuable experience with touch designer you can download
+[10:50] with touch designer you can download more project files and assets from my
+[10:52] more project files and assets from my patreon so use them whenever you need by
+[10:56] patreon so use them whenever you need by subscribing you'll also be able to
+[10:58] subscribing you'll also be able to access even more EX exciting and
+[10:59] access even more EX exciting and creative content quickly I hope I can
+[11:02] creative content quickly I hope I can support your creative Journey keep
+[11:04] support your creative Journey keep enjoying new challenges and creating
+[11:06] enjoying new challenges and creating amazing works I'm cheering you on see
+[11:08] amazing works I'm cheering you on see you in the next video bye

@@ -1,0 +1,261 @@
+# CRT/analog distorted TV screen effect (touchdesigner tutorial)
+# phase space · https://www.youtube.com/watch?v=3rPiO73Ny_g · 26 min
+
+[00:00] in this video I'm going to show how to
+[00:02] in this video I'm going to show how to make this kind of distorted analog CRT
+[00:05] make this kind of distorted analog CRT screen effect in touch
+[00:25] designer so first let's set the
+[00:28] designer so first let's set the resolution with a constant
+[00:38] chop then I'll get a movie file in to
+[00:41] chop then I'll get a movie file in to get a video that I'm going to apply the
+[00:43] get a video that I'm going to apply the effect to you can of course apply the
+[00:45] effect to you can of course apply the effect to anything including another
+[00:47] effect to anything including another Network you've built I'll choose this
+[00:49] Network you've built I'll choose this one that I downloaded from pexels and
+[00:52] one that I downloaded from pexels and I'll set the
+[00:58] resolution
+[01:05] and I'll set it to
+[01:08] 32bit now let's get a base which I'll
+[01:11] 32bit now let's get a base which I'll build the main effect
+[01:28] in
+[01:32] I'll get a resolution top and I'll
+[01:35] I'll get a resolution top and I'll reference the input
+[01:58] resolution
+[02:09] and I'm going to multiply it by 085 so
+[02:12] and I'm going to multiply it by 085 so we have a slightly smaller resolution
+[02:14] we have a slightly smaller resolution than the
+[02:19] input now I want to isolate the red
+[02:22] input now I want to isolate the red green and blue components of the image
+[02:25] green and blue components of the image to do this I can use the channel mix
+[02:28] to do this I can use the channel mix top
+[02:48] and for red I make the green and blue
+[02:51] and for red I make the green and blue cells zero for green I make the red and
+[02:54] cells zero for green I make the red and blue cells zero and for blue I make the
+[02:57] blue cells zero and for blue I make the red and green cells zero
+[03:05] now I'll attach a null to each of these
+[03:08] now I'll attach a null to each of these and call them red green and
+[03:28] blue
+[03:40] these now contain the information about
+[03:41] these now contain the information about how red green or blue to make the red
+[03:44] how red green or blue to make the red green and blue dots that make up the
+[03:46] green and blue dots that make up the image now I'm going to set up the
+[03:48] image now I'm going to set up the positioning information this is going to
+[03:50] positioning information this is going to specify where each dot should be in 2D
+[03:53] specify where each dot should be in 2D space so I'm going to use red to specify
+[03:56] space so I'm going to use red to specify horizontal position and green to specify
+[03:59] horizontal position and green to specify vert vertical
+[04:28] position
+[04:48] then we need to change the range so I'll
+[04:50] then we need to change the range so I'll get the math
+[04:58] top
+[05:00] top I'll change it from 0 to one to using
+[05:02] I'll change it from 0 to one to using the input width divided by a
+[05:12] th and I'll do the same but with height
+[05:15] th and I'll do the same but with height for the Y
+[05:24] coordinates then we combine them with a
+[05:26] coordinates then we combine them with a reorder top so we have the red and green
+[05:29] reorder top so we have the red and green information in the same
+[05:34] top now there is more to do here but
+[05:37] top now there is more to do here but first I will set up the instancing so
+[05:39] first I will set up the instancing so that you can see what's actually
+[05:41] that you can see what's actually happening more clearly so I'll add a
+[05:43] happening more clearly so I'll add a null and call it pause for
+[05:48] position now I'm using these tops to
+[05:51] position now I'm using these tops to instance a circle so I will get a circle
+[05:55] instance a circle so I will get a circle so I'm going to reduce the divisions
+[05:58] so I'm going to reduce the divisions down to six which makes
+[06:03] hexagons I'm going to add in a transform
+[06:05] hexagons I'm going to add in a transform soap and set the uniform scale to be
+[06:08] soap and set the uniform scale to be really
+[06:24] small and I'm going to plug this into a
+[06:28] small and I'm going to plug this into a goo
+[06:32] now I'm going to switch instancing on
+[06:34] now I'm going to switch instancing on then put pause as the translate operator
+[06:38] then put pause as the translate operator and remember R specifies are x
+[06:40] and remember R specifies are x coordinates and G specifies are Y
+[06:50] coordinates now I'll copy this a couple
+[06:52] coordinates now I'll copy this a couple of
+[06:53] of times and then I'm going to go into the
+[06:56] times and then I'm going to go into the instance 2 Tab and set the color
+[06:58] instance 2 Tab and set the color operator to the red top and put in
+[07:15] RGB I'm going to do the same for the
+[07:18] RGB I'm going to do the same for the others except putting green and
+[07:28] blue
+[07:46] now I want to render these all
+[07:47] now I want to render these all separately so I'll get three render
+[07:58] tops
+[08:21] and I need a camera and a
+[08:28] light
+[08:39] and I'm going to get a comp top and set
+[08:41] and I'm going to get a comp top and set the type to
+[08:53] screen and now I'll view the
+[08:58] output
+[09:02] and I forgot to set the resolution of
+[09:03] and I forgot to set the resolution of these renders so I'll do that
+[09:28] now
+[09:51] and I'll set the camera projection to
+[09:55] and I'll set the camera projection to orthographic and I'll add in a constant
+[09:58] orthographic and I'll add in a constant chop and call it Zoom then I'll paste
+[10:01] chop and call it Zoom then I'll paste the reference into the camera or
+[10:19] width and if I slide this up and down
+[10:21] width and if I slide this up and down you can see we have this grid and at the
+[10:24] you can see we have this grid and at the moment the RG andb hexagons are all on
+[10:27] moment the RG andb hexagons are all on top of each other and blend
+[10:32] together we want to offset the red
+[10:34] together we want to offset the red slightly to the left and the blue
+[10:36] slightly to the left and the blue slightly to the right to emulate a CRT
+[10:49] screen and then I'm going to copy this
+[10:51] screen and then I'm going to copy this and paste the reference here but
+[10:53] and paste the reference here but multiply it by minus one so it's an
+[10:55] multiply it by minus one so it's an equal but opposite
+[10:58] equal but opposite effect
+[11:07] the other thing I want to do is offset
+[11:09] the other thing I want to do is offset every other line vertically the way that
+[11:12] every other line vertically the way that I'm going to do that is to first get a
+[11:14] I'm going to do that is to first get a pattern chop and make the type
+[11:23] Square I'm then going to make the length
+[11:25] Square I'm then going to make the length the same as the width of the
+[11:27] the same as the width of the pixels
+[11:30] pixels and make the number of Cycles half of
+[11:42] this I'm then going to do chop to
+[11:49] top and I'm going to make this 32
+[11:53] top and I'm going to make this 32 bit now this is our data but I want it
+[11:56] bit now this is our data but I want it to affect the position vertically rather
+[11:58] to affect the position vertically rather than than horizontally so I'm going to
+[12:00] than than horizontally so I'm going to use a channel mix to turn this into G
+[12:16] data then I'm going to use a fit top to
+[12:19] data then I'm going to use a fit top to change this from being one pixel High to
+[12:21] change this from being one pixel High to the height of the resolution I
+[12:27] want
+[12:51] so you can see we've got alternating
+[12:53] so you can see we've got alternating black and green vertical
+[12:57] lines
+[12:59] lines now I'm going to use a level top and
+[13:01] now I'm going to use a level top and bring down the brightness to
+[13:22] .003 and then use a comp top and set the
+[13:26] .003 and then use a comp top and set the type to
+[13:27] type to add
+[13:37] and now you can see that every other
+[13:39] and now you can see that every other column is offset slightly and you can
+[13:42] column is offset slightly and you can adjust how big the offset is using the
+[13:57] brightness
+[14:04] so I'll zoom out
+[14:07] so I'll zoom out again and I've still got some more work
+[14:09] again and I've still got some more work to do but you can see that it now looks
+[14:11] to do but you can see that it now looks somewhat like a CRT
+[14:15] screen you may be wondering why I didn't
+[14:17] screen you may be wondering why I didn't use an arrangement of rectangles like
+[14:19] use an arrangement of rectangles like you can see on actual CRT screens well I
+[14:23] you can see on actual CRT screens well I actually did try that initially but I
+[14:25] actually did try that initially but I found that no matter how I adjusted
+[14:27] found that no matter how I adjusted things it always produced Ed these kind
+[14:29] things it always produced Ed these kind of patterns when I zoomed out that just
+[14:31] of patterns when I zoomed out that just didn't look good so I spent a while
+[14:33] didn't look good so I spent a while experimenting with different shapes and
+[14:35] experimenting with different shapes and offsets and things and I ended up with
+[14:37] offsets and things and I ended up with the arrangement that I'm showing in this
+[14:39] the arrangement that I'm showing in this video feel free to play around with any
+[14:41] video feel free to play around with any element of how this is arranged though
+[14:43] element of how this is arranged though to get the effect that you
+[14:48] want now I'm going to add parameters to
+[14:50] want now I'm going to add parameters to this base so that it's easier to
+[14:53] this base so that it's easier to adjust I'm going to add
+[14:57] Zoom
+[15:16] density
+[15:27] scale
+[15:31] horizontal
+[15:46] offset and vertical
+[15:57] offset
+[16:15] and I will copy these parameters and
+[16:17] and I will copy these parameters and paste them where they need to
+[16:27] be
+[17:47] so that's the main effect and of course
+[17:50] so that's the main effect and of course you can play around with the parameters
+[17:52] you can play around with the parameters and you can even play around with things
+[17:54] and you can even play around with things like the shape of the pixels if you
+[17:57] like the shape of the pixels if you want
+[17:59] want now I'm going to do a bit of
+[18:01] now I'm going to do a bit of postprocessing first I want to make it a
+[18:03] postprocessing first I want to make it a bit noisy so I'm going to get a noise
+[18:06] bit noisy so I'm going to get a noise top set it to random set the seed to ABS
+[18:10] top set it to random set the seed to ABS time.
+[18:14] seconds I'll set the
+[18:23] resolution and I'm going to turn
+[18:25] resolution and I'm going to turn monochrome
+[18:27] monochrome off I'll set the amplitude to
+[18:37] 06 now I'm going to get a comp top and
+[18:40] 06 now I'm going to get a comp top and set it to
+[18:57] add
+[18:59] add now I'm going to add in a lens to store
+[19:01] now I'm going to add in a lens to store and set it to about
+[19:13] 3 you can see that this makes the shape
+[19:15] 3 you can see that this makes the shape more like a CRT
+[19:23] screen now I'm going to add in
+[19:27] screen now I'm going to add in bloom
+[19:34] this is a pretty important part of the
+[19:36] this is a pretty important part of the effect cuz it's like the light coming
+[19:38] effect cuz it's like the light coming out of the
+[19:57] screen
+[20:21] now I'm going to get a transform top to
+[20:23] now I'm going to get a transform top to get rid of the transparency
+[20:27] get rid of the transparency again
+[20:36] now I want it to be a bit softer but
+[20:39] now I want it to be a bit softer but just putting blur on it makes it a bit
+[20:41] just putting blur on it makes it a bit too blurry so what I did was applies the
+[20:45] too blurry so what I did was applies the blur but then put the unblurred output
+[20:47] blur but then put the unblurred output on top of this using a comp top and I
+[20:50] on top of this using a comp top and I used a level top to reduce the opacity
+[20:54] used a level top to reduce the opacity of the original image this softens the
+[20:57] of the original image this softens the look of it without removing all of the
+[21:23] sharpness then you can also add RGB
+[21:26] sharpness then you can also add RGB delay which is quite a cool effect I
+[21:28] delay which is quite a cool effect I normally set the delay quite
+[21:57] low
+[22:02] now the last thing to add is the
+[22:04] now the last thing to add is the Distortion SL scan lines so you can
+[22:07] Distortion SL scan lines so you can either add this effect before or after
+[22:09] either add this effect before or after the actual CRT effect I decided to add
+[22:12] the actual CRT effect I decided to add it after the CRT effect which kind of
+[22:15] it after the CRT effect which kind of makes it less sense logically in terms
+[22:17] makes it less sense logically in terms of emulating CRT screens but I feel like
+[22:20] of emulating CRT screens but I feel like it looks cooler for whatever reason but
+[22:22] it looks cooler for whatever reason but feel free to play around with
+[22:24] feel free to play around with this so first I'm going to add a display
+[22:28] this so first I'm going to add a display top and I will set the extends to mirror
+[22:31] top and I will set the extends to mirror and I'll make the displace weight like
+[22:34] and I'll make the displace weight like 10 then I'll get a noise
+[22:40] top and set the
+[22:47] resolution and set it to 32bit
+[22:50] resolution and set it to 32bit [Music]
+[22:55] Mono I'll set the parameters
+[23:11] and I'm going to give some movement in
+[23:13] and I'm going to give some movement in the Y and Z
+[23:26] directions
+[23:30] and I'm going to change the X scale down
+[23:32] and I'm going to change the X scale down to
+[23:34] to 017 so we get like horizontal stripes
+[23:38] 017 so we get like horizontal stripes then I'll duplicate this and adjust a
+[23:40] then I'll duplicate this and adjust a few
+[23:41] few [Music]
+[23:56] things
+[24:13] then I'll use a composite top and set
+[24:15] then I'll use a composite top and set the operation to
+[24:24] average and now I'll get a slope top and
+[24:27] average and now I'll get a slope top and set the strength to about
+[24:38] three and plug it into the displace
+[24:48] top so you can adjust this however you
+[24:50] top so you can adjust this however you want you can play around with the noise
+[24:52] want you can play around with the noise parameters to get different styles and
+[24:55] parameters to get different styles and effects and you can adjust the strength
+[24:57] effects and you can adjust the strength and whether it affects the image
+[24:59] and whether it affects the image vertically or horizontally or
+[25:16] both as I said you could also put this
+[25:19] both as I said you could also put this effect on the video before the pixel
+[25:21] effect on the video before the pixel effect is applied like
+[25:26] so
+[26:10] I've tended to do some more effects on
+[26:12] I've tended to do some more effects on the input visuals such as using tiling
+[26:15] the input visuals such as using tiling and feedback loops like
+[26:18] and feedback loops like so but yeah that's all I will go through
+[26:20] so but yeah that's all I will go through in this video and thanks for
+[26:26] watching

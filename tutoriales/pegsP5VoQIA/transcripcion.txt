@@ -1,0 +1,284 @@
+# Blob Track [TOUCHDESIGNER TUTORIAL]
+# Xtal · https://www.youtube.com/watch?v=pegsP5VoQIA · 38 min
+
+[00:00] Hey, this is XTL. Today we're building a
+[00:02] Hey, this is XTL. Today we're building a blob track effect in Touch Designer
+[00:04] blob track effect in Touch Designer using geometry based tracking. We'll
+[00:06] using geometry based tracking. We'll combine SOP and TOP workflows to
+[00:08] combine SOP and TOP workflows to visualize dynamic organic shapes in real
+[00:10] visualize dynamic organic shapes in real time. We're going to take the standard
+[00:12] time. We're going to take the standard blob track effect a step further by
+[00:15] blob track effect a step further by adding motion trails that capture not
+[00:17] adding motion trails that capture not just the outline of the subject, but
+[00:18] just the outline of the subject, but also the movement across its surface.
+[00:21] also the movement across its surface. I'll walk you through how to create a
+[00:22] I'll walk you through how to create a more immersive visual effect using
+[00:24] more immersive visual effect using geometry and displacement techniques.
+[00:26] geometry and displacement techniques. Let's get started.
+[00:31] [Music]
+[00:40] First, we import the source video that
+[00:41] First, we import the source video that we'll be applying the effect to. This
+[00:43] we'll be applying the effect to. This will serve as the base input for our
+[00:45] will serve as the base input for our blob track processing.
+[00:50] [Music]
+[01:00] We start by loading the video into a
+[01:02] We start by loading the video into a movie file in top, then connect it to a
+[01:04] movie file in top, then connect it to a fit top to adjust the resolution. This
+[01:07] fit top to adjust the resolution. This lets us scale the input to match our
+[01:08] lets us scale the input to match our desired output aspect ratio.
+[01:12] desired output aspect ratio. [Music]
+[01:29] [Music] Add a constant and set its resolution to
+[01:33] Add a constant and set its resolution to 1,024x768. This will serve as our
+[01:35] 1,024x768. This will serve as our reference size, ensuring consistent
+[01:36] reference size, ensuring consistent resolution across nodes, including the
+[01:39] resolution across nodes, including the fit.
+[01:43] [Music]
+[02:26] Before applying the displace effect, we
+[02:28] Before applying the displace effect, we first create a noise. This will act as
+[02:31] first create a noise. This will act as the displacement map to distort the
+[02:32] the displacement map to distort the pixels of our video.
+[02:44] [Music]
+[03:41] [Music] Connect the noise to a displace to apply
+[03:43] Connect the noise to a displace to apply the distortion effect. Set the displace
+[03:45] the distortion effect. Set the displace weight to 0.04 for a more subtle refined
+[03:48] weight to 0.04 for a more subtle refined distortion.
+[03:54] [Music]
+[04:11] Next, we connect the fit to a text 3D to
+[04:14] Next, we connect the fit to a text 3D to convert the 2D video into a 3D texture.
+[04:17] convert the 2D video into a 3D texture. This sets it up for further geometry
+[04:19] This sets it up for further geometry based processing.
+[04:21] based processing. [Music]
+[04:32] [Music] Add a time machine and connect it to the
+[04:34] Add a time machine and connect it to the text 3D and displace. This stores
+[04:36] text 3D and displace. This stores temporal changes in the video, enabling
+[04:38] temporal changes in the video, enabling frame comparison or motion based
+[04:40] frame comparison or motion based analysis.
+[04:47] [Music]
+[05:20] Connect the cache to store previous
+[05:21] Connect the cache to store previous frame data, enabling visual effects that
+[05:23] frame data, enabling visual effects that evolve over time.
+[05:26] evolve over time. [Music]
+[05:44] Connect the core of the effect the blob
+[05:46] Connect the core of the effect the blob track node. This node detects motion or
+[05:48] track node. This node detects motion or changing regions within the video and
+[05:50] changing regions within the video and tracks them as geometry playing a
+[05:52] tracks them as geometry playing a crucial role in generating organic
+[05:54] crucial role in generating organic shapes in real time.
+[05:56] shapes in real time. [Music]
+[07:30] [Music] Connect a null node after the blob track
+[07:32] Connect a null node after the blob track node. The null node helps organize the
+[07:34] node. The null node helps organize the data flow cleanly and makes it easier to
+[07:36] data flow cleanly and makes it easier to manage connections to subsequent nodes.
+[07:44] [Music]
+[07:53] [Music] Create a select top and connect it to
+[07:55] Create a select top and connect it to the null node. The select is useful for
+[07:57] the null node. The select is useful for isolating specific channels or
+[07:59] isolating specific channels or components you want to work with.
+[08:07] So far, we've built the basic foundation
+[08:09] So far, we've built the basic foundation of the blob track effect. Now, I'll show
+[08:12] of the blob track effect. Now, I'll show you how to use circular geometry to
+[08:14] you how to use circular geometry to highlight the outlines of subjects
+[08:16] highlight the outlines of subjects within the video, making the traditional
+[08:18] within the video, making the traditional blob tracking effect more unique and
+[08:20] blob tracking effect more unique and visually
+[08:28] striking. Connect the circle null and
+[08:30] striking. Connect the circle null and geometry in sequence. This setup helps
+[08:33] geometry in sequence. This setup helps organize the circular geometry cleanly
+[08:35] organize the circular geometry cleanly and prepares it for placement in the
+[08:42] scene. Create an additional
+[08:51] [Music]
+[08:55] [Music] geo. Add a camera to the scene. The
+[08:58] geo. Add a camera to the scene. The camera is essential for properly
+[08:59] camera is essential for properly rendering the 3D geometry from the
+[09:01] rendering the 3D geometry from the desired
+[09:03] desired [Music]
+[09:11] viewpoint. Bring in a constant and
+[09:13] viewpoint. Bring in a constant and connect it to the first geometry. This
+[09:15] connect it to the first geometry. This allows you to easily adjust the color
+[09:17] allows you to easily adjust the color later on.
+[09:22] [Music]
+[09:33] Next, create two render tops. This
+[09:35] Next, create two render tops. This allows us to render different views or
+[09:36] allows us to render different views or effects simultaneously.
+[09:38] effects simultaneously. [Music]
+[10:03] [Music] create a select to isolate the specific
+[10:05] create a select to isolate the specific channels or data we need. This step
+[10:07] channels or data we need. This step prepares the data to be accurately
+[10:09] prepares the data to be accurately passed onto the geometry later. Rename
+[10:12] passed onto the geometry later. Rename the select to U for clarity.
+[10:14] the select to U for clarity. [Music]
+[10:25] [Music] Create three more select to isolate the
+[10:27] Create three more select to isolate the V, width, and height channels
+[10:30] V, width, and height channels individually. These separated data
+[10:32] individually. These separated data channels are then connected to the geo,
+[10:34] channels are then connected to the geo, controlling the geometry's position and
+[10:36] controlling the geometry's position and scale. This allows for more precise
+[10:39] scale. This allows for more precise manipulation of each subject's shape and
+[10:41] manipulation of each subject's shape and movement within the scene.
+[10:47] [Music]
+[11:12] Connect a DAT to SOP node to each of the
+[11:14] Connect a DAT to SOP node to each of the select tops you created. This converts
+[11:17] select tops you created. This converts the selected channel data into point
+[11:19] the selected channel data into point data for geometry, enabling position and
+[11:21] data for geometry, enabling position and scale adjustments within the go.
+[11:27] [Music]
+[14:32] Connect a chop to node to each of the
+[14:34] Connect a chop to node to each of the dat nodes for U, V, width, and height.
+[14:38] dat nodes for U, V, width, and height. This step converts the data into chop
+[14:40] This step converts the data into chop format, allowing us to use it for
+[14:42] format, allowing us to use it for animating or deforming the geometry.
+[14:46] animating or deforming the geometry. [Music]
+[15:44] Rename each chop to stop node to R and G
+[15:47] Rename each chop to stop node to R and G respectively. This helps keep channel
+[15:49] respectively. This helps keep channel management clear and organized.
+[15:57] [Music]
+[16:10] [Music] Connect the R and G chop to stop nodes
+[16:12] Connect the R and G chop to stop nodes to a recorder node. The recorder is used
+[16:14] to a recorder node. The recorder is used to store and play back the data. Adjust
+[16:17] to store and play back the data. Adjust the recorder settings. Set the output
+[16:19] the recorder settings. Set the output green to input two and set the output
+[16:22] green to input two and set the output blue to zero. Make sure to set the pixel
+[16:24] blue to zero. Make sure to set the pixel format to 32bit for high precision data
+[16:27] format to 32bit for high precision data representation.
+[16:30] [Music]
+[17:20] Repeat the same process for the R1 and
+[17:22] Repeat the same process for the R1 and G1 nodes. Set output green to input two,
+[17:26] G1 nodes. Set output green to input two, output blue to zero, and make sure the
+[17:28] output blue to zero, and make sure the pixel format is set to 32bit.
+[17:34] [Music]
+[18:01] Connect a null to each of the two
+[18:02] Connect a null to each of the two recorder nodes.
+[18:03] recorder nodes. Rename the first one to position and the
+[18:06] Rename the first one to position and the second one to scale to clearly
+[18:08] second one to scale to clearly distinguish them for geometry control
+[18:09] distinguish them for geometry control later.
+[18:11] later. [Music]
+[18:33] Then connect the position and scale null
+[18:36] Then connect the position and scale null tops to go one and go two respectively.
+[18:39] tops to go one and go two respectively. This allows the geometry's position and
+[18:41] This allows the geometry's position and scale to be driven by the external data.
+[18:49] [Music]
+[20:53] Connect a feedback top to render one to
+[20:55] Connect a feedback top to render one to create a trail effect. Feedback
+[20:57] create a trail effect. Feedback accumulates information from previous
+[20:59] accumulates information from previous frames, allowing motion to leave visual
+[21:01] frames, allowing motion to leave visual traces over time. As small points
+[21:04] traces over time. As small points overlap, their color intensifies,
+[21:06] overlap, their color intensifies, creating a richer, more expressive
+[21:08] creating a richer, more expressive visual result that emphasizes motion and
+[21:10] visual result that emphasizes motion and continuity.
+[21:12] continuity. [Music]
+[21:45] To apply the trailing outlines of the
+[21:47] To apply the trailing outlines of the geometry based subjects onto the video,
+[21:49] geometry based subjects onto the video, we'll connect a select and a null top to
+[21:51] we'll connect a select and a null top to the
+[21:52] the displace. This allows the edge shapes of
+[21:54] displace. This allows the edge shapes of the geometry to influence the video
+[21:56] the geometry to influence the video through distortion, adding a more
+[21:58] through distortion, adding a more immersive and dynamic visual effect.
+[22:04] [Music]
+[23:31] Increase the brightness in the level to
+[23:33] Increase the brightness in the level to enhance the visibility of the trails.
+[23:36] enhance the visibility of the trails. This makes the outlines of the subject
+[23:37] This makes the outlines of the subject stand out more clearly and creates a
+[23:39] stand out more clearly and creates a stronger visual impact.
+[23:42] stronger visual impact. [Music]
+[24:43] To combine the previously created blob
+[24:45] To combine the previously created blob track effect with the geometry trails,
+[24:47] track effect with the geometry trails, we'll use a composite top. By setting
+[24:50] we'll use a composite top. By setting the operation to over, both effects will
+[24:52] the operation to over, both effects will blend together seamlessly into a single
+[24:54] blend together seamlessly into a single unified output.
+[24:59] [Music]
+[25:49] [Music] Finally, we'll generate numerical data
+[25:51] Finally, we'll generate numerical data to be used alongside the blob track
+[25:53] to be used alongside the blob track effect. This number can represent the
+[25:55] effect. This number can represent the real-time count of tracked objects and
+[25:58] real-time count of tracked objects and can also serve as an interactive visual
+[26:00] can also serve as an interactive visual element within the
+[26:01] element within the composition. While the trail details
+[26:04] composition. While the trail details were created using select dot2 and chop
+[26:06] were created using select dot2 and chop to sop to generate geometry for
+[26:08] to sop to generate geometry for numerical data we'll use select.2 and
+[26:11] numerical data we'll use select.2 and math. This approach is ideal for
+[26:13] math. This approach is ideal for calculating values such as the number of
+[26:15] calculating values such as the number of tracked objects or total metrics which
+[26:17] tracked objects or total metrics which can then be displayed as text or used in
+[26:19] can then be displayed as text or used in UI
+[26:25] elements. Create three select nodes and
+[26:27] elements. Create three select nodes and rename them to U, V, and V respectively.
+[26:31] rename them to U, V, and V respectively. Then connect each one to a DAT to SOP
+[26:33] Then connect each one to a DAT to SOP node. The reason for clearly naming the
+[26:35] node. The reason for clearly naming the select nodes and connecting them today
+[26:37] select nodes and connecting them today to SOP nodes is to manage and convert
+[26:39] to SOP nodes is to manage and convert each channel independently, making it
+[26:42] each channel independently, making it easier to control in later stages.
+[26:44] easier to control in later stages. [Music]
+[27:07] Next, connect at to nodes to each of the
+[27:09] Next, connect at to nodes to each of the U, V, and V select nodes, renaming them
+[27:13] U, V, and V select nodes, renaming them to X, Y, and ID,
+[27:16] to X, Y, and ID, respectively. Set the output mode of
+[27:18] respectively. Set the output mode of each DAT to SOP to channel per column.
+[27:20] each DAT to SOP to channel per column. Then change the first row to names and
+[27:22] Then change the first row to names and the first column to values to correctly
+[27:24] the first column to values to correctly map the data.
+[27:27] map the data. [Music]
+[28:55] [Music] Next, connect math nodes to both the X
+[28:57] Next, connect math nodes to both the X and Y nodes.
+[28:59] and Y nodes. [Music]
+[29:39] Connect the previously created constant
+[29:41] Connect the previously created constant node to the math nodes to provide size
+[29:43] node to the math nodes to provide size values.
+[29:54] [Music]
+[30:04] Next, use a merge node to combine the
+[30:06] Next, use a merge node to combine the math one, math 2, and ID nodes into one.
+[30:16] [Music]
+[30:46] Connect a rename node to the merge node.
+[30:48] Connect a rename node to the merge node. Then set the two field to X I and text
+[30:51] Then set the two field to X I and text respectively.
+[31:03] [Music]
+[31:18] Connect a chop to stop node to the
+[31:19] Connect a chop to stop node to the rename node and enable the include names
+[31:25] [Music]
+[31:29] option. Connect the chop to sop node to
+[31:32] option. Connect the chop to sop node to the text comp to complete the setup. You
+[31:35] the text comp to complete the setup. You can then adjust the font and size of the
+[31:36] can then adjust the font and size of the text as needed.
+[31:47] [Music]
+[32:57] By using the previously created select
+[32:59] By using the previously created select nodes to connect additional text to the
+[33:01] nodes to connect additional text to the composite, all three effects will be
+[33:03] composite, all three effects will be displayed simultaneously.
+[33:06] [Music]
+[33:34] Connect a transform node to the comp
+[33:36] Connect a transform node to the comp node to adjust the size of the final
+[33:37] node to adjust the size of the final output.
+[33:43] [Music]
+[34:14] Connect the null res and move file out
+[34:16] Connect the null res and move file out nodes in sequence to prepare the setup
+[34:18] nodes in sequence to prepare the setup for optimal final output.
+[34:29] [Music]
+[34:47] I highly recommend experimenting with
+[34:49] I highly recommend experimenting with the colors. of the constant text and
+[34:52] the colors. of the constant text and blob track connected to the geo,
+[34:54] blob track connected to the geo, adjusting them to match the feel of your
+[34:56] adjusting them to match the feel of your footage and develop your unique style.
+[35:00] footage and develop your unique style. Use the tips I've shared as a starting
+[35:01] Use the tips I've shared as a starting point, and don't hesitate to add nodes
+[35:04] point, and don't hesitate to add nodes or tweak parameters to explore and find
+[35:06] or tweak parameters to explore and find what works best for you.
+[35:15] [Music]
+[36:51] How was today's tutorial? I hope you
+[36:54] How was today's tutorial? I hope you enjoyed it. As an artist, I share
+[36:56] enjoyed it. As an artist, I share technical tips while continuing to learn
+[36:58] technical tips while continuing to learn and grow myself. No matter where you are
+[37:00] and grow myself. No matter where you are in your creative journey, my hope is
+[37:02] in your creative journey, my hope is that this video brings you a bit of
+[37:04] that this video brings you a bit of inspiration. Under the name XTL, I
+[37:07] inspiration. Under the name XTL, I archive my process and works with the
+[37:09] archive my process and works with the vision of helping others through what I
+[37:11] vision of helping others through what I create. Thank you for your support
+[37:13] create. Thank you for your support today. This project file is available
+[37:15] today. This project file is available for download on my Patreon. See you next
+[37:18] for download on my Patreon. See you next time and take care.
+[37:21] time and take care. [Music]

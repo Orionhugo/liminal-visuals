@@ -1,0 +1,211 @@
+# Let's Make a Color Depth Map · Xtal
+# https://www.youtube.com/watch?v=xC1nFKRuC5U
+
+[00:00] Hello, this is Extal. In this tutorial,
+[00:03] Hello, this is Extal. In this tutorial, we'll create a color depth map in Touch
+[00:05] we'll create a color depth map in Touch Designer, transforming regular images or
+[00:08] Designer, transforming regular images or videos into depth based color
+[00:09] videos into depth based color visualizations. We'll begin by
+[00:11] visualizations. We'll begin by generating a grayscale depth map, then
+[00:14] generating a grayscale depth map, then divide the depth information into
+[00:15] divide the depth information into multiple ranges and assign different
+[00:17] multiple ranges and assign different colors to each layer. Beyond color,
+[00:20] colors to each layer. Beyond color, we'll also experiment with different
+[00:21] we'll also experiment with different composite operations to create multiple
+[00:24] composite operations to create multiple depth map styles from a single setup. By
+[00:27] depth map styles from a single setup. By the end of this tutorial, you'll have a
+[00:29] the end of this tutorial, you'll have a flexible system that can be applied to a
+[00:31] flexible system that can be applied to a variety of images and videos with full
+[00:33] variety of images and videos with full control over both depth ranges and
+[00:35] control over both depth ranges and colors.
+[00:38] Before we begin, you'll need to install
+[00:40] Before we begin, you'll need to install to depth anything to generate the depth
+[00:42] to depth anything to generate the depth map. You can find the GitHub repository
+[00:44] map. You can find the GitHub repository and installation instructions in the
+[00:46] and installation instructions in the description below.
+[00:59] First, install Python 3.11 and CUDA
+[01:02] First, install Python 3.11 and CUDA Toolkit 11.8 using the links provided on
+[01:05] Toolkit 11.8 using the links provided on the GitHub page. Then, download the
+[01:08] the GitHub page. Then, download the TADEP anything repository and follow the
+[01:10] TADEP anything repository and follow the installation steps provided on the page.
+[01:13] installation steps provided on the page. Once the installation is complete,
+[01:15] Once the installation is complete, return to Touch Designer and let's start
+[01:17] return to Touch Designer and let's start building the setup.
+[01:20] After the installation is complete,
+[01:22] After the installation is complete, locate the TADEP anything component
+[01:24] locate the TADEP anything component inside the downloaded folder and drag it
+[01:26] inside the downloaded folder and drag it directly into your Touch Designer
+[01:28] directly into your Touch Designer project. Once the component is loaded,
+[01:30] project. Once the component is loaded, make sure the engine is properly
+[01:32] make sure the engine is properly connected and ready to process the depth
+[01:34] connected and ready to process the depth information.
+[01:53] Next, import the image or video you want
+[01:56] Next, import the image or video you want to work with using a movie file in top.
+[01:58] to work with using a movie file in top. Connect it to tad depth anything and the
+[02:00] Connect it to tad depth anything and the source will be converted into a
+[02:02] source will be converted into a grayscale depth map where the brightness
+[02:04] grayscale depth map where the brightness values represent the estimated depth of
+[02:06] values represent the estimated depth of the scene.
+[02:25] To keep the network organized, add a
+[02:27] To keep the network organized, add a null top after TD depth anything. This
+[02:29] null top after TD depth anything. This gives us a clean output point for the
+[02:31] gives us a clean output point for the generated depth map and makes it easier
+[02:33] generated depth map and makes it easier to branch the signal into multiple
+[02:35] to branch the signal into multiple processing steps later.
+[03:07] From here, add a blur top to smooth out
+[03:09] From here, add a blur top to smooth out the depth map. This softens abrupt
+[03:12] the depth map. This softens abrupt transitions and reduces small depth
+[03:14] transitions and reduces small depth variations, giving us cleaner and more
+[03:16] variations, giving us cleaner and more gradual regions before separating the
+[03:18] gradual regions before separating the depth into different ranges.
+[03:58] Adjust the blur amount depending on your
+[04:00] Adjust the blur amount depending on your source image or video. Use a lower value
+[04:02] source image or video. Use a lower value to preserve more depth detail or
+[04:04] to preserve more depth detail or increase it when you want smoother
+[04:06] increase it when you want smoother transitions between the depth regions.
+[04:35] After smoothing the depth map, add a
+[04:38] After smoothing the depth map, add a level top to refine its tonal range.
+[04:40] level top to refine its tonal range. Adjust the black level, brightness,
+[04:42] Adjust the black level, brightness, gamma, or contrast as needed to create
+[04:45] gamma, or contrast as needed to create clearer separation between the depth
+[04:46] clearer separation between the depth values before we divide them into
+[04:48] values before we divide them into individual ranges.
+[05:20] Now add a threshold top to isolate a
+[05:22] Now add a threshold top to isolate a specific range of the depth map.
+[05:29] Adjust the threshold value to define
+[05:31] Adjust the threshold value to define which depth region will be included in
+[05:32] which depth region will be included in this layer.
+[05:37] [music]
+[05:47] [music] Then add a constant top and combine it
+[05:50] Then add a constant top and combine it with the threshold using a multiply top.
+[05:52] with the threshold using a multiply top. This allows us to assign a specific
+[05:54] This allows us to assign a specific color to the selected depth region.
+[06:03] Adjust the soften value to control how
+[06:05] Adjust the soften value to control how smoothly the threshold transitions
+[06:06] smoothly the threshold transitions between the selected depth regions. A
+[06:09] between the selected depth regions. A lower value creates sharper separation
+[06:11] lower value creates sharper separation while increasing it produces softer,
+[06:13] while increasing it produces softer, more gradual transitions. For this
+[06:16] more gradual transitions. For this setup, we'll keep some softness to avoid
+[06:18] setup, we'll keep some softness to avoid harsh boundaries between the color
+[06:19] harsh boundaries between the color layers.
+[06:22] layers. Duplicate the threshold constant and
+[06:24] Duplicate the threshold constant and multiply setup to create another depth
+[06:26] multiply setup to create another depth layer.
+[06:29] Then adjust the threshold value to
+[06:32] Then adjust the threshold value to isolate a different depth range and
+[06:33] isolate a different depth range and choose a new color in the constant top.
+[06:36] choose a new color in the constant top. Each branch will represent a separate
+[06:38] Each branch will represent a separate depth region, allowing us to build the
+[06:40] depth region, allowing us to build the color depth map layer by layer.
+[06:58] Repeat this process three more times,
+[07:00] Repeat this process three more times, adjusting the threshold value for each
+[07:02] adjusting the threshold value for each layer to isolate different depth ranges.
+[07:05] layer to isolate different depth ranges. Assign a different color to each
+[07:06] Assign a different color to each constant top so that every depth region
+[07:09] constant top so that every depth region has its own color. [music]
+[08:27] Once all five depth layers are ready,
+[08:30] Once all five depth layers are ready, connect each multiply top to a composite
+[08:32] connect each multiply top to a composite top. Set the operation to add to combine
+[08:34] top. Set the operation to add to combine the individually colored depth regions
+[08:36] the individually colored depth regions into a single color depth map.
+[08:42] [music]
+[08:46] Pay particular attention to the final
+[08:48] Pay particular attention to the final threshold layer which is set to around
+[08:50] threshold layer which is set to around 0.12.
+[08:51] 0.12. Because this layer covers a wider range
+[08:53] Because this layer covers a wider range of the depth map, its constant color
+[08:55] of the depth map, its constant color occupies a larger portion of the final
+[08:57] occupies a larger portion of the final composite. As a result, changing this
+[09:00] composite. As a result, changing this color has the strongest influence on the
+[09:02] color has the strongest influence on the overall color palette and atmosphere of
+[09:04] overall color palette and atmosphere of the depth map. Use this layer as the
+[09:06] the depth map. Use this layer as the base color, then adjust the remaining
+[09:08] base color, then adjust the remaining colors around it to create a balanced
+[09:10] colors around it to create a balanced palette.
+[09:42] From here, experiment with different
+[09:45] From here, experiment with different operations in the composite top and
+[09:47] operations in the composite top and observe how each one changes the
+[09:48] observe how each one changes the interaction between the depth layers.
+[09:51] interaction between the depth layers. Operations such as difference,
+[09:53] Operations such as difference, brightest, or divide can produce
+[09:55] brightest, or divide can produce completely different visual structures
+[09:57] completely different visual structures from the same setup. Try switching
+[09:59] from the same setup. Try switching between them and choose the result that
+[10:01] between them and choose the result that best matches the style you want to
+[10:03] best matches the style you want to create.
+[10:14] [music]
+[10:21] &gt;&gt; [music]
+[11:04] &gt;&gt; Next, add an edge top to extract the
+[11:06] &gt;&gt; Next, add an edge top to extract the boundaries created between the different
+[11:08] boundaries created between the different depth and color regions. This gives us
+[11:10] depth and color regions. This gives us an additional edge layer that can be
+[11:12] an additional edge layer that can be used later to emphasize the separation
+[11:14] used later to emphasize the separation between each depth range.
+[11:30] Then combine the original color depth
+[11:32] Then combine the original color depth map with the edge layer using a
+[11:34] map with the edge layer using a composite top and set the operation to
+[11:36] composite top and set the operation to overlay. This blends the extracted edges
+[11:39] overlay. This blends the extracted edges back into the image, adding more
+[11:41] back into the image, adding more definition and contrast to the
+[11:42] definition and contrast to the boundaries between the depth regions.
+[11:46] boundaries between the depth regions. &gt;&gt; [music]
+[12:23] &gt;&gt; From here, branch out from the color
+[12:25] &gt;&gt; From here, branch out from the color depth map and add an HSV adjust top.
+[12:28] depth map and add an HSV adjust top. Adjust the hue offset to shift the
+[12:30] Adjust the hue offset to shift the entire color palette at once. This is a
+[12:33] entire color palette at once. This is a quick way to explore different color
+[12:34] quick way to explore different color variations while preserving the existing
+[12:36] variations while preserving the existing depth structure.
+[13:17] &gt;&gt; [music]
+[13:20] &gt;&gt; for this version. I'll return to the
+[13:22] &gt;&gt; for this version. I'll return to the purple color palette I tested earlier
+[13:24] purple color palette I tested earlier and refine the individual colors from
+[13:26] and refine the individual colors from there.
+[14:15] Finally, fine-tune the HSV adjust
+[14:18] Finally, fine-tune the HSV adjust parameters to better match the overall
+[14:20] parameters to better match the overall color palette and balance the final
+[14:21] color palette and balance the final look.
+[14:50] &gt;&gt; [music]
+[15:04] &gt;&gt; Once you're happy with the final final
+[15:06] &gt;&gt; Once you're happy with the final final result. Add an out top to define the
+[15:08] result. Add an out top to define the final output of the network. Then
+[15:11] final output of the network. Then connect a movie file out top if you want
+[15:13] connect a movie file out top if you want to export the result as a video. Choose
+[15:15] to export the result as a video. Choose your file path and preferred output
+[15:17] your file path and preferred output settings. Then start recording to render
+[15:19] settings. Then start recording to render the final visual.
+[15:25] And that completes our color depth map
+[15:26] And that completes our color depth map setup. Throughout this tutorial, we
+[15:29] setup. Throughout this tutorial, we started by generating a grayscale depth
+[15:31] started by generating a grayscale depth map from the source image. then use that
+[15:33] map from the source image. then use that depth information to separate the image
+[15:35] depth information to separate the image into multiple ranges. By combining
+[15:38] into multiple ranges. By combining threshold, constant, and multiply tops,
+[15:41] threshold, constant, and multiply tops, we were able to assign different colors
+[15:43] we were able to assign different colors to each depth region [music] and build a
+[15:44] to each depth region [music] and build a fully customizable color depth map. From
+[15:47] fully customizable color depth map. From there, we explored different composite
+[15:49] there, we explored different composite operations, added an edge layer to bring
+[15:51] operations, added an edge layer to bring more definition into the depth
+[15:53] more definition into the depth boundaries, [music] and used HSV
+[15:55] boundaries, [music] and used HSV adjustments to further refine the
+[15:56] adjustments to further refine the overall pallet.
+[15:59] overall pallet. The important part of this setup is that
+[16:00] The important part of this setup is that there isn't one fixed result. Small
+[16:03] there isn't one fixed result. Small changes to the threshold values, colors,
+[16:05] changes to the threshold values, colors, composite operations, blur amount, and
+[16:08] composite operations, blur amount, and HSV settings can completely change the
+[16:10] HSV settings can completely change the final visual. Try experimenting with
+[16:13] final visual. Try experimenting with different combinations and adapting the
+[16:15] different combinations and adapting the values to the image or video you're
+[16:16] values to the image or video you're working with. Once the basic structure
+[16:19] working with. Once the basic structure is built, you can use the same network
+[16:21] is built, you can use the same network with a wide range of source material and
+[16:23] with a wide range of source material and continue developing your own variations
+[16:25] continue developing your own variations from it. I hope this tutorial gives you
+[16:28] from it. I hope this tutorial gives you another useful way to work with depth
+[16:29] another useful way to work with depth information inside Touch Designer.
+[16:32] information inside Touch Designer. Thanks for watching and I'll see you in
+[16:34] Thanks for watching and I'll see you in the next tutorial.
+[16:48] [music]

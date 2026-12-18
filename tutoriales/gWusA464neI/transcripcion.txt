@@ -1,0 +1,1048 @@
+# AUDIOREACTIVE PSEUDO-DATA-GRAPH DISPLACEMENT · PPPANIK
+# https://www.youtube.com/watch?v=gWusA464neI
+
+[00:00] Yeah. [music]
+[00:07] Yeah.
+[00:11] [music]
+[00:21] Yeah. [music]
+[00:34] Hello, hello, hello. This is your
+[00:37] Hello, hello, hello. This is your captain panic speaking
+[00:39] captain panic speaking and welcome to another Dutch designer
+[00:41] and welcome to another Dutch designer tutorial.
+[00:44] tutorial. Um,
+[00:47] this tutorial will be the last tutorial
+[00:49] this tutorial will be the last tutorial of 2023.
+[00:53] of 2023. So I want to take this as an a little
+[00:55] So I want to take this as an a little opportunity to say thank you for
+[01:00] opportunity to say thank you for all the support through the year. Um,
+[01:05] all the support through the year. Um, this year has been quite a lot and
+[01:11] this year has been quite a lot and um, I wasn't able to continue doing
+[01:14] um, I wasn't able to continue doing tutorials the way I wanted to. um
+[01:19] tutorials the way I wanted to. um just because the year was a lot and I've
+[01:21] just because the year was a lot and I've been struggling with depression and
+[01:24] been struggling with depression and being
+[01:26] being a neuro divergent person and
+[01:31] a neuro divergent person and yeah even though I wanted to continue
+[01:33] yeah even though I wanted to continue doing
+[01:34] doing everything like I did before I wasn't
+[01:36] everything like I did before I wasn't able to
+[01:38] able to um and only in the past few weeks or
+[01:42] um and only in the past few weeks or months
+[01:44] months um I got back on track and I am very
+[01:50] um I got back on track and I am very happy about that and I'm very
+[01:54] happy about that and I'm very happy to yeah to be back and share my
+[01:57] happy to yeah to be back and share my stuff because it quite means a lot to me
+[02:00] stuff because it quite means a lot to me and
+[02:01] and yeah so thank you for still
+[02:05] yeah so thank you for still supporting me
+[02:07] supporting me and sending me nice messages and
+[02:11] and sending me nice messages and everything and I'm really really happy
+[02:13] everything and I'm really really happy to see
+[02:16] to see what you
+[02:18] what you come up with following my tutorials and
+[02:20] come up with following my tutorials and it's it's quite a pleasure to yeah to be
+[02:24] it's it's quite a pleasure to yeah to be able to do what I do. Um so to make it
+[02:28] able to do what I do. Um so to make it short, thanks
+[02:31] short, thanks and let's get actually started.
+[02:34] and let's get actually started. Um,
+[02:36] Um, so, um, yeah, as I mentioned before,
+[02:39] so, um, yeah, as I mentioned before, this is the last tutorial of the year,
+[02:42] this is the last tutorial of the year, which also means this is the last
+[02:44] which also means this is the last tutorial of my Merry Crisis series. And
+[02:49] tutorial of my Merry Crisis series. And the series meant that I made a tutorial
+[02:54] the series meant that I made a tutorial every week in December
+[02:57] every week in December um, following
+[03:00] um, following a reference people sent me. And for this
+[03:04] a reference people sent me. And for this one, we are actually creating something
+[03:09] one, we are actually creating something of my own preference because I posted
+[03:13] of my own preference because I posted this on my Instagram recently and quite
+[03:17] this on my Instagram recently and quite a lot of people asked me to record a
+[03:20] a lot of people asked me to record a tutorial for it. And at first I don't
+[03:24] tutorial for it. And at first I don't wanted to because um I am using some of
+[03:27] wanted to because um I am using some of the techniques I am showing in my last
+[03:31] the techniques I am showing in my last tutorial.
+[03:33] tutorial. um but in a new and different way. So, I
+[03:39] um but in a new and different way. So, I made a little survey on Instagram asking
+[03:42] made a little survey on Instagram asking if it's too repetitive to use some
+[03:45] if it's too repetitive to use some techniques I've shown before in new
+[03:48] techniques I've shown before in new ways.
+[03:49] ways. And the majority of people said, "Nope,
+[03:52] And the majority of people said, "Nope, please record it." So,
+[03:56] please record it." So, um on public demand, I am recording
+[03:59] um on public demand, I am recording this.
+[04:00] this. Um yes. So actually what we can see here
+[04:04] Um yes. So actually what we can see here in the background is some pseudo
+[04:08] in the background is some pseudo data
+[04:10] data graph or line and some plops and some
+[04:14] graph or line and some plops and some text which follows this and the whole
+[04:16] text which follows this and the whole line.
+[04:18] line. This places um the image or video
+[04:22] This places um the image or video in the background. Yeah. And everything
+[04:26] in the background. Yeah. And everything is
+[04:28] is audio reactive. Um, so the line, so
+[04:31] audio reactive. Um, so the line, so actually you can't really hear it right
+[04:33] actually you can't really hear it right now. Now it might be too loud,
+[04:38] now. Now it might be too loud, but the line [music]
+[04:39] but the line [music] moves in
+[04:44] following the audio [music]
+[04:46] following the audio [music] file. Um, yes. So for this tutorial, we
+[04:50] file. Um, yes. So for this tutorial, we will cover the
+[04:52] will cover the um audio component [music]
+[04:54] and we will cover the lines and how you
+[04:59] and we will cover the lines and how you can make those lines look different or
+[05:03] can make those lines look different or move more different or make them more
+[05:08] move more different or make them more messy or or whatever or simple.
+[05:13] messy or or whatever or simple. So you can use this in in quite
+[05:15] So you can use this in in quite different ways.
+[05:17] different ways. Um then we will track text on the lines.
+[05:20] Um then we will track text on the lines. Make those little dots follow the lines
+[05:23] Make those little dots follow the lines as well.
+[05:25] as well. And then we will make the displacement
+[05:27] And then we will make the displacement and then merge everything
+[05:31] and then merge everything into the whole artwork. So
+[05:35] into the whole artwork. So yes, let's get started and I will see
+[05:40] yes, let's get started and I will see you on my
+[05:43] you on my All right. Welcome on my screen.
+[05:47] All right. Welcome on my screen. And now let's
+[05:50] And now let's let's get started.
+[05:52] let's get started. So um
+[05:55] So um the first thing we want to do
+[05:59] the first thing we want to do is to create
+[06:02] is to create our audio setup.
+[06:04] our audio setup. So, first of all, we need to bring in
+[06:09] So, first of all, we need to bring in our audio file in
+[06:13] our audio file in and then to be able to actually hear it,
+[06:16] and then to be able to actually hear it, let's bring in an audio device out.
+[06:20] let's bring in an audio device out. And
+[06:24] now, um, I will turn this off again
+[06:26] now, um, I will turn this off again because it just distracts me from
+[06:30] because it just distracts me from from recording. But you keep this on.
+[06:34] from recording. But you keep this on. And yeah, here is the default touch
+[06:36] And yeah, here is the default touch designer sound loaded in. If you want to
+[06:38] designer sound loaded in. If you want to change it, just hit this and then change
+[06:42] change it, just hit this and then change the sound.
+[06:44] the sound. Um, yeah.
+[06:46] Um, yeah. All right.
+[06:48] All right. Then I will create
+[06:53] a math
+[06:56] a math and I don't want this to be stereo. I
+[06:59] and I don't want this to be stereo. I want both of the channels combined.
+[07:03] want both of the channels combined. So for this I am going with combined
+[07:08] So for this I am going with combined channels and I will do it with average
+[07:14] channels and I will do it with average and
+[07:16] and after this we will create an analyze
+[07:23] after this we will create an analyze and for this I'm going with maximum
+[07:27] and for this I'm going with maximum because I don't want
+[07:29] because I don't want everything analyzed only the maximum.
+[07:32] everything analyzed only the maximum. You could also use RMS power. I just
+[07:36] You could also use RMS power. I just think that the maximum works works
+[07:39] think that the maximum works works better for me.
+[07:42] better for me. And
+[07:45] And then after this, we create a little
+[07:47] then after this, we create a little filter because right now it's a little
+[07:49] filter because right now it's a little bit too nervous and too too heavy. So we
+[07:54] bit too nervous and too too heavy. So we bring in a filter and we change the
+[07:56] bring in a filter and we change the filter width to something like 0.2.
+[08:00] filter width to something like 0.2. Um,
+[08:02] Um, and yeah, that's also something you can
+[08:05] and yeah, that's also something you can play with
+[08:07] play with um later because it's it it kind of
+[08:10] um later because it's it it kind of influences the video. It makes the
+[08:12] influences the video. It makes the movement more smooth or yeah, more
+[08:14] movement more smooth or yeah, more nervous.
+[08:17] nervous. And then after this, we bring in a speed
+[08:24] And then after this, we bring in a speed and we keep everything on default for
+[08:27] and we keep everything on default for this. And
+[08:31] yes, that's cool.
+[08:34] yes, that's cool. Um,
+[08:36] Um, also I want to mention that I built this
+[08:39] also I want to mention that I built this little setup based on something I
+[08:42] little setup based on something I learned from Electronode.
+[08:44] learned from Electronode. Um, so make sure to check his
+[08:48] Um, so make sure to check his audioactive stuff as well because he
+[08:51] audioactive stuff as well because he goes much more into detail why to do
+[08:55] goes much more into detail why to do which operator and I'm just using the
+[08:58] which operator and I'm just using the ones that I found useful and created
+[09:01] ones that I found useful and created this.
+[09:03] this. Um, okay. So now let's have a look at
+[09:06] Um, okay. So now let's have a look at how to use this actually.
+[09:09] how to use this actually. So now we want to make
+[09:13] So now we want to make a constant
+[09:15] a constant Um and as always we're using this
+[09:18] Um and as always we're using this constant
+[09:20] constant to use it as a reference for our
+[09:23] to use it as a reference for our resolution we will use later.
+[09:26] resolution we will use later. And then also I will make a little
+[09:28] And then also I will make a little component uh channel called speed and I
+[09:32] component uh channel called speed and I will export this
+[09:35] will export this here.
+[09:37] here. And then I will also
+[09:40] And then I will also make one channel for which I will call
+[09:44] make one channel for which I will call intersections. Oops.
+[09:47] intersections. Oops. Which will be um the intersections of
+[09:49] Which will be um the intersections of our line our graph we will use later.
+[09:55] our line our graph we will use later. And then let's head down here. So we
+[09:58] And then let's head down here. So we only need this constant later and don't
+[10:01] only need this constant later and don't have to add back over here.
+[10:05] have to add back over here. Okay. So now let's make a noise
+[10:09] Okay. So now let's make a noise and this noise will be the base for our
+[10:12] and this noise will be the base for our line later.
+[10:14] line later. So the first changes we will have to
+[10:17] So the first changes we will have to make for this noise is turn off
+[10:20] make for this noise is turn off monochrome.
+[10:22] monochrome. Then in the transform tab we will use
+[10:25] Then in the transform tab we will use this speed as a translate on the set
+[10:29] this speed as a translate on the set axis. So just make this speed active and
+[10:33] axis. So just make this speed active and drag it in here. chop the reference and
+[10:37] drag it in here. chop the reference and then we will connect this to a null
+[10:40] then we will connect this to a null which we will make visible in the
+[10:41] which we will make visible in the background.
+[10:43] background. So if you have your sound on you
+[10:48] So if you have your sound on you we will get that the movement has the
+[10:51] we will get that the movement has the same speed as our sound.
+[10:55] same speed as our sound. Um
+[10:56] Um okay. Um now for this noise
+[11:02] okay. Um now for this noise we need to set the resolution but
+[11:04] we need to set the resolution but instead of using this resolution we use
+[11:06] instead of using this resolution we use the intersections. So make sure you
+[11:09] the intersections. So make sure you don't confuse this chop the reference
+[11:12] don't confuse this chop the reference here because this resolution
+[11:16] here because this resolution will only be used in our render setup
+[11:20] will only be used in our render setup which
+[11:23] which will be the resolution of our artwork in
+[11:25] will be the resolution of our artwork in the end. And this intersections will be
+[11:29] the end. And this intersections will be the resolution for
+[11:32] the resolution for our setup which we then render. So make
+[11:36] our setup which we then render. So make sure to not confuse this. Okay.
+[11:41] sure to not confuse this. Okay. So um now
+[11:45] So um now it is a little bit hard to imagine what
+[11:49] it is a little bit hard to imagine what this will look as a line. So the first
+[11:53] this will look as a line. So the first thing we will do is make
+[11:56] thing we will do is make our line so we can actually see what's
+[11:58] our line so we can actually see what's happening. And to do that we will use
+[12:01] happening. And to do that we will use this null
+[12:04] this null and convert it to a chop.
+[12:09] and convert it to a chop. So drag this null into a top two
+[12:13] So drag this null into a top two chop. And now you can see our different
+[12:16] chop. And now you can see our different values for R, G, and B. And for our
+[12:21] values for R, G, and B. And for our setup, we only use RNG.
+[12:25] setup, we only use RNG. So you could also
+[12:27] So you could also use pixel from it.
+[12:30] use pixel from it. RG here. Um, yeah, let's actually do
+[12:34] RG here. Um, yeah, let's actually do this.
+[12:35] this. Or nope, let's not do this. Let's just
+[12:38] Or nope, let's not do this. Let's just do it like this. It It really doesn't
+[12:40] do it like this. It It really doesn't matter. And it gives us more ways to
+[12:43] matter. And it gives us more ways to manipulate this image to have all of the
+[12:46] manipulate this image to have all of the channels. So, make sure to use 32-bit
+[12:49] channels. So, make sure to use 32-bit float for this noise.
+[12:52] float for this noise. Okay. And then we need to make
+[12:57] Okay. And then we need to make this chop into a soap. And we will use
+[13:02] this chop into a soap. And we will use the R and D as some coordinates for the
+[13:05] the R and D as some coordinates for the X and the Y axis. So in the SOP, use the
+[13:10] X and the Y axis. So in the SOP, use the chop to
+[13:13] chop to and then drag the chop into it. And now
+[13:16] and then drag the chop into it. And now we need to change it from TX, TY, TZ to
+[13:20] we need to change it from TX, TY, TZ to R, and G. And since we only have two
+[13:24] R, and G. And since we only have two channels, we don't need three
+[13:26] channels, we don't need three attributes. So we can delete the last
+[13:28] attributes. So we can delete the last one.
+[13:31] one. And now you can actually see our line.
+[13:34] And now you can actually see our line. So this line is based on this noise. So
+[13:37] So this line is based on this noise. So maybe drag it over here so see it a
+[13:40] maybe drag it over here so see it a little bit bit better. And now
+[13:44] little bit bit better. And now um let's have a look what what the
+[13:47] um let's have a look what what the things do. So if we set up the period
+[13:52] things do. So if we set up the period our line gets much more round and
+[13:57] our line gets much more round and smooth.
+[13:59] smooth. And if we turn up the harmonics,
+[14:02] And if we turn up the harmonics, it will intersect a little bit more
+[14:06] it will intersect a little bit more crazy, I think. So if you turn this
+[14:09] crazy, I think. So if you turn this down, you have less movement in the
+[14:14] down, you have less movement in the intersections. If you turn it up, you
+[14:16] intersections. If you turn it up, you have more movement in every
+[14:18] have more movement in every intersection.
+[14:20] intersection. Um,
+[14:22] Um, also if you turn down,
+[14:25] also if you turn down, the amplitude gets more smooth. If you
+[14:28] the amplitude gets more smooth. If you turn it up,
+[14:30] turn it up, nothing really happens. Yeah, I think
+[14:33] nothing really happens. Yeah, I think the amplitude doesn't really matter. So,
+[14:35] the amplitude doesn't really matter. So, let's keep it on 0.5 because it just
+[14:38] let's keep it on 0.5 because it just moves our
+[14:40] moves our whole thing on the set axis and moves it
+[14:42] whole thing on the set axis and moves it far away or closer. So, the amplitude
+[14:45] far away or closer. So, the amplitude and the offset aren't really that
+[14:47] and the offset aren't really that important for this. So, it's more
+[14:51] important for this. So, it's more interesting to play with the period and
+[14:53] interesting to play with the period and the harmonics for this. Also, the
+[14:55] the harmonics for this. Also, the exponent is quite interesting.
+[14:58] exponent is quite interesting. because it gives it it a lot more
+[15:04] because it gives it it a lot more of a different look. So if you want to
+[15:07] of a different look. So if you want to play around with the exponent, feel free
+[15:09] play around with the exponent, feel free to do so.
+[15:12] to do so. Um okay.
+[15:15] Um okay. Um now let's have a look at another
+[15:17] Um now let's have a look at another thing which is quite interesting to
+[15:18] thing which is quite interesting to manipulate
+[15:20] manipulate this line which is a limit. So let's
+[15:24] this line which is a limit. So let's bring in a limit.
+[15:27] bring in a limit. after this um this noise
+[15:31] after this um this noise and let's have a look at what this does.
+[15:34] and let's have a look at what this does. So in the first um parameter tab we
+[15:38] So in the first um parameter tab we don't want to change anything. So head
+[15:40] don't want to change anything. So head over into the quantise
+[15:42] over into the quantise and when we quantize the values of our
+[15:46] and when we quantize the values of our color
+[15:49] color um we get this really interesting
+[15:52] um we get this really interesting geometric
+[15:53] geometric look onto our line. So the smaller our
+[15:57] look onto our line. So the smaller our steps are,
+[16:00] steps are, um,
+[16:02] um, the smaller our geometric intersections
+[16:05] the smaller our geometric intersections get.
+[16:07] get. And the bigger we get, the bigger the
+[16:10] And the bigger we get, the bigger the step is. And that's because
+[16:13] step is. And that's because um, we are doing some sort of pixelation
+[16:17] um, we are doing some sort of pixelation on here. So the steps from each value
+[16:21] on here. So the steps from each value are getting bigger. So just like a I
+[16:24] are getting bigger. So just like a I don't know a staircase and first you
+[16:27] don't know a staircase and first you have really little stairs
+[16:31] have really little stairs and here the stairs are getting bigger.
+[16:33] and here the stairs are getting bigger. So if I
+[16:35] So if I make this you can you can see what's
+[16:38] make this you can you can see what's happening.
+[16:40] happening. Um and that's what's also happening
+[16:42] Um and that's what's also happening here. So the bigger this value step
+[16:46] here. So the bigger this value step gets, the bigger our steps get, which is
+[16:51] gets, the bigger our steps get, which is the same thing I just said. Um, yeah. So
+[16:56] the same thing I just said. Um, yeah. So quite interesting.
+[16:57] quite interesting. Um, and let's turn it off again. And
+[17:00] Um, and let's turn it off again. And let's have a look at the quantized
+[17:02] let's have a look at the quantized position, which is also quite
+[17:03] position, which is also quite interesting because by doing that,
+[17:08] interesting because by doing that, um, we are getting
+[17:13] this kind of look
+[17:16] this kind of look um which also plays with the
+[17:19] um which also plays with the intersections
+[17:21] intersections of our um of our line. So the higher our
+[17:26] of our um of our line. So the higher our position step gets the less
+[17:28] position step gets the less intersections we get and this is a quite
+[17:31] intersections we get and this is a quite quite good way to get less
+[17:34] quite good way to get less intersections. We could also of course
+[17:37] intersections. We could also of course turn down the intersections here, but
+[17:40] turn down the intersections here, but this um would cause our
+[17:45] this um would cause our setup
+[17:47] setup to be less controllable. So in case we
+[17:51] to be less controllable. So in case we want this to be kind of slow, we could
+[17:54] want this to be kind of slow, we could do it like this.
+[17:58] do it like this. But then if you want to to make any
+[18:00] But then if you want to to make any changes to this, it also makes the
+[18:03] changes to this, it also makes the changes to to the speed.
+[18:07] changes to to the speed. Um, so I decided to go to leave the
+[18:10] Um, so I decided to go to leave the intersections quite high and then use
+[18:13] intersections quite high and then use this position step
+[18:17] this position step to make this um nicer to to manipulate.
+[18:21] to make this um nicer to to manipulate. So I think that's easier, but do
+[18:23] So I think that's easier, but do whatever you like. Um, okay. So, let's
+[18:28] whatever you like. Um, okay. So, let's turn this off again for now.
+[18:30] turn this off again for now. And let's bring in some some harmonics
+[18:34] And let's bring in some some harmonics to make the line more interesting. Make
+[18:35] to make the line more interesting. Make this an even number because I um I
+[18:39] this an even number because I um I really hate uneven numbers.
+[18:42] really hate uneven numbers. Um
+[18:44] Um and yeah, let's actually render this. So
+[18:51] and yeah, let's actually render this. So connect this chop two to a null
+[18:56] connect this chop two to a null and then connect it to a geometry.
+[19:02] and then connect it to a geometry. make a camera.
+[19:05] make a camera. And then to have this camera really
+[19:09] And then to have this camera really centered and so it's in the end we can
+[19:12] centered and so it's in the end we can track our numbers easily. We need to
+[19:16] track our numbers easily. We need to change this camera from a perspective
+[19:19] change this camera from a perspective camera to a autoraphic camera. Then
+[19:23] camera to a autoraphic camera. Then change the auto width to one and change
+[19:26] change the auto width to one and change this to bottom left because when we
+[19:29] this to bottom left because when we leave it on center it just centers on
+[19:32] leave it on center it just centers on our coordinate system. And as you can
+[19:34] our coordinate system. And as you can see
+[19:36] see our um our graph is only in the positive
+[19:40] our um our graph is only in the positive values. Therefore we don't need the
+[19:43] values. Therefore we don't need the negative coordinate system.
+[19:47] negative coordinate system. And therefore we need our center point
+[19:49] And therefore we need our center point to be the bottom left and not the
+[19:52] to be the bottom left and not the center. So change this bottom left. And
+[19:55] center. So change this bottom left. And then we are centered.
+[20:00] then we are centered. Um okay. So now let's make a render.
+[20:06] Um okay. So now let's make a render. And for this render we need to change
+[20:08] And for this render we need to change our resolution to our resolution we have
+[20:11] our resolution to our resolution we have here. So this is our render resolution.
+[20:14] here. So this is our render resolution. So use this
+[20:17] So use this and then connect this to a null. And now
+[20:22] and then connect this to a null. And now let's make this null visible in the
+[20:23] let's make this null visible in the background and turn off our noise here.
+[20:27] background and turn off our noise here. So now you can already see we have our
+[20:29] So now you can already see we have our line visible in the background. And
+[20:32] line visible in the background. And since it's quite hard to see,
+[20:36] since it's quite hard to see, we need to make a material. And I am
+[20:38] we need to make a material. And I am using a line material.
+[20:42] using a line material. And now let's drag this on here. P
+[20:44] And now let's drag this on here. P material. And now
+[20:47] material. And now we have our line as our material.
+[20:51] we have our line as our material. And now um
+[20:55] And now um I want to make some changes to the
+[20:57] I want to make some changes to the material. So now I'm changing the width
+[21:01] material. So now I'm changing the width now near and far because we have a 2D
+[21:04] now near and far because we have a 2D line. We don't need near and far.
+[21:08] line. We don't need near and far. And also I want this line to be plain
+[21:12] And also I want this line to be plain and white. So change both of those
+[21:15] and white. So change both of those values.
+[21:17] values. And yes,
+[21:21] looks good. And
+[21:25] looks good. And now um
+[21:28] now um I want this to be a little bit more more
+[21:31] I want this to be a little bit more more edgy. So, let's turn down the
+[21:33] edgy. So, let's turn down the intersections to to 50
+[21:36] intersections to to 50 or maybe even to something like 25.
+[21:41] or maybe even to something like 25. Yeah, that's cool.
+[21:45] Yeah, that's cool. And now,
+[21:47] And now, um because if we go down with the
+[21:49] um because if we go down with the intersections, we can see a little bit
+[21:51] intersections, we can see a little bit better where where the
+[21:54] better where where the intersections are because I want tiny
+[21:58] intersections are because I want tiny little dots on every intersection.
+[22:02] little dots on every intersection. And to do that we will just copy this
+[22:06] And to do that we will just copy this whole thing. So the geo the line and the
+[22:09] whole thing. So the geo the line and the render. So copy this
+[22:14] and then yeah let's leave this on line
+[22:17] and then yeah let's leave this on line and let's call this points. Oops. So we
+[22:20] and let's call this points. Oops. So we can
+[22:22] can um
+[22:24] um see the difference a little bit better.
+[22:26] see the difference a little bit better. And then in this points setup turn down
+[22:29] And then in this points setup turn down the draw lines and head into the points
+[22:32] the draw lines and head into the points and draw points.
+[22:35] and draw points. And like this we get our points wherever
+[22:39] And like this we get our points wherever our intersections are. And now we also
+[22:43] our intersections are. And now we also need to change the geometries in the
+[22:45] need to change the geometries in the render. So this will be our line render.
+[22:50] render. So this will be our line render. So here, drag in the geometry
+[22:55] one. And in our second one, we call this
+[23:00] one. And in our second one, we call this points. Oops. Obsella.
+[23:05] points. Oops. Obsella. Um, don't delete this. Just keep it.
+[23:08] Um, don't delete this. Just keep it. Call it points.
+[23:11] Call it points. Okay. And then in the render, drag in
+[23:15] Okay. And then in the render, drag in the DO2.
+[23:17] the DO2. And then we also need to change the
+[23:20] And then we also need to change the pixel format of both renders. So take
+[23:23] pixel format of both renders. So take them both change the pixel format 32-bit
+[23:26] them both change the pixel format 32-bit float.
+[23:28] float. And then in our points because right now
+[23:30] And then in our points because right now our points are quite small. You can
+[23:32] our points are quite small. You can barely see them. Let's bring this up to
+[23:35] barely see them. Let's bring this up to this multiplier up to five to make them
+[23:37] this multiplier up to five to make them bigger.
+[23:41] and then
+[23:44] comp them together with operation mode
+[23:47] comp them together with operation mode over. And now you can see we get tiny
+[23:51] over. And now you can see we get tiny little dots on every intersection. Cool.
+[23:56] little dots on every intersection. Cool. And
+[24:01] amazing. [snorts]
+[24:03] amazing. [snorts] Um so now
+[24:05] Um so now we want
+[24:07] we want some more data because we are
+[24:13] drawn to science.
+[24:17] We need numbers to be scientists. Um, so
+[24:24] We need numbers to be scientists. Um, so let's make some text follow our little
+[24:27] let's make some text follow our little dots and lines.
+[24:30] dots and lines. And to do that, we need our top two
+[24:34] And to do that, we need our top two again.
+[24:35] again. So, make a little select.
+[24:39] So, make a little select. Connect this to our select. Then, let's
+[24:42] Connect this to our select. Then, let's head over here.
+[24:46] head over here. And now
+[24:48] And now we
+[24:52] need to um select our R, our G, and then
+[24:57] need to um select our R, our G, and then everyone to to get our our text also out
+[25:01] everyone to to get our our text also out of this graph. So, let's copy this.
+[25:04] of this graph. So, let's copy this. Select three times or two times. So we
+[25:08] Select three times or two times. So we have it three times. And in the first
+[25:12] have it three times. And in the first one we only take the R. In the second
+[25:16] one we only take the R. In the second one we only take the G.
+[25:20] one we only take the G. And in the third one we take everyone.
+[25:25] And in the third one we take everyone. And
+[25:28] then we make
+[25:32] then we make um a math after this R.
+[25:37] um a math after this R. And for this multiply because right now
+[25:40] And for this multiply because right now we are still going with the
+[25:43] we are still going with the resolution of those 25 intersections.
+[25:47] resolution of those 25 intersections. And we need this to be the same
+[25:49] And we need this to be the same resolution as our render setup because
+[25:52] resolution as our render setup because our text is based on our render
+[25:55] our text is based on our render resolution. So to do that, we will have
+[25:58] resolution. So to do that, we will have to multiply it by our resolution. So
+[26:01] to multiply it by our resolution. So here, head over here again and then make
+[26:05] here, head over here again and then make this active and export our resolution on
+[26:08] this active and export our resolution on our multiply.
+[26:11] And for our G, we need to do the same.
+[26:14] And for our G, we need to do the same. So just copy this and then drag it in
+[26:18] So just copy this and then drag it in here.
+[26:21] here. And
+[26:23] And then for this one we will make a new
+[26:27] then for this one we will make a new math.
+[26:29] math. And basically this is this is just some
+[26:33] And basically this is this is just some pseudo stuff I'm doing because I just
+[26:36] pseudo stuff I'm doing because I just want some something to generate some
+[26:39] want some something to generate some numbers which are based on our stuff. So
+[26:43] numbers which are based on our stuff. So I just decided to um add this RG and B
+[26:49] I just decided to um add this RG and B together. So it's like a I don't know a
+[26:54] together. So it's like a I don't know a number that represents
+[26:57] number that represents the addition of all our channels, which
+[27:01] the addition of all our channels, which is basically some overdramatic um data
+[27:08] is basically some overdramatic um data BS,
+[27:10] BS, but I don't really care. I just want
+[27:13] but I don't really care. I just want this to look cool. So, I'm sorry if you
+[27:17] this to look cool. So, I'm sorry if you want this to be a little bit more
+[27:19] want this to be a little bit more scientific. Then I'm I'm not the right
+[27:21] scientific. Then I'm I'm not the right person for you. Um I am a visual artist.
+[27:25] person for you. Um I am a visual artist. I just
+[27:27] I just like stuff to look pretty and there's
+[27:30] like stuff to look pretty and there's nothing wrong about things just looking
+[27:33] nothing wrong about things just looking pretty for the sake of prettiness
+[27:35] pretty for the sake of prettiness because
+[27:38] because personally pretty things give me a lot
+[27:42] personally pretty things give me a lot of joy and joy is a great thing.
+[27:47] of joy and joy is a great thing. Uh okay. Um enough philosophy. Let's
+[27:51] Uh okay. Um enough philosophy. Let's continue. And now we need to merge all
+[27:54] continue. And now we need to merge all of those together. So make a merge. And
+[27:57] of those together. So make a merge. And now make sure that you connect them in
+[28:00] now make sure that you connect them in the right order. So RG and then R1.
+[28:06] the right order. So RG and then R1. Um because it makes us makes this whole
+[28:10] Um because it makes us makes this whole thing easier to rename. So after this
+[28:12] thing easier to rename. So after this make a rename
+[28:14] make a rename and then you don't have to select every
+[28:16] and then you don't have to select every channel and rename it one by one. So you
+[28:19] channel and rename it one by one. So you can just type in X, Y, and text
+[28:24] can just type in X, Y, and text because the R will be our X coordinates,
+[28:27] because the R will be our X coordinates, the G will be our Y coordinates,
+[28:30] the G will be our Y coordinates, and this is just our text
+[28:33] and this is just our text fantasy.
+[28:35] fantasy. Um, okay. So now we need to make this
+[28:39] Um, okay. So now we need to make this channel into a DT. So in the that select
+[28:43] channel into a DT. So in the that select the chop two and then drag it in include
+[28:49] the chop two and then drag it in include the names
+[28:52] the names and then after this you can make
+[28:56] and then after this you can make text
+[28:58] text and for this text make sure to use the
+[29:01] and for this text make sure to use the right resolution which is our render
+[29:03] right resolution which is our render resolution. So chop the reference here
+[29:09] resolution. So chop the reference here and then
+[29:11] and then for our specification that we use this.
+[29:14] for our specification that we use this. So drag it in. And now you can see
+[29:18] So drag it in. And now you can see our value mapped on our dots. So right
+[29:24] our value mapped on our dots. So right now the the font is a little bit too
+[29:26] now the the font is a little bit too big. So change the font size to 12 or
+[29:28] big. So change the font size to 12 or something like this. Then let's make a
+[29:31] something like this. Then let's make a select again and drag it. Oops.
+[29:37] select again and drag it. Oops. Over here. Drag it in. And now
+[29:41] Over here. Drag it in. And now you can see that
+[29:44] you can see that our text is on our dots.
+[29:48] our text is on our dots. Um,
+[29:50] Um, personally
+[29:52] personally I don't like this and I want this to be
+[29:55] I don't like this and I want this to be have a little bit of offset. So, I'm
+[29:57] have a little bit of offset. So, I'm bringing in a transform after our text
+[29:59] bringing in a transform after our text select and just moving it over a tiny
+[30:04] select and just moving it over a tiny bit so it's not
+[30:09] bit so it's not too much on the point. So, yep, looks
+[30:12] too much on the point. So, yep, looks cool.
+[30:14] cool. And yeah, now we have our line.
+[30:19] And yeah, now we have our line. And now we will create our displacement
+[30:23] And now we will create our displacement based on that line. But for a
+[30:26] based on that line. But for a displacement, we don't want the numbers
+[30:29] displacement, we don't want the numbers to be in. So I'm just copying this comp.
+[30:33] to be in. So I'm just copying this comp. And in one comp, I will delete the text,
+[30:37] And in one comp, I will delete the text, which I will connect to the background
+[30:39] which I will connect to the background then. But I would still keep this
+[30:41] then. But I would still keep this because we will use this as a select
+[30:43] because we will use this as a select later to overlay it again.
+[30:47] later to overlay it again. Um, but yeah, let's create our little
+[30:51] Um, but yeah, let's create our little feedback.
+[30:55] So after this,
+[30:57] So after this, the first thing I want to do because
+[30:59] the first thing I want to do because right now the line is very sharp
+[31:03] right now the line is very sharp and I want our displacement to be a
+[31:05] and I want our displacement to be a little bit softer. So I'm bringing in a
+[31:07] little bit softer. So I'm bringing in a blur after this
+[31:10] blur after this and I will keep it on the default
+[31:13] and I will keep it on the default settings for now.
+[31:15] settings for now. And then after this I make a comp.
+[31:21] Then I make a feedback
+[31:25] Then I make a feedback which I will connect to a blur
+[31:30] and give us some more space. Then I will
+[31:33] and give us some more space. Then I will make a level
+[31:35] make a level and then let's connect this again.
+[31:37] and then let's connect this again. Change the operation mode to over
+[31:41] Change the operation mode to over and then use this as the target layer.
+[31:45] and then use this as the target layer. So what all of those operators do is
+[31:48] So what all of those operators do is when we turn this off again,
+[31:52] when we turn this off again, you can see that our lines
+[31:56] you can see that our lines stay quite sharp and I want them to turn
+[32:02] stay quite sharp and I want them to turn blurry from time to time. So what this
+[32:04] blurry from time to time. So what this blur does is that it adds
+[32:08] blur does is that it adds a blur with a filter size of seven every
+[32:12] a blur with a filter size of seven every step.
+[32:14] step. And yes,
+[32:19] so on the second on the first step it
+[32:22] so on the second on the first step it has a filter size of seven and then on
+[32:24] has a filter size of seven and then on the second step it adds seven on the
+[32:27] the second step it adds seven on the already applied seven again. So it gets
+[32:32] already applied seven again. So it gets gets blurry
+[32:34] gets blurry more blurry with every step and the same
+[32:37] more blurry with every step and the same thing is what the level does. So if we
+[32:42] thing is what the level does. So if we take an opacity of 0.99,
+[32:47] take an opacity of 0.99, the opacity gets less with every step.
+[32:53] the opacity gets less with every step. Um, and therefore we dis make our line
+[32:56] Um, and therefore we dis make our line disappear from step to step. Um, I hope
+[33:00] disappear from step to step. Um, I hope that makes sense. And also I want to be
+[33:03] that makes sense. And also I want to be able to reset my feedback quickly. So I
+[33:05] able to reset my feedback quickly. So I could just hit pulse here every time.
+[33:08] could just hit pulse here every time. But this is a little bit annoying
+[33:09] But this is a little bit annoying because then I have to head back into
+[33:11] because then I have to head back into the feedback every time. So let's make a
+[33:14] the feedback every time. So let's make a keyboard in
+[33:17] keyboard in and connect this here. So every time I
+[33:21] and connect this here. So every time I hit one on the keyboard, it just resets
+[33:25] hit one on the keyboard, it just resets our feedback. Cool.
+[33:28] our feedback. Cool. And
+[33:31] And yeah, basically this is the map we will
+[33:33] yeah, basically this is the map we will use for our displacement.
+[33:36] use for our displacement. But in my taste, our line is a little
+[33:40] But in my taste, our line is a little bit too fast and I want it to be a
+[33:45] bit too fast and I want it to be a little bit smoother and less nervous.
+[33:48] little bit smoother and less nervous. So,
+[33:50] So, we will slow down our line. And to do
+[33:53] we will slow down our line. And to do that, we added this math
+[33:56] that, we added this math because in our sound setup in the
+[33:58] because in our sound setup in the beginning, so let's head back here. And
+[34:01] beginning, so let's head back here. And when we turn down the multiplier
+[34:05] when we turn down the multiplier here to something like 0.5, which is
+[34:09] here to something like 0.5, which is half the speed, it gets slower and
+[34:12] half the speed, it gets slower and therefore
+[34:14] therefore it follows our sound a little bit slower
+[34:16] it follows our sound a little bit slower and the effect is less visible but still
+[34:20] and the effect is less visible but still visible I think. Um, so I yeah, I turned
+[34:24] visible I think. Um, so I yeah, I turned this down, but you can just keep it as
+[34:27] this down, but you can just keep it as fast as you like. Um but yeah, I slowed
+[34:31] fast as you like. Um but yeah, I slowed it down
+[34:33] it down and yeah. Okay.
+[34:37] and yeah. Okay. So now we need to bring in our
+[34:42] So now we need to bring in our image we want to display
+[34:45] image we want to display and therefore I am just using my flower.
+[34:52] and therefore I am just using my flower. So these are just some flowers I
+[34:55] So these are just some flowers I rendered in Cinema 4D which I'm now
+[34:59] rendered in Cinema 4D which I'm now using
+[35:01] using to manipulate into my artworks. Um so
+[35:05] to manipulate into my artworks. Um so yeah I'm using this and now for
+[35:11] yeah I'm using this and now for making it visible a little a little bit
+[35:13] making it visible a little a little bit better
+[35:15] better I will connect this to the background
+[35:17] I will connect this to the background now. Now now I will make some changes to
+[35:19] now. Now now I will make some changes to it. So for example, this is a different
+[35:22] it. So for example, this is a different resolution than this one we're using. So
+[35:26] resolution than this one we're using. So let's make a fit after this.
+[35:30] let's make a fit after this. And we are going to use our render
+[35:34] And we are going to use our render resolution here again.
+[35:37] resolution here again. And then I will change this to a bit
+[35:41] And then I will change this to a bit outside.
+[35:42] outside. And also I want the same pixel format as
+[35:45] And also I want the same pixel format as our render. So change this to 32-bit
+[35:48] our render. So change this to 32-bit float.
+[35:50] float. Okay.
+[35:52] Okay. Um, so now I want to add a little bit of
+[35:55] Um, so now I want to add a little bit of movement to this image. So I'm adding a
+[35:59] movement to this image. So I'm adding a displace after this.
+[36:03] And then I want to displace this
+[36:06] And then I want to displace this with the same noise which generates our
+[36:10] with the same noise which generates our line. So let's copy this noise
+[36:15] line. So let's copy this noise and paste it over here.
+[36:18] and paste it over here. And now let's also change the resolution
+[36:22] And now let's also change the resolution to our render resolution here. So change
+[36:26] to our render resolution here. So change this.
+[36:29] this. And now let's connect it to the displays
+[36:31] And now let's connect it to the displays and turn down the display weight to I
+[36:34] and turn down the display weight to I don't know something like 0.01 maybe.
+[36:38] don't know something like 0.01 maybe. I think this is quite nice.
+[36:41] I think this is quite nice. Maybe can be a little bit heavier. Maybe
+[36:44] Maybe can be a little bit heavier. Maybe like this.
+[36:47] like this. And yes, looks cool. Um, now I'm adding
+[36:52] And yes, looks cool. Um, now I'm adding some time displacement to make this
+[36:55] some time displacement to make this flower even more distorted before we
+[36:59] flower even more distorted before we displace it again with our line. So in
+[37:02] displace it again with our line. So in my case, I went with a texture 3D which
+[37:06] my case, I went with a texture 3D which I left on default.
+[37:10] I left on default. And then I added a time machine.
+[37:15] And then I added a time machine. And then I use this one
+[37:18] And then I use this one as the second input.
+[37:20] as the second input. And I want the offsets to be in frames
+[37:24] And I want the offsets to be in frames so I can control it a little bit better.
+[37:25] so I can control it a little bit better. And I decided to have a offset of 2
+[37:28] And I decided to have a offset of 2 seconds, which in my case is 120 frames
+[37:32] seconds, which in my case is 120 frames because I'm going with 60 frames per
+[37:34] because I'm going with 60 frames per second.
+[37:36] second. And then
+[37:38] And then you can already see a little bit of the
+[37:40] you can already see a little bit of the displacement, but I want it to be even
+[37:43] displacement, but I want it to be even more visible.
+[37:45] more visible. So in between here I added another noise
+[37:53] So in between here I added another noise and made this both of the inputs.
+[37:56] and made this both of the inputs. And then in the output I changed it to
+[37:59] And then in the output I changed it to noise.
+[38:01] noise. And now you can see what it does. Um it
+[38:05] And now you can see what it does. Um it just adds
+[38:07] just adds a little bit of this kind of liquid
+[38:11] a little bit of this kind of liquid displacement. So you can play around
+[38:14] displacement. So you can play around with the parameters a little bit here.
+[38:19] with the parameters a little bit here. Um
+[38:21] Um but in my case I will just leave it on
+[38:23] but in my case I will just leave it on default for now. Maybe turn the up the
+[38:25] default for now. Maybe turn the up the harmonics a little bit. Um and maybe
+[38:29] harmonics a little bit. Um and maybe maybe do it like this. But it really
+[38:32] maybe do it like this. But it really doesn't matter. It just
+[38:34] doesn't matter. It just is up to you how you want it to look
+[38:37] is up to you how you want it to look like. Um okay.
+[38:40] like. Um okay. Now let's give us some more space here.
+[38:42] Now let's give us some more space here. And now let's displace this
+[38:46] And now let's displace this with um this. So make a select. I I'm
+[38:51] with um this. So make a select. I I'm using a lot of selects because it
+[38:53] using a lot of selects because it usually keeps my
+[38:56] usually keeps my uh my networks a little bit more
+[38:59] uh my networks a little bit more organized. So I I usually have different
+[39:02] organized. So I I usually have different sections for everything I do because I
+[39:05] sections for everything I do because I can think better like this. So, I'm I'm
+[39:07] can think better like this. So, I'm I'm using a lot of select.
+[39:11] using a lot of select. Um, yeah. And now let's add a
+[39:13] Um, yeah. And now let's add a displacement after this and use this one
+[39:16] displacement after this and use this one as the second input. And then turn this
+[39:19] as the second input. And then turn this down again to
+[39:21] down again to Yeah, maybe
+[39:24] Yeah, maybe 0.07
+[39:26] 0.07 looks good to me.
+[39:29] looks good to me. Um,
+[39:31] Um, and also I want to have a little bit of
+[39:34] and also I want to have a little bit of offset weight because I don't want this
+[39:37] offset weight because I don't want this lines to be here. We could set it to
+[39:38] lines to be here. We could set it to mirror, but I also don't want it to be
+[39:40] mirror, but I also don't want it to be mirrored. So, you can just, I don't
+[39:45] mirrored. So, you can just, I don't know, find the right number. But I found
+[39:50] know, find the right number. But I found out that it usually works quite well if
+[39:52] out that it usually works quite well if you have
+[39:54] you have the displace weight doubled as your
+[39:56] the displace weight doubled as your offset weight. So if you just copy this
+[39:59] offset weight. So if you just copy this parameter here, paste it here, and then
+[40:03] parameter here, paste it here, and then multiply it with two, it usually works
+[40:08] multiply it with two, it usually works quite good, I think. Um,
+[40:11] quite good, I think. Um, so I'm going with this. Um, but you can
+[40:14] so I'm going with this. Um, but you can also just, yeah, play around.
+[40:19] also just, yeah, play around. Okay. Um, so now if we want this to be
+[40:22] Okay. Um, so now if we want this to be less displace actually because I think
+[40:25] less displace actually because I think it's a little bit too heavy now. Let's
+[40:28] it's a little bit too heavy now. Let's make it 0.05.
+[40:30] make it 0.05. Um, yeah, now we have our displacement
+[40:33] Um, yeah, now we have our displacement going on.
+[40:36] And
+[40:38] And now I am
+[40:42] now I am doing some post stuff to make this look
+[40:46] doing some post stuff to make this look cooler and more abstract. So, let's
+[40:48] cooler and more abstract. So, let's bring in some colors and the background
+[40:49] bring in some colors and the background and everything. And of course, um, if
+[40:53] and everything. And of course, um, if you are using an image that already has
+[40:55] you are using an image that already has a background,
+[40:57] a background, this doesn't really matter to you. I am
+[40:59] this doesn't really matter to you. I am using a PNG without anything in the
+[41:02] using a PNG without anything in the background. So, obviously, I will add a
+[41:06] background. So, obviously, I will add a background. And in my case,
+[41:10] background. And in my case, I am just using a noise
+[41:15] um
+[41:17] um which I will then make this one the
+[41:19] which I will then make this one the first input and change the output to
+[41:21] first input and change the output to noise because I just want to use this
+[41:23] noise because I just want to use this one as a reference for the resolution.
+[41:27] one as a reference for the resolution. And then I would turn down the harmonics
+[41:29] And then I would turn down the harmonics to maybe one or the period to 12.
+[41:33] to maybe one or the period to 12. um which gives me this
+[41:36] um which gives me this quite big um
+[41:41] ramp or gradient which is a little bit
+[41:43] ramp or gradient which is a little bit organic through its natural I don't know
+[41:47] organic through its natural I don't know thing
+[41:49] thing and then I
+[41:52] and then I want to displace
+[41:55] want to displace this noise with
+[41:59] this noise with the same thing here. So, let's add a
+[42:01] the same thing here. So, let's add a displays
+[42:04] displays and let's bring this one in here. And
+[42:06] and let's bring this one in here. And now let's turn down
+[42:09] now let's turn down or maybe let's delete this again and
+[42:11] or maybe let's delete this again and just copy this displace because we
+[42:14] just copy this displace because we already made some settings here. And
+[42:16] already made some settings here. And let's just connect this as first. So,
+[42:19] let's just connect this as first. So, this one gets displaced.
+[42:23] this one gets displaced. And
+[42:24] And now I will just connect this to another
+[42:28] now I will just connect this to another noise. make both inputs change the
+[42:31] noise. make both inputs change the output to noise and then in here I'm
+[42:35] output to noise and then in here I'm also going quite high with the period
+[42:38] also going quite high with the period and bring in some color
+[42:42] and bring in some color and now I will just make a comp here
+[42:49] make it to over and now I have my
+[42:53] make it to over and now I have my background
+[42:54] background and like I have my colorful noise in the
+[42:57] and like I have my colorful noise in the background and And I am just
+[43:01] background and And I am just messing around with this until I find a
+[43:04] messing around with this until I find a color that I like. Then I want it to be
+[43:07] color that I like. Then I want it to be a little bit brighter. So I changed
+[43:10] a little bit brighter. So I changed the offset to something bigger. Make it
+[43:12] the offset to something bigger. Make it less saturated. Turn down the amplitude.
+[43:16] less saturated. Turn down the amplitude. And yeah, basically I won't go too deep
+[43:18] And yeah, basically I won't go too deep into detail
+[43:21] into detail about this because I just
+[43:24] about this because I just want to have some some color in the
+[43:26] want to have some some color in the background. But this is so specific for
+[43:30] background. But this is so specific for my setup here. So if we turn this up,
+[43:32] my setup here. So if we turn this up, basically we get more distortion in our
+[43:36] basically we get more distortion in our background, which looks kind of cool.
+[43:39] background, which looks kind of cool. But I won't go too deep into detail
+[43:42] But I won't go too deep into detail about this because it's so specific for
+[43:45] about this because it's so specific for my own image and everything,
+[43:48] my own image and everything, but I just wanted to show how I do it.
+[43:52] but I just wanted to show how I do it. And that's also the same for my
+[43:57] And that's also the same for my for my flower here. So, usually I am
+[44:00] for my flower here. So, usually I am just adding a noise. Wow, the voice
+[44:03] just adding a noise. Wow, the voice crack.
+[44:05] crack. Um, a noise here. I don't know, change
+[44:09] Um, a noise here. I don't know, change it to something colorful.
+[44:13] it to something colorful. And then use an inside as a mask here.
+[44:19] And then use an inside as a mask here. And then play around here. until I find
+[44:23] And then play around here. until I find a color that I really like
+[44:30] and then yeah, mess around with it until
+[44:35] and then yeah, mess around with it until I think the colors look nice. So that's
+[44:38] I think the colors look nice. So that's um
+[44:40] um yeah, that's my color setup. Um I don't
+[44:42] yeah, that's my color setup. Um I don't really know what's happening to my PC
+[44:44] really know what's happening to my PC and why my frame rate
+[44:48] and why my frame rate sucks like this. Um maybe it's because
+[44:50] sucks like this. Um maybe it's because I'm recording on my laptop. Um so sorry
+[44:54] I'm recording on my laptop. Um so sorry about that.
+[44:57] about that. Um
+[44:59] Um okay. Um but let's continue um finding
+[45:03] okay. Um but let's continue um finding tracking on our lines on this again.
+[45:07] tracking on our lines on this again. Um so
+[45:12] um we have our displacement going on and
+[45:14] um we have our displacement going on and now we want to bring in
+[45:17] now we want to bring in our data we created here. So let's make
+[45:21] our data we created here. So let's make another select.
+[45:23] another select. Make this one the target for the select.
+[45:26] Make this one the target for the select. Bring it over here.
+[45:30] Bring it over here. and then make a comp
+[45:34] and then make a comp and comp this
+[45:36] and comp this over our
+[45:40] over our thing. And now you can see we have our
+[45:42] thing. And now you can see we have our displacement following our graph.
+[45:47] displacement following our graph. And now we want to be able to customize
+[45:49] And now we want to be able to customize the color of this um this lines because
+[45:52] the color of this um this lines because right now they are plain and white. And
+[45:56] right now they are plain and white. And for example, you want those lines to be
+[45:58] for example, you want those lines to be blue. And for this sake, I'm just using
+[46:02] blue. And for this sake, I'm just using a constant.
+[46:05] a constant. Keep everything on default except for
+[46:06] Keep everything on default except for the color. So if we change the color to
+[46:09] the color. So if we change the color to green
+[46:11] green or blue, it just multiplies a color onto
+[46:16] or blue, it just multiplies a color onto our white.
+[46:18] our white. And therefore, you can yeah change the
+[46:21] And therefore, you can yeah change the color whenever you like and very
+[46:23] color whenever you like and very quickly.
+[46:24] quickly. um which is cool.
+[46:27] um which is cool. And now in our setup we've seen before,
+[46:31] And now in our setup we've seen before, we also have some blob tracking going on
+[46:36] we also have some blob tracking going on on our image. And in this case, I want
+[46:39] on our image. And in this case, I want to track the movement of the
+[46:42] to track the movement of the displacement within our blob tracking.
+[46:46] displacement within our blob tracking. And to do that,
+[46:49] And to do that, um, we give us some space here again
+[46:52] um, we give us some space here again because we need the blobs before our
+[46:54] because we need the blobs before our lines come in here. So, let's make
+[47:00] lines come in here. So, let's make a blob track. Just
+[47:04] a blob track. Just throw it in here. And now we need to
+[47:08] throw it in here. And now we need to find the top which is
+[47:14] find the top which is not displaced by our line already. So
+[47:17] not displaced by our line already. So let's head over here which is right
+[47:20] let's head over here which is right before this displays which is our time
+[47:23] before this displays which is our time machine here and make a select
+[47:26] machine here and make a select and take this one.
+[47:32] And then we use this select as the
+[47:35] And then we use this select as the second input for our plot track.
+[47:39] second input for our plot track. And then let's use this one as the
+[47:42] And then let's use this one as the first.
+[47:44] first. So let's connect this to our comp here.
+[47:48] So let's connect this to our comp here. And now you can see that whenever we
+[47:52] And now you can see that whenever we display something, the tracks the plops
+[47:55] display something, the tracks the plops are somewhere in that area. Um because
+[48:00] are somewhere in that area. Um because here we don't have the displacement.
+[48:02] here we don't have the displacement. Here we have the displacement and the
+[48:04] Here we have the displacement and the blobs find the difference in between
+[48:07] blobs find the difference in between this image and this image which is in
+[48:10] this image and this image which is in this case the
+[48:13] this case the displacement.
+[48:16] displacement. Um yeah, so you can play around with um
+[48:20] Um yeah, so you can play around with um I don't know the threshold here. Um
+[48:27] and find something you like. Also change
+[48:29] and find something you like. Also change the blob color to a color you like. I
+[48:32] the blob color to a color you like. I will make this blue. Yeah, this is cool.
+[48:37] will make this blue. Yeah, this is cool. And then I want the blobs to be a little
+[48:39] And then I want the blobs to be a little bit smaller as well. So I changed the
+[48:42] bit smaller as well. So I changed the minimum blob size to 0.01, 01
+[48:45] minimum blob size to 0.01, 01 which gives us more blobs in this case
+[48:49] which gives us more blobs in this case and also detects smaller changes. I will
+[48:53] and also detects smaller changes. I will also make the max plop size a little bit
+[48:55] also make the max plop size a little bit bigger and I will go with a threshold by
+[48:59] bigger and I will go with a threshold by maybe 0.5.
+[49:02] And now and that's something I have
+[49:06] And now and that's something I have shown in my last tutorial as well. We
+[49:10] shown in my last tutorial as well. We want to bring in the text on our blobs.
+[49:14] want to bring in the text on our blobs. And we will do that just like we did it
+[49:17] And we will do that just like we did it before with our lines.
+[49:19] before with our lines. But in this case, we have to use the
+[49:22] But in this case, we have to use the coordinates from our blobs.
+[49:25] coordinates from our blobs. And to know what the coordinates are, we
+[49:28] And to know what the coordinates are, we need to have a look at
+[49:31] need to have a look at this um
+[49:34] this um data from our blob drags. To make this
+[49:36] data from our blob drags. To make this visible,
+[49:38] visible, hit this arrow in the blob track. So you
+[49:41] hit this arrow in the blob track. So you get this that and to know our
+[49:44] get this that and to know our coordinates, we need the U and the V.
+[49:47] coordinates, we need the U and the V. And to have the ID of the blob, which is
+[49:51] And to have the ID of the blob, which is the number of the blob,
+[49:53] the number of the blob, this will be our text. Just like this is
+[49:56] this will be our text. Just like this is our text here. So make a select that
+[50:01] our text here. So make a select that here. Drag it in.
+[50:04] here. Drag it in. Um because we don't need every aspect of
+[50:08] Um because we don't need every aspect of this this that we only need ID, U and V.
+[50:13] this this that we only need ID, U and V. Um so you can head in here
+[50:16] Um so you can head in here and select all rows.
+[50:20] and select all rows. So this keeps on default. And for the
+[50:23] So this keeps on default. And for the columns because we only need columns,
+[50:26] columns because we only need columns, we select by name. And our first
+[50:30] we select by name. And our first column is the ID and our last is the V.
+[50:35] column is the ID and our last is the V. So do it like this. And at this point,
+[50:38] So do it like this. And at this point, shout out to the person who commented on
+[50:42] shout out to the person who commented on my last tutorial telling me this because
+[50:45] my last tutorial telling me this because I I messed around with it. So now I know
+[50:48] I I messed around with it. So now I know start and end ID, U and V.
+[50:52] start and end ID, U and V. And yes, now let's give us some space
+[50:56] And yes, now let's give us some space here again. Make another section.
+[50:59] here again. Make another section. Um, now we need some channels out of
+[51:01] Um, now we need some channels out of this that. So, make a that to channel.
+[51:07] this that. So, make a that to channel. Drag this in
+[51:10] Drag this in that. And now it it gives us a channel
+[51:13] that. And now it it gives us a channel per row. We need to change this to
+[51:15] per row. We need to change this to channel per column.
+[51:19] And the first row is the name here.
+[51:24] And the first row is the name here. Zero. Row zero is the name. And the
+[51:27] Zero. Row zero is the name. And the first column is also a channel. So we
+[51:30] first column is also a channel. So we need to change this from first column is
+[51:32] need to change this from first column is names to values.
+[51:34] names to values. And by doing that we have ID, U and V.
+[51:37] And by doing that we have ID, U and V. Cool.
+[51:40] Cool. Um
+[51:42] Um now we need three selects again.
+[51:46] now we need three selects again. So make three of them because we need to
+[51:50] So make three of them because we need to separate the
+[51:53] separate the ID, the U and the V
+[51:56] ID, the U and the V or
+[51:58] or actually we only need two because the U
+[52:01] actually we only need two because the U and the V can be combined in one. Um
+[52:04] and the V can be combined in one. Um since we use a square resolution. So in
+[52:08] since we use a square resolution. So in case you're using a 16 to9 resolution,
+[52:10] case you're using a 16 to9 resolution, you need to separately select them. But
+[52:13] you need to separately select them. But to do that, have a look at my last
+[52:15] to do that, have a look at my last tutorial. Um,
+[52:18] tutorial. Um, yes. Um, okay. I will also link this in
+[52:22] yes. Um, okay. I will also link this in the description. So, first of all, drag
+[52:25] the description. So, first of all, drag this in here and on here. And for this,
+[52:28] this in here and on here. And for this, we change it to U and V to use only U
+[52:32] we change it to U and V to use only U and V. And for this, we change it to ID.
+[52:37] and V. And for this, we change it to ID. And then after this, just like we did
+[52:40] And then after this, just like we did before, we make a math
+[52:44] before, we make a math and multiply this one
+[52:47] and multiply this one with our resolution just like we did
+[52:50] with our resolution just like we did before.
+[52:54] And then
+[52:56] And then after this, we make merge. Bring this
+[53:01] after this, we make merge. Bring this and this together.
+[53:03] and this together. Make a rename after it.
+[53:07] Make a rename after it. And rename it to X, Y, and text.
+[53:14] And rename it to X, Y, and text. Cool. And
+[53:16] Cool. And now just like before, we need to convert
+[53:19] now just like before, we need to convert this to a dead again. So make a chop to
+[53:22] this to a dead again. So make a chop to that. Drag this in. Include the names.
+[53:27] that. Drag this in. Include the names. Make a text top after this.
+[53:31] Make a text top after this. Bring the specification that in.
+[53:34] Bring the specification that in. Change the font size to 12 just as
+[53:39] Change the font size to 12 just as before. And then change the resolution
+[53:43] before. And then change the resolution to our render resolution again. Chop
+[53:47] to our render resolution again. Chop reference.
+[53:50] And then we have our numbers on our
+[53:54] And then we have our numbers on our blobs. So now make a select top again.
+[53:59] blobs. So now make a select top again. Drag it in.
+[54:01] Drag it in. Drag this over here to keep our network
+[54:03] Drag this over here to keep our network organized.
+[54:04] organized. And now let's make another comp in the
+[54:06] And now let's make another comp in the end.
+[54:09] end. Change this one to over. Bring this on
+[54:13] Change this one to over. Bring this on top. And now we have numbers on our
+[54:17] top. And now we have numbers on our blobs. Um, now we have a different color
+[54:20] blobs. Um, now we have a different color here. And that's because our blobs are
+[54:22] here. And that's because our blobs are blue. And change the color just like
+[54:25] blue. And change the color just like before. Make a constant after this. And
+[54:29] before. Make a constant after this. And change the color to blue or whatever you
+[54:32] change the color to blue or whatever you like.
+[54:34] like. And now
+[54:36] And now we
+[54:38] we finished our
+[54:41] finished our setup. Um, I hope your frame rate
+[54:44] setup. Um, I hope your frame rate doesn't suck like mine does. Um,
+[54:49] doesn't suck like mine does. Um, and now feel free to play around with
+[54:52] and now feel free to play around with this. So you could, for example,
+[54:58] this. So you could, for example, change the harmonics here to make the
+[55:01] change the harmonics here to make the line more diffused
+[55:05] line more diffused and crazy.
+[55:07] and crazy. Um, or change the exponent to make it
+[55:10] Um, or change the exponent to make it like this centered,
+[55:13] like this centered, I don't know, coordinate system. And for
+[55:15] I don't know, coordinate system. And for this, you could also go up with the
+[55:17] this, you could also go up with the amplitude because it scales this up
+[55:19] amplitude because it scales this up again.
+[55:21] again. Um, I think this is a quite cool look
+[55:23] Um, I think this is a quite cool look actually. I really enjoy this. Um, or
+[55:27] actually. I really enjoy this. Um, or yeah, play around with this limit
+[55:31] yeah, play around with this limit to give yeah have some more geometric
+[55:35] to give yeah have some more geometric displacement.
+[55:38] Yeah, just everything mess around with
+[55:42] Yeah, just everything mess around with everything. I think this is the best way
+[55:45] everything. I think this is the best way to survive inside of Touch Designer.
+[55:48] to survive inside of Touch Designer. Um, yeah,
+[55:51] Um, yeah, that's the end of this tutorial. That's
+[55:53] that's the end of this tutorial. That's the end of this year. So therefore, I uh
+[55:59] the end of this year. So therefore, I uh I hope everyone
+[56:02] I hope everyone had a year
+[56:04] had a year that was okay and I hope everyone is
+[56:09] that was okay and I hope everyone is doing okay and
+[56:14] yeah,
+[56:16] yeah, thank you for this year and I am already
+[56:20] thank you for this year and I am already looking forward to continue next year
+[56:23] looking forward to continue next year and for now happy new year. I am very
+[56:28] and for now happy new year. I am very proud you're still here and creating
+[56:32] proud you're still here and creating stuff with me. Uh, thank you and you're
+[56:37] stuff with me. Uh, thank you and you're cool. Stay creative. Stay kind. See you
+[56:40] cool. Stay creative. Stay kind. See you next year. Goodbye.

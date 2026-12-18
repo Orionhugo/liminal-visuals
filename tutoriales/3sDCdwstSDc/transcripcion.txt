@@ -1,0 +1,1117 @@
+# AUDIOREACTIVE LUMEN-PRINT - TOUCHDESIGNER TUTORIAL
+# PPPANIK · https://www.youtube.com/watch?v=3sDCdwstSDc · 54 min
+
+[00:00] foreign
+[00:04] [Music]
+[00:41] thank you
+[00:42] thank you [Music]
+[00:45] [Music] hello hello hello
+[00:48] hello hello hello this is your captain Panic speaking
+[00:52] this is your captain Panic speaking and welcome back to another tattoo
+[00:55] and welcome back to another tattoo designer tutorial
+[00:57] designer tutorial so I
+[01:00] so I kinda took a very long nap
+[01:03] kinda took a very long nap and didn't record any tutorials recently
+[01:06] and didn't record any tutorials recently and that has a lot of reasons and one
+[01:10] and that has a lot of reasons and one reason is that I just needed a break
+[01:14] reason is that I just needed a break and it's very very important
+[01:17] and it's very very important to take breaks sometimes
+[01:21] yes and there are two things I want to
+[01:24] yes and there are two things I want to mention before we get started
+[01:27] mention before we get started and one thing is
+[01:31] and one thing is thank you
+[01:33] thank you for all the support the nice messages
+[01:35] for all the support the nice messages the really nice feedback and
+[01:41] yeah basically every kind act
+[01:45] yeah basically every kind act I'm really really thankful for that and
+[01:47] I'm really really thankful for that and I really do appreciate it and I really
+[01:49] I really do appreciate it and I really really really love the word really
+[01:52] really really love the word really and
+[01:55] yes thank you
+[01:58] yes thank you um and now it's getting a little bit
+[02:01] um and now it's getting a little bit difficult for me because I need to say
+[02:04] difficult for me because I need to say something negative
+[02:06] something negative or like
+[02:09] something that really bothered me and
+[02:13] something that really bothered me and has been another reason why I didn't
+[02:16] has been another reason why I didn't record anything in the recent past
+[02:19] record anything in the recent past and that's getting
+[02:23] and that's getting some not a lot but some very rude
+[02:26] some not a lot but some very rude messages
+[02:28] messages [Music]
+[02:28] [Music] um
+[02:31] about my tutorials not being good enough
+[02:35] about my tutorials not being good enough in
+[02:37] in a professional way I think I
+[02:41] a professional way I think I I don't really get it I won't go too
+[02:43] I don't really get it I won't go too deep into that but I really do
+[02:45] deep into that but I really do appreciate feedback and constructive
+[02:49] appreciate feedback and constructive criticism but I really don't appreciate
+[02:51] criticism but I really don't appreciate very rude messages questioning my place
+[02:56] very rude messages questioning my place in the tutorial area because I really do
+[03:00] in the tutorial area because I really do think everybody belongs here everybody
+[03:03] think everybody belongs here everybody can share something everybody
+[03:06] can share something everybody has a lot of good things to show and
+[03:12] I would love
+[03:13] I would love everybody to do so
+[03:15] everybody to do so because that's Mutual support is what
+[03:19] because that's Mutual support is what gets us further and not
+[03:22] gets us further and not being mean and disrespectful about any
+[03:25] being mean and disrespectful about any sort of skill levels or anything so
+[03:31] yes
+[03:32] yes I don't know if you got my point but
+[03:34] I don't know if you got my point but please stay kind it's the first and most
+[03:38] please stay kind it's the first and most important thing
+[03:40] important thing and please don't let anybody ever
+[03:44] and please don't let anybody ever question your place
+[03:46] question your place you belong here and it's very very good
+[03:49] you belong here and it's very very good uh
+[03:52] uh okay
+[03:53] okay that was a little bit difficult but now
+[03:56] that was a little bit difficult but now um I will calm down and we will get
+[03:59] um I will calm down and we will get started
+[04:02] so in the background you can already see
+[04:05] so in the background you can already see what we are going to create today
+[04:07] what we are going to create today which is a setup I made inspired by
+[04:12] which is a setup I made inspired by Lumen Prince
+[04:14] Lumen Prince um I can show you some references I used
+[04:16] um I can show you some references I used for this
+[04:17] for this so these are all
+[04:20] so these are all Lumen prints I found on the internet
+[04:22] Lumen prints I found on the internet and I think lemon print is a analog
+[04:26] and I think lemon print is a analog technique in photography
+[04:28] technique in photography that's how I would call it
+[04:30] that's how I would call it and it's basically you put something on
+[04:33] and it's basically you put something on a reactive light reactive paper
+[04:36] a reactive light reactive paper and everywhere the light gets through
+[04:41] and everywhere the light gets through um
+[04:42] um it gets white and
+[04:45] it gets white and if you put something on it which has
+[04:47] if you put something on it which has different levels of transparency and the
+[04:49] different levels of transparency and the longer you leave it in the sun
+[04:51] longer you leave it in the sun the more different layers you will get
+[04:55] the more different layers you will get and that's how I also approached
+[04:57] and that's how I also approached approached this setup
+[05:00] approached this setup and yeah I really enjoy those different
+[05:04] and yeah I really enjoy those different layers of transparency the different
+[05:07] layers of transparency the different amount of sharpness like we have some
+[05:09] amount of sharpness like we have some very sharp details and then some very
+[05:12] very sharp details and then some very blurry areas
+[05:16] which gives us
+[05:19] which gives us a great ways to expand this and make it
+[05:22] a great ways to expand this and make it more abstract more colorful or anything
+[05:24] more abstract more colorful or anything so I really really love this
+[05:26] so I really really love this so I really wanted to show hi hi I
+[05:30] so I really wanted to show hi hi I really wanted to say hi
+[05:33] really wanted to say hi no I really wanted to show how I
+[05:37] no I really wanted to show how I approached this lumenprint technique in
+[05:40] approached this lumenprint technique in touch designer
+[05:42] touch designer um yes and also I wanted to make it a
+[05:45] um yes and also I wanted to make it a little bit more dynamic
+[05:48] little bit more dynamic and audio active so we will also cover
+[05:51] and audio active so we will also cover a little bit detection I made in this
+[05:54] a little bit detection I made in this tutorial which we will then use to
+[05:57] tutorial which we will then use to change the input
+[06:00] change the input for
+[06:01] for our setup so I will play it now
+[06:05] our setup so I will play it now attention there will be music don't be
+[06:07] attention there will be music don't be scared
+[06:10] yeah so we use the bait to change the
+[06:13] yeah so we use the bait to change the input and we also use the beat to change
+[06:16] input and we also use the beat to change the color
+[06:19] um
+[06:21] yes
+[06:23] yes um what else to say as always you can
+[06:26] um what else to say as always you can find the project files of this setup on
+[06:29] find the project files of this setup on my patreon
+[06:32] um
+[06:35] yes that's it
+[06:38] yes that's it um
+[06:41] let's get started and I will see you on
+[06:45] let's get started and I will see you on my screen
+[06:46] my screen hello welcome on my screen and let's
+[06:51] hello welcome on my screen and let's get
+[06:52] get get started
+[06:54] get started so first of all
+[06:57] so first of all what we will need is input images
+[07:02] um I am using
+[07:07] some
+[07:09] some rendered
+[07:11] rendered images of flowers in my case
+[07:16] images of flowers in my case [Music]
+[07:16] [Music] um
+[07:18] um so they are very much
+[07:22] plain and
+[07:24] plain and inspired by some scans so you could also
+[07:28] inspired by some scans so you could also search a flower on a field or like some
+[07:32] search a flower on a field or like some grass or basically anything you can find
+[07:35] grass or basically anything you can find which you find interesting which you
+[07:37] which you find interesting which you would also
+[07:38] would also put in a paper and
+[07:41] put in a paper and make a lumenprint out of it
+[07:43] make a lumenprint out of it um
+[07:44] um so the only thing that is important is
+[07:47] so the only thing that is important is that it's transparent it has a
+[07:49] that it's transparent it has a transparent background and it's really
+[07:51] transparent background and it's really nice if it has some kind of
+[07:55] nice if it has some kind of light areas and dark areas with a lot of
+[07:58] light areas and dark areas with a lot of detail I think
+[08:01] detail I think also same for this it has some nice
+[08:04] also same for this it has some nice shapes
+[08:05] shapes and here we have some nice details as
+[08:10] and here we have some nice details as well
+[08:12] well um
+[08:13] um so I am using three different images I
+[08:16] so I am using three different images I really recommend
+[08:19] really recommend using more than one
+[08:22] using more than one um because we will switch between those
+[08:25] um because we will switch between those and when you switch
+[08:28] and when you switch it leaves a mark on the other image
+[08:30] it leaves a mark on the other image which
+[08:31] which will give it more depth and more details
+[08:36] will give it more depth and more details basically so please use more than one
+[08:38] basically so please use more than one image
+[08:41] um yes
+[08:44] um yes um
+[08:45] um and also please make sure that they have
+[08:48] and also please make sure that they have the same format
+[08:50] the same format like those are all square
+[08:53] like those are all square it really saves you some troubles
+[08:56] it really saves you some troubles afterwards and some annoying extra notes
+[09:00] afterwards and some annoying extra notes as well so let them have the same format
+[09:03] as well so let them have the same format and then you're good to go
+[09:06] and then you're good to go so then I will create a switch
+[09:12] [Music]
+[09:12] [Music] um
+[09:13] um and I will put all three in the switch
+[09:19] and I will put all three in the switch and after the switch I am making a fit
+[09:24] and after the switch I am making a fit so I can control the resolution more
+[09:27] so I can control the resolution more easy
+[09:28] easy I am going
+[09:31] I am going with a 2K format like this one if you
+[09:35] with a 2K format like this one if you don't have the commercial version you
+[09:38] don't have the commercial version you need to adapt this to your limited
+[09:41] need to adapt this to your limited resolution
+[09:44] resolution um
+[09:45] um I recommend using the highest resolution
+[09:47] I recommend using the highest resolution which lets you play the animation at 60
+[09:50] which lets you play the animation at 60 or 30 frames because if the resolution
+[09:54] or 30 frames because if the resolution is higher
+[09:55] is higher you also
+[09:58] you also actually achieve achieve achieve better
+[10:02] actually achieve achieve achieve better looks with more details and
+[10:05] looks with more details and less blurriness and everything okay
+[10:09] less blurriness and everything okay then I don't want to use any of the
+[10:12] then I don't want to use any of the color my image has
+[10:14] color my image has so I am using a monochrome after it
+[10:18] so I am using a monochrome after it which I will just keep on default so we
+[10:21] which I will just keep on default so we just have a monochrome image
+[10:24] just have a monochrome image and then I will create a null
+[10:28] to
+[10:31] to um
+[10:33] um close
+[10:34] close our first step
+[10:37] our first step um
+[10:38] um then we will create our first feedback
+[10:42] then we will create our first feedback loop and we will do that
+[10:47] loop and we will do that by creating a cop after this and give us
+[10:50] by creating a cop after this and give us some space
+[10:51] some space over here
+[10:53] over here and change the operation mode from
+[10:56] and change the operation mode from multiply to screen
+[11:00] and then
+[11:02] and then we will also out of that null
+[11:04] we will also out of that null create a feedback
+[11:07] create a feedback this feedback
+[11:10] this feedback um
+[11:11] um we want to be able to reset it
+[11:13] we want to be able to reset it so we also make a keyboard in
+[11:21] and then we will make the viewer active
+[11:23] and then we will make the viewer active so we can export
+[11:25] so we can export this reference and then we just hold on
+[11:28] this reference and then we just hold on here
+[11:29] here and drag it onto the pulse
+[11:33] so now when every time we hit the key
+[11:37] so now when every time we hit the key one on our keyboard we reset our
+[11:39] one on our keyboard we reset our feedback right now we can't really see
+[11:42] feedback right now we can't really see anything going on because our feedback
+[11:43] anything going on because our feedback is not active yet
+[11:46] is not active yet so we need to connect our feedback to
+[11:50] so we need to connect our feedback to this comp again and then you we are
+[11:53] this comp again and then you we are using this comp as our reference layer
+[11:56] using this comp as our reference layer so for the feedback so we just take it
+[11:58] so for the feedback so we just take it and drag it onto the feedback and Let It
+[12:01] and drag it onto the feedback and Let It Go
+[12:03] Go and now we want to see what's going on
+[12:05] and now we want to see what's going on in the background so I will connect this
+[12:07] in the background so I will connect this null
+[12:09] null at this comp excuse me to another null
+[12:13] at this comp excuse me to another null which I will give some space as well and
+[12:16] which I will give some space as well and then I will make
+[12:17] then I will make the display
+[12:19] the display here active so just hit the blue circle
+[12:22] here active so just hit the blue circle and then
+[12:24] and then we have our
+[12:26] we have our image in the background
+[12:28] image in the background all right right now we can't really see
+[12:31] all right right now we can't really see a lot
+[12:33] a lot um
+[12:36] um but we are already getting a
+[12:38] um but we are already getting a silhouette of this
+[12:42] silhouette of this now we want to be able
+[12:47] now we want to be able to
+[12:48] to give this some blurry areas and some
+[12:53] give this some blurry areas and some sharp areas and we will do that by using
+[12:57] sharp areas and we will do that by using a Luma blur
+[12:59] a Luma blur so Aluma blur is really really
+[13:02] so Aluma blur is really really a very very cool component
+[13:05] a very very cool component and it basically
+[13:08] and it basically lets you blur different areas on the
+[13:11] lets you blur different areas on the image
+[13:12] image so in this setup we will use a noise
+[13:17] so in this setup we will use a noise and then we use this feedback as our
+[13:21] and then we use this feedback as our first input
+[13:22] first input to set the resolution of this noise to
+[13:24] to set the resolution of this noise to the same resolution we are using
+[13:26] the same resolution we are using everywhere else
+[13:27] everywhere else and then in the output we set this to
+[13:31] and then in the output we set this to noise because I don't want our image
+[13:33] noise because I don't want our image comped into this so we just want this
+[13:36] comped into this so we just want this plane noise
+[13:38] plane noise and then we use this as the second input
+[13:40] and then we use this as the second input of our Luma blur
+[13:43] of our Luma blur and then you already can see
+[13:47] and then you already can see what this does So based on
+[13:52] what this does So based on the different colors black and white
+[13:54] the different colors black and white we get different
+[13:57] we get different levels of blurriness
+[14:00] levels of blurriness so in this case we are using the white
+[14:04] so in this case we are using the white areas
+[14:06] areas to blur like everywhere we have white on
+[14:09] to blur like everywhere we have white on this noise
+[14:11] this noise it gets blurred and the gray areas get
+[14:14] it gets blurred and the gray areas get less blurred and the black areas don't
+[14:17] less blurred and the black areas don't get blurred
+[14:19] get blurred um
+[14:22] yes so now we make some changes
+[14:27] yes so now we make some changes in that noise
+[14:31] um like you can play with those
+[14:34] um like you can play with those different parameters I will just show
+[14:36] different parameters I will just show the ones that I used
+[14:38] the ones that I used which is a period of three
+[14:43] harmonics for
+[14:46] harmonics for and I put the amplitude quite High to
+[14:49] and I put the amplitude quite High to one point
+[14:50] one point two three
+[14:53] two three and I set the offset to zero
+[14:58] and I set the offset to zero and also
+[15:00] and also um I changed the
+[15:03] um I changed the seed
+[15:05] seed to some random number
+[15:08] to some random number and
+[15:11] what else did I do
+[15:13] what else did I do um
+[15:14] um the most important thing is to animate
+[15:17] the most important thing is to animate that noise because
+[15:19] that noise because um we want
+[15:21] um we want our setup to be animated and the wound
+[15:24] our setup to be animated and the wound and those blurry areas
+[15:26] and those blurry areas to change
+[15:28] to change so I am under our translate tab
+[15:32] so I am under our translate tab we just under the set axis we just type
+[15:35] we just under the set axis we just type apps time
+[15:37] apps time dot seconds
+[15:39] dot seconds multiplied with
+[15:41] multiplied with 0.1
+[15:43] 0.1 so it's really smoothly moving
+[15:49] so it's really smoothly moving and now you can see
+[15:51] and now you can see our blurry areas
+[15:54] our blurry areas change
+[15:57] and
+[15:59] and now we have the problem that once
+[16:01] now we have the problem that once everything is blurred
+[16:04] everything is blurred everything is blurred so of course we
+[16:07] everything is blurred so of course we need to bring in a level
+[16:10] need to bring in a level at the end of our feedback I want this
+[16:13] at the end of our feedback I want this level to be the last operator in the
+[16:16] level to be the last operator in the feedback loop
+[16:17] feedback loop which happens after
+[16:20] which happens after every other operator so I put it at last
+[16:23] every other operator so I put it at last and in this I will set the opacity under
+[16:27] and in this I will set the opacity under post
+[16:28] post to null point
+[16:31] to null point nine nine five
+[16:34] nine nine five I always tend to say null point because
+[16:38] I always tend to say null point because the null objects and I mess it up in my
+[16:42] the null objects and I mess it up in my brain and forget that it's actually
+[16:44] brain and forget that it's actually called zero so I'm sorry about that
+[16:48] called zero so I'm sorry about that um yes and now every time we hit one
+[16:54] we reset it and now you can see we get
+[16:58] we reset it and now you can see we get some blurry areas and then
+[17:00] some blurry areas and then after a while the blurry areas fade and
+[17:03] after a while the blurry areas fade and some other areas get blurred and so on
+[17:08] some other areas get blurred and so on nice
+[17:09] nice um
+[17:11] um all right
+[17:13] all right um
+[17:14] um but another thing I find quite important
+[17:16] but another thing I find quite important is that I feel like those edges are a
+[17:19] is that I feel like those edges are a little bit too sharp
+[17:21] little bit too sharp so before our Luma blur
+[17:24] so before our Luma blur in between the feedback and the lower we
+[17:26] in between the feedback and the lower we will bring in another blur
+[17:29] will bring in another blur which we will bring down to a filter
+[17:31] which we will bring down to a filter size of two so it's just really really
+[17:34] size of two so it's just really really very slightly blurred
+[17:37] very slightly blurred and still has a lot of contrast
+[17:40] and still has a lot of contrast to the Luma blur
+[17:42] to the Luma blur and then
+[17:43] and then I want to expand the Luma blur because
+[17:47] I want to expand the Luma blur because right now
+[17:48] right now it's all a little bit mushy and
+[17:52] it's all a little bit mushy and I don't want that so I will just set the
+[17:54] I don't want that so I will just set the filter size to 25.
+[17:58] filter size to 25. so we yes we really get this
+[18:02] so we yes we really get this glowy and nice effect
+[18:05] glowy and nice effect and then I realized I forgot something
+[18:07] and then I realized I forgot something which is very important
+[18:09] which is very important in this fit
+[18:11] in this fit in the beginning
+[18:13] in the beginning we need to set the pixel format to
+[18:15] we need to set the pixel format to 32-bit float
+[18:19] um because
+[18:21] um because a better filter from a pixel format just
+[18:23] a better filter from a pixel format just gives us way more
+[18:28] gives us way more detail and nicer Shades so this is very
+[18:33] detail and nicer Shades so this is very important please set the pixel format to
+[18:35] important please set the pixel format to 32-bit float
+[18:38] 32-bit float okay
+[18:40] okay then let's give us some more space
+[18:42] then let's give us some more space because now I want some
+[18:46] because now I want some smaller
+[18:48] smaller in detail and some more
+[18:51] in detail and some more blurry movements like just like you put
+[18:55] blurry movements like just like you put something on the paper of the Lumen
+[18:56] something on the paper of the Lumen print and then you accidentally move it
+[18:59] print and then you accidentally move it and then it gives you this really nice
+[19:02] and then it gives you this really nice movement blur motion blur
+[19:05] movement blur motion blur and we achieved that by making at this
+[19:09] and we achieved that by making at this place
+[19:11] place after it which we will set in the
+[19:14] after it which we will set in the display's weight to 0.002
+[19:20] or 0 1 maybe even it's just it depends
+[19:24] or 0 1 maybe even it's just it depends just play around with those parameters
+[19:27] just play around with those parameters and then we will create another noise
+[19:32] and then we will create another noise using this one as the reference for the
+[19:35] using this one as the reference for the resolution change the output to noise
+[19:38] resolution change the output to noise only
+[19:39] only and connected
+[19:41] and connected and then you can already see that we get
+[19:44] and then you can already see that we get some really nice different
+[19:48] um
+[19:50] um kind of motion blur and of course we
+[19:53] kind of motion blur and of course we also want this to be animated so type in
+[19:56] also want this to be animated so type in apps time dot seconds
+[20:01] apps time dot seconds multiplied with 0.1
+[20:06] and
+[20:07] and then we want to set this noise to a
+[20:11] then we want to set this noise to a non-monochrome like we want color here
+[20:13] non-monochrome like we want color here because this gives us different
+[20:15] because this gives us different directions for the displacement to move
+[20:20] directions for the displacement to move and then we will make some changes to
+[20:23] and then we will make some changes to the settings of the noise
+[20:25] the settings of the noise so in this example I used a period of
+[20:31] so in this example I used a period of two
+[20:32] two harmonics three
+[20:35] harmonics three and
+[20:38] and I set the amplitude to zero point
+[20:42] I set the amplitude to zero point one five and this basically controls the
+[20:48] one five and this basically controls the amount of the distortion
+[20:50] amount of the distortion like when or the speed I don't know like
+[20:53] like when or the speed I don't know like if we set this higher it gets
+[20:56] if we set this higher it gets into the this shape really fast
+[21:00] into the this shape really fast and if we keep it really low
+[21:02] and if we keep it really low it stays
+[21:04] it stays slower and smoother so I play around
+[21:08] slower and smoother so I play around with the amplitude as well here
+[21:12] with the amplitude as well here really nice
+[21:15] okay
+[21:16] okay cool
+[21:18] cool um that's basically it with
+[21:21] um that's basically it with this feedback
+[21:23] this feedback so if you want to achieve different
+[21:25] so if you want to achieve different looks just change the period here change
+[21:28] looks just change the period here change the harmonics make the smaller or bigger
+[21:32] the harmonics make the smaller or bigger however you want to use it like
+[21:37] however you want to use it like yeah that's up to you I used those
+[21:40] yeah that's up to you I used those parameters and
+[21:42] parameters and yeah customize them
+[21:46] yeah customize them um all right
+[21:47] um all right so now we have the overall shape
+[21:51] so now we have the overall shape we want our Lumen print to be
+[21:55] we want our Lumen print to be but now I want to create those different
+[21:58] but now I want to create those different levels of transparency or the look of
+[22:02] levels of transparency or the look of different layers of transparency
+[22:06] different layers of transparency um
+[22:07] um so I made a lot of comping and
+[22:12] so I made a lot of comping and basically it's like post-production or
+[22:14] basically it's like post-production or anything like setting levels and trying
+[22:18] anything like setting levels and trying different
+[22:20] different um
+[22:22] um composition Styles or anything so
+[22:25] composition Styles or anything so yes
+[22:27] yes so first thing I will do is create oops
+[22:33] so first thing I will do is create oops another
+[22:35] another oh my God
+[22:37] oh my God here are my males yay
+[22:40] here are my males yay um excuse me
+[22:44] um all right let's make a comp
+[22:47] um all right let's make a comp after this comp
+[22:49] after this comp and then we will comp this with our
+[22:52] and then we will comp this with our input images again
+[22:55] input images again so I will make a select
+[22:58] so I will make a select and I want to use this one like the null
+[23:01] and I want to use this one like the null before our feedback
+[23:03] before our feedback and just drag it here and then you have
+[23:05] and just drag it here and then you have it as a reference
+[23:07] it as a reference then bring it over here again
+[23:11] and then
+[23:12] and then comp this in here
+[23:16] and set the operation mode to over
+[23:20] and set the operation mode to over and bring the cell up sell up select
+[23:23] and bring the cell up sell up select over the comp
+[23:26] over the comp and now
+[23:29] and now we want
+[23:30] we want some blurry areas
+[23:33] some blurry areas on this image as well like we have our
+[23:37] on this image as well like we have our um
+[23:39] um different areas here and now we want
+[23:41] different areas here and now we want them onto this thing we comped over it
+[23:44] them onto this thing we comped over it as well so we make another Luma blur
+[23:49] and we will also use the same reference
+[23:52] and we will also use the same reference here we used here so we will make
+[23:56] here we used here so we will make another select
+[23:57] another select drag this noise in here
+[24:02] and then bring it in as the second input
+[24:06] and then bring it in as the second input of the Luma blur and now
+[24:09] of the Luma blur and now and opposite to
+[24:12] and opposite to our feedback loop we will make the black
+[24:15] our feedback loop we will make the black areas blurry and keep the wide areas
+[24:18] areas blurry and keep the wide areas Sharp so just the opposite like we did
+[24:22] Sharp so just the opposite like we did before
+[24:23] before so right now
+[24:27] so right now it's set to 1 and now we set the black
+[24:29] it's set to 1 and now we set the black filter with
+[24:31] filter with to 25.
+[24:36] and yes
+[24:38] and yes now you can see
+[24:42] that this gives us some really nice and
+[24:45] that this gives us some really nice and satisfying movement to look and also
+[24:47] satisfying movement to look and also some really
+[24:50] some really enjoyable moments
+[24:52] enjoyable moments of retail and blurriness and sharpness
+[24:55] of retail and blurriness and sharpness and everything
+[24:57] and everything yes so really already enjoying this
+[25:02] yes so really already enjoying this and but I want even more
+[25:05] and but I want even more burned out wide areas like where
+[25:11] burned out wide areas like where a little bit
+[25:14] a little bit too much of white is going on I don't
+[25:16] too much of white is going on I don't know it I in the process of creating
+[25:18] know it I in the process of creating this I found this very pleasuring to
+[25:22] this I found this very pleasuring to look at so I am making
+[25:28] uh matte after this so what the mat does
+[25:33] uh matte after this so what the mat does is it creates
+[25:36] is it creates different layers which are comped into
+[25:39] different layers which are comped into each other or it uses this one the first
+[25:42] each other or it uses this one the first input it puts it on top of the second
+[25:46] input it puts it on top of the second input with
+[25:48] input with a mask
+[25:50] a mask um basically just like in the Luma Bloor
+[25:53] um basically just like in the Luma Bloor World blurs black areas and keeps white
+[25:56] World blurs black areas and keeps white areas
+[25:57] areas Sharp it puts it onto it by
+[26:04] using a mask
+[26:06] using a mask a color mask so I I set this way too
+[26:10] a color mask so I I set this way too complicated so we'll just show you so in
+[26:12] complicated so we'll just show you so in this case we will use this comp
+[26:14] this case we will use this comp over those white areas
+[26:19] based on a noise again
+[26:22] based on a noise again so use this one
+[26:25] so use this one again as the reference for the
+[26:28] again as the reference for the resolution set this output mode to noise
+[26:31] resolution set this output mode to noise only and then put this in through the
+[26:34] only and then put this in through the matte input
+[26:36] matte input then we will change this meta channel to
+[26:39] then we will change this meta channel to luminance
+[26:40] luminance because we wanted light areas and dark
+[26:42] because we wanted light areas and dark areas
+[26:44] areas and then we will make some changes to
+[26:48] and then we will make some changes to this noise
+[26:49] this noise so in my case I set the period to 1 the
+[26:53] so in my case I set the period to 1 the harmonics to zero
+[26:56] harmonics to zero and the offset to 3.8
+[27:02] and then of course we will animate this
+[27:05] and then of course we will animate this under the transform tab we will just
+[27:08] under the transform tab we will just type apps
+[27:09] type apps time Dot seconds multiplied by 0.1 again
+[27:16] time Dot seconds multiplied by 0.1 again and then change to the seat as well
+[27:21] and now you can see
+[27:24] and now you can see um
+[27:26] um that we also have a movement in the
+[27:29] that we also have a movement in the burned out wide areas which gives us
+[27:33] burned out wide areas which gives us even more levels of transparency so
+[27:35] even more levels of transparency so basically what I just did here
+[27:38] basically what I just did here is making a lot of comps which gives us
+[27:42] is making a lot of comps which gives us different looks which we then comp over
+[27:45] different looks which we then comp over each other to get as many different
+[27:48] each other to get as many different looks as possible so you could just
+[27:50] looks as possible so you could just repeat this
+[27:52] repeat this another time with
+[27:55] another time with different settings of levels like yes
+[27:59] different settings of levels like yes but I just kept it in this
+[28:03] but I just kept it in this um well I didn't I'm sorry I forgot that
+[28:06] um well I didn't I'm sorry I forgot that I didn't
+[28:08] I didn't um
+[28:09] um after this met again I made a comp
+[28:13] after this met again I made a comp and again I put this
+[28:17] and again I put this this comp too
+[28:19] this comp too combined with this mat
+[28:23] combined with this mat and then I set this to maximum so it
+[28:26] and then I set this to maximum so it just uses the max wide areas to compete
+[28:30] just uses the max wide areas to compete over each other like you could also try
+[28:32] over each other like you could also try different settings here like the
+[28:34] different settings here like the difference might be interesting as well
+[28:36] difference might be interesting as well or that yeah maybe the ad is a little
+[28:40] or that yeah maybe the ad is a little bit too much but minimum is also very
+[28:41] bit too much but minimum is also very much interesting
+[28:45] um because it uses the dark areas only
+[28:47] um because it uses the dark areas only so
+[28:48] so minimum maximum are very interesting to
+[28:51] minimum maximum are very interesting to play with in the final result so I just
+[28:54] play with in the final result so I just keep it on Max but keep that in mind
+[28:56] keep it on Max but keep that in mind that this is very interesting here as
+[28:59] that this is very interesting here as well
+[29:01] well all right
+[29:04] um now
+[29:07] um now we will
+[29:08] we will get into some colorways and colors
+[29:14] get into some colorways and colors um so I created a noise after this
+[29:18] um so I created a noise after this and this time I'm using this as the
+[29:21] and this time I'm using this as the second input as well
+[29:22] second input as well and then under the output I set this to
+[29:25] and then under the output I set this to noise only
+[29:27] noise only and then let's make some changes to this
+[29:29] and then let's make some changes to this noise
+[29:30] noise so first of all I put down the harmonics
+[29:34] so first of all I put down the harmonics and then I set the period to eight
+[29:38] and I left everything else on default
+[29:42] and I left everything else on default and I did that
+[29:45] and I did that because I wanted to
+[29:48] because I wanted to get even more different shades
+[29:51] get even more different shades so if you play around with this and the
+[29:54] so if you play around with this and the period you get even more different
+[29:57] period you get even more different levels
+[29:59] levels um I kept it at eight but also play
+[30:01] um I kept it at eight but also play around with this one
+[30:04] and then
+[30:08] and then afterwards I made another noise
+[30:12] afterwards I made another noise let's just copy this noise
+[30:15] let's just copy this noise and use it like this
+[30:18] and use it like this combine this and then in this
+[30:22] combine this and then in this this time I turned off the monochrome so
+[30:26] this time I turned off the monochrome so I get some colors
+[30:31] and
+[30:35] then I
+[30:40] combed it again
+[30:42] combed it again with the black areas
+[30:45] with the black areas so it really
+[30:48] so it really gives us a very nice look and then in
+[30:51] gives us a very nice look and then in here you could also
+[30:53] here you could also um
+[30:54] um play around again of course but I I will
+[30:57] play around again of course but I I will keep it like this now maybe we can use
+[31:01] keep it like this now maybe we can use some more
+[31:02] some more pleasuring
+[31:04] pleasuring colors I'm not sure
+[31:07] um
+[31:09] um which one to use I will use the same as
+[31:12] which one to use I will use the same as we used before in my reference
+[31:15] we used before in my reference so we'll just yes just like this that's
+[31:18] so we'll just yes just like this that's very nice
+[31:20] um and right now it's a little bit too
+[31:22] um and right now it's a little bit too dark for my taste
+[31:25] um
+[31:26] um and that is
+[31:28] and that is either because this is not a complete
+[31:31] either because this is not a complete white background so if you
+[31:34] white background so if you set a level here and turn up the
+[31:36] set a level here and turn up the brightness you get a way brighter
+[31:38] brightness you get a way brighter background which is very nice so feel
+[31:41] background which is very nice so feel free to change settings in this level
+[31:46] and another thing
+[31:49] and another thing is if we want to have a custom
+[31:51] is if we want to have a custom background we could do that by making a
+[31:55] background we could do that by making a select
+[31:57] select using this again like drag this in here
+[32:01] using this again like drag this in here and then we could make an inside after
+[32:04] and then we could make an inside after this and use this one
+[32:06] this and use this one and basically what this does it it puts
+[32:09] and basically what this does it it puts this one inside of this
+[32:12] this one inside of this like inside of the alpha channel of this
+[32:15] like inside of the alpha channel of this and then you could just
+[32:18] and then you could just use a constant after this where you
+[32:22] use a constant after this where you change the output
+[32:24] change the output operation mode to
+[32:26] operation mode to uh I don't know over okay nope it's
+[32:30] uh I don't know over okay nope it's under
+[32:31] under and then you could just
+[32:33] and then you could just use a different color here so it's more
+[32:37] use a different color here so it's more clean and a little bit more
+[32:39] clean and a little bit more I don't know
+[32:42] easy to handle
+[32:45] easy to handle all right
+[32:47] all right um
+[32:49] um oh what you also could do is create a
+[32:53] oh what you also could do is create a noise again of course use this one as
+[32:57] noise again of course use this one as the reference layer and then just pull
+[33:00] the reference layer and then just pull up I don't know the period
+[33:03] up I don't know the period and the scale
+[33:05] and the scale to something like this
+[33:07] to something like this and then just
+[33:09] and then just um
+[33:10] um use a comp
+[33:12] use a comp or let's use an over instead just use
+[33:16] or let's use an over instead just use the over put this under red
+[33:21] the over put this under red and yes
+[33:24] and yes maybe then turn off monochrome
+[33:27] maybe then turn off monochrome I don't know pull down the
+[33:29] I don't know pull down the amplitude pull up the offset and then
+[33:32] amplitude pull up the offset and then you could just
+[33:33] you could just um
+[33:36] have different colors here
+[33:39] have different colors here yay
+[33:42] um
+[33:43] um all right
+[33:44] all right but I won't go too deep into those
+[33:48] but I won't go too deep into those different color options because I really
+[33:50] different color options because I really just want to show the technique
+[33:52] just want to show the technique and as you might notice we are not
+[33:54] and as you might notice we are not finished yet because now
+[33:57] finished yet because now we will make this audio reactive and you
+[34:03] we will make this audio reactive and you might remember this we want to switch
+[34:06] might remember this we want to switch our inputs because that's the way we get
+[34:09] our inputs because that's the way we get those very nice
+[34:11] those very nice blurry
+[34:14] blurry areas which are fading here and it gives
+[34:18] areas which are fading here and it gives us way more details and looks
+[34:23] us way more details and looks overall
+[34:26] all right
+[34:28] all right um so let's do that
+[34:30] um so let's do that so
+[34:31] so um first of all we will create
+[34:34] um first of all we will create our bead component now so
+[34:39] our bead component now so I created this component
+[34:44] um
+[34:46] um like this one
+[34:48] and we will just recreate it like
+[34:52] and we will just recreate it like um
+[34:53] um we make an audio file in
+[34:56] we make an audio file in and when you can see it
+[35:01] um yeah maybe
+[35:02] um yeah maybe put the volume down here
+[35:07] and
+[35:10] and it's not working why isn't it working
+[35:16] all right
+[35:17] all right um it wasn't working because I sat down
+[35:19] um it wasn't working because I sat down the
+[35:22] the volume of this and you need to add
+[35:24] the volume of this and you need to add the volume at one so
+[35:26] the volume at one so um yeah that's it so but now we will
+[35:29] um yeah that's it so but now we will recreate the speed detection so we'll
+[35:31] recreate the speed detection so we'll delete it
+[35:33] delete it and
+[35:35] and yes so what we will do
+[35:39] yes so what we will do is we will create
+[35:43] is we will create anal
+[35:45] anal and then we will create another null
+[35:48] and then we will create another null and then we will just select both of
+[35:52] and then we will just select both of those null objects hit the right click
+[35:55] those null objects hit the right click to collapse selected and then we get a
+[35:59] to collapse selected and then we get a component which we will then call I
+[36:01] component which we will then call I don't know beat
+[36:03] don't know beat and then we'll just zoom in here
+[36:12] and yes
+[36:14] and yes now let's go so first of all we need an
+[36:18] now let's go so first of all we need an in
+[36:21] um which will create an possibility to
+[36:25] um which will create an possibility to input something into our component and
+[36:28] input something into our component and then we will create an out
+[36:31] then we will create an out so we also get something
+[36:34] so we also get something out of our component okay
+[36:39] so
+[36:40] so um what we will put in is our audio file
+[36:43] um what we will put in is our audio file so we'll just use the audio file in and
+[36:45] so we'll just use the audio file in and keep it at the default touch designer
+[36:49] keep it at the default touch designer um
+[36:50] um audio file
+[36:52] audio file and then I will just plug this in here
+[36:56] and then we have this in our
+[37:01] and then we have this in our Network
+[37:03] Network um
+[37:04] um then we want to hear what's going on so
+[37:07] then we want to hear what's going on so we will make an audio device out
+[37:11] we will make an audio device out and just connect it
+[37:13] and just connect it and then we'll turn down the volume
+[37:15] and then we'll turn down the volume immediately because it's way too loud
+[37:17] immediately because it's way too loud for me
+[37:20] um yes so please make sure you can turn
+[37:23] um yes so please make sure you can turn down the volume in the audio device out
+[37:28] down the volume in the audio device out but please don't turn it down in the
+[37:31] but please don't turn it down in the audio file in because then the
+[37:36] um channels are a little bit disrupted
+[37:39] um channels are a little bit disrupted Okay so
+[37:41] Okay so I will actually nearly turn down the
+[37:44] I will actually nearly turn down the bleed
+[37:47] sound because it kind of distracts me
+[37:49] sound because it kind of distracts me but I still need to see
+[37:51] but I still need to see if it's running
+[37:53] if it's running so okay so the first thing we want to do
+[37:57] so okay so the first thing we want to do is we want to reduce
+[37:59] is we want to reduce it from two channels to a mono Channel
+[38:02] it from two channels to a mono Channel because we don't need two channels so I
+[38:06] because we don't need two channels so I will make
+[38:07] will make uh math
+[38:09] uh math and I will set the combined channels to
+[38:14] and I will set the combined channels to average
+[38:16] all right
+[38:19] um
+[38:21] then I will
+[38:27] use and
+[38:29] use and audio filter
+[38:31] audio filter to smooth this curve a little bit and to
+[38:35] to smooth this curve a little bit and to get a little bit more clean
+[38:37] get a little bit more clean so I will just use the audio filter
+[38:40] so I will just use the audio filter and also I keep it on low pass but I
+[38:44] and also I keep it on low pass but I change this to frequency
+[38:46] change this to frequency and then I will set the filter cut off
+[38:50] and then I will set the filter cut off to 180
+[38:55] and to 20 in the roll-off
+[39:03] um
+[39:05] so we still get
+[39:07] so we still get where our
+[39:11] Channel or sound is
+[39:15] Channel or sound is getting higher or lower or the bit you
+[39:18] getting higher or lower or the bit you know what I mean and
+[39:20] know what I mean and after the audio filter I will use and
+[39:22] after the audio filter I will use and analyze
+[39:26] uh where is it there it is
+[39:29] uh where is it there it is and I set the function to RMS
+[39:32] and I set the function to RMS power
+[39:34] power um
+[39:36] um all right then after this we will set a
+[39:40] all right then after this we will set a math again
+[39:43] math again and this math is the will be this
+[39:46] and this math is the will be this threshold
+[39:50] um which gives you a little bit more
+[39:52] um which gives you a little bit more control of when a beat gets detected
+[39:55] control of when a beat gets detected just like
+[39:57] just like um in any image
+[39:59] um in any image where you can set a threshold based on
+[40:02] where you can set a threshold based on light and dark areas we will create a
+[40:05] light and dark areas we will create a threshold which lets you say Okay I want
+[40:08] threshold which lets you say Okay I want my beat detected here but not here
+[40:12] my beat detected here but not here that's my most professional way of
+[40:14] that's my most professional way of saying that and to do that I will make
+[40:18] saying that and to do that I will make a constant here
+[40:21] a constant here which I would just call
+[40:24] which I would just call threshold
+[40:26] threshold and then I will set it to
+[40:28] and then I will set it to um
+[40:30] um not a point for in this example but this
+[40:34] not a point for in this example but this is just based on the touch designer
+[40:36] is just based on the touch designer default sound
+[40:38] default sound if you want to use your own sound you
+[40:40] if you want to use your own sound you might need to adapt this a little bit
+[40:42] might need to adapt this a little bit and then I will just
+[40:44] and then I will just export this onto the pre-add here
+[40:49] export this onto the pre-add here and then I want to invert this like this
+[40:52] and then I want to invert this like this threshold in here it should be minus 0.4
+[40:56] threshold in here it should be minus 0.4 0.4 so just put a minus in front of
+[41:01] 0.4 so just put a minus in front of the expression
+[41:03] the expression all right
+[41:06] all right um you could of course also type that in
+[41:08] um you could of course also type that in here but I want to
+[41:09] here but I want to [Music]
+[41:12] [Music] make a component later with different
+[41:15] make a component later with different sliders on the component which makes it
+[41:17] sliders on the component which makes it more easier to control and that's why I
+[41:19] more easier to control and that's why I decided to go with this constant
+[41:23] decided to go with this constant all right
+[41:24] all right so then after this math we will use
+[41:30] so then after this math we will use a logic
+[41:36] um
+[41:37] um and this basically
+[41:39] and this basically puts everything into null or one which
+[41:42] puts everything into null or one which we need and let's like on off and you
+[41:46] we need and let's like on off and you can decide when you want it off or on
+[41:49] can decide when you want it off or on and we just keep it on default and off
+[41:51] and we just keep it on default and off when zero or less
+[41:56] and then afterwards we will make a
+[42:00] and then afterwards we will make a trigger
+[42:04] where is it there it is
+[42:06] where is it there it is and in this trigger
+[42:10] and in this trigger um we set the basically nearly
+[42:13] um we set the basically nearly everything into
+[42:15] everything into 0 like the attack length and attack to
+[42:20] 0 like the attack length and attack to zero
+[42:22] zero the Decay length and sustain to zero the
+[42:27] the Decay length and sustain to zero the the stain level also to zero
+[42:31] the stain level also to zero and the release length also to zero the
+[42:35] and the release length also to zero the only thing we set a little bit higher is
+[42:38] only thing we set a little bit higher is the re-trigger delay which I set to null
+[42:42] the re-trigger delay which I set to null point
+[42:43] point zero point
+[42:45] zero point four
+[42:48] four or maybe maybe let's use it at 0.1 this
+[42:52] or maybe maybe let's use it at 0.1 this is basically when it gets re-triggered
+[42:55] is basically when it gets re-triggered like a little delay so it's not pushing
+[42:58] like a little delay so it's not pushing too fast so you can adapt this
+[43:01] too fast so you can adapt this a little bit
+[43:03] a little bit to your liking as well
+[43:06] to your liking as well and then I also brought in a filter
+[43:10] and then I also brought in a filter afterwards
+[43:13] and this filter
+[43:16] I said
+[43:19] I said to zero
+[43:21] to zero um
+[43:23] um but I just brought it in because
+[43:24] but I just brought it in because sometimes I don't want I want something
+[43:28] sometimes I don't want I want something to react on a Beat
+[43:30] to react on a Beat but I wanted to fade a little bit and
+[43:33] but I wanted to fade a little bit and not to be zero or one and so I use this
+[43:37] not to be zero or one and so I use this filter where I can decide okay
+[43:39] filter where I can decide okay let's smooth it a little bit all right
+[43:42] let's smooth it a little bit all right but right now we will just keep it on
+[43:44] but right now we will just keep it on zero or turn it off completely
+[43:47] zero or turn it off completely and then afterwards because I don't want
+[43:50] and then afterwards because I don't want this to be called Channel One
+[43:53] this to be called Channel One I will just make a rename
+[43:56] I will just make a rename and change it from channel one to
+[43:59] and change it from channel one to something like beat
+[44:01] something like beat all right
+[44:04] all right cool
+[44:05] cool and that's basically the component
+[44:08] and that's basically the component so now
+[44:10] so now we have our component here
+[44:13] which gives us the beat but now we want
+[44:16] which gives us the beat but now we want to have some settings on the beat
+[44:19] to have some settings on the beat which we'll also cover here so
+[44:23] which we'll also cover here so we will hit right click
+[44:26] we will hit right click onto our component and hit customize
+[44:30] onto our component and hit customize component
+[44:32] component so now we want to add a page on here
+[44:35] so now we want to add a page on here like
+[44:37] like where you can see bass extensions in
+[44:39] where you can see bass extensions in common we will create our own
+[44:41] common we will create our own page and which we will call Custom
+[44:44] page and which we will call Custom oops custom settings
+[44:48] oops custom settings so just add the page and now you can see
+[44:51] so just add the page and now you can see we added the page and now on this page
+[44:54] we added the page and now on this page we want to add some parameters so here
+[44:58] we want to add some parameters so here under parent name which stands for
+[44:59] under parent name which stands for parameter I will make a threshold
+[45:04] parameter I will make a threshold which we will keep on float this is the
+[45:06] which we will keep on float this is the type of slider
+[45:09] type of slider so add this parameter and now you can
+[45:11] so add this parameter and now you can see we have a slider here
+[45:13] see we have a slider here and we will also add the filter
+[45:19] all right
+[45:20] all right cool
+[45:22] cool um so now we want
+[45:24] um so now we want this to be a reference for something so
+[45:27] this to be a reference for something so we get back in here
+[45:29] we get back in here and first of all
+[45:31] and first of all we will take this special threshold
+[45:34] we will take this special threshold constant and
+[45:38] constant and copy the parameter zoom out again we can
+[45:42] copy the parameter zoom out again we can close this
+[45:44] close this um
+[45:45] um and just paste bind onto the threshold
+[45:49] and just paste bind onto the threshold so paste bite
+[45:51] so paste bite and then we will repeat that for the
+[45:53] and then we will repeat that for the filter width here copy parameter
+[45:58] filter width here copy parameter and paste bind
+[46:00] and paste bind so now if we just turn this on
+[46:05] so now if we just turn this on if we set this to something like one
+[46:09] if we set this to something like one and there you can see we changed the
+[46:11] and there you can see we changed the filter with in this component without
+[46:17] going in and out every time so if you
+[46:20] going in and out every time so if you set this lower
+[46:21] set this lower yes you see what I mean
+[46:24] yes you see what I mean and we keep this at zero and I will also
+[46:27] and we keep this at zero and I will also turn it off so it's not
+[46:32] bringing down any performance or
+[46:34] bringing down any performance or anything
+[46:35] anything all right and
+[46:37] all right and that's basically it now we finished our
+[46:40] that's basically it now we finished our component here
+[46:42] component here you can save this to your palette and
+[46:45] you can save this to your palette and reuse it in any other project
+[46:50] reuse it in any other project all right
+[46:52] all right um cool
+[46:54] um cool um now I will show you how I use this to
+[46:57] um now I will show you how I use this to change
+[46:58] change the image here
+[47:00] the image here so we will make a null here
+[47:04] and now we will add some more
+[47:07] and now we will add some more operators to this so the first one is is
+[47:11] operators to this so the first one is is account
+[47:14] um because we have
+[47:17] um because we have one two three images
+[47:20] one two three images and
+[47:23] and they all have a different index so on
+[47:25] they all have a different index so on the Zero index our first images
+[47:29] the Zero index our first images then our under index one we find this
+[47:33] then our under index one we find this image
+[47:34] image and on two
+[47:36] and on two we find this image so basically
+[47:39] we find this image so basically if we have three inputs for the switch
+[47:42] if we have three inputs for the switch we need this counter
+[47:46] we need this counter to be able to count to two and then
+[47:49] to be able to count to two and then reset to zero
+[47:51] reset to zero so
+[47:52] so we will just under the count here we
+[47:55] we will just under the count here we will change the count limit to Loop min
+[47:57] will change the count limit to Loop min max and this way it counts in this case
+[48:00] max and this way it counts in this case to 10 and then it starts again so maybe
+[48:02] to 10 and then it starts again so maybe let's reset this one two three four yes
+[48:06] let's reset this one two three four yes and then when we hit 10 we get back
+[48:09] and then when we hit 10 we get back in our case we want only three images
+[48:14] in our case we want only three images which count to an index of two so we
+[48:18] which count to an index of two so we change the limit maximum to two so it
+[48:20] change the limit maximum to two so it counts
+[48:22] counts onto null
+[48:24] onto null you get it
+[48:27] you get it um
+[48:28] um perfect
+[48:30] perfect okay
+[48:31] okay and
+[48:34] and then we can use this one
+[48:37] then we can use this one in this null here and Export it onto the
+[48:40] in this null here and Export it onto the index
+[48:41] index so now you can see
+[48:43] so now you can see we are already counting through
+[48:47] we are already counting through um right now
+[48:49] um right now it's very
+[48:51] it's very stiff and it just pump pump
+[48:54] stiff and it just pump pump and if you want this to be a little bit
+[48:56] and if you want this to be a little bit smoother you can bring in a filter after
+[48:59] smoother you can bring in a filter after this
+[49:02] and just right now the filter width is
+[49:06] and just right now the filter width is set one second so we have one second
+[49:09] set one second so we have one second smoothing or smoothies like one second
+[49:12] smoothing or smoothies like one second so the transition takes a second
+[49:16] so the transition takes a second so in my case I set this
+[49:19] so in my case I set this to zero
+[49:21] to zero point two five so
+[49:24] point two five so it's like a quarter second I don't know
+[49:27] it's like a quarter second I don't know if that's right
+[49:29] if that's right um but it's a little bit smoother
+[49:31] um but it's a little bit smoother I just enjoyed a little bit more
+[49:36] um but you you don't need this you can
+[49:37] um but you you don't need this you can just use it like this
+[49:40] just use it like this all right
+[49:42] all right um and then the second thing we want to
+[49:45] um and then the second thing we want to change
+[49:47] change is the color which we also want to
+[49:51] is the color which we also want to change on the
+[49:55] change on the the beat
+[49:57] the beat and what I would do is just copy this
+[50:03] um but turn off
+[50:05] um but turn off the limit
+[50:06] the limit in this count so right now
+[50:09] in this count so right now for this for the color changing we just
+[50:12] for this for the color changing we just want this to count endlessly
+[50:15] want this to count endlessly like
+[50:16] like forever
+[50:18] forever and then we want to use this null
+[50:22] and then we want to use this null on the transform of our colorful noise
+[50:27] on the transform of our colorful noise all right
+[50:29] all right so
+[50:30] so we just export this onto the set axis
+[50:34] we just export this onto the set axis here
+[50:36] here chop the reference and then
+[50:39] chop the reference and then it changes on every beat
+[50:41] it changes on every beat and once again this filter decides how
+[50:45] and once again this filter decides how long the transition between the colors
+[50:47] long the transition between the colors will take
+[50:50] so we can just set this to one and then
+[50:53] so we can just set this to one and then it takes a little bit longer
+[50:55] it takes a little bit longer um but there's another way of smoothing
+[50:58] um but there's another way of smoothing those colors out because right now
+[51:03] in the noise in the color tab
+[51:06] in the noise in the color tab it just
+[51:08] it just adds one to the Transformer so the
+[51:11] adds one to the Transformer so the transform is quite High
+[51:13] transform is quite High in a short time
+[51:15] in a short time and if we want to have this step a
+[51:18] and if we want to have this step a little bit smaller like we don't want to
+[51:20] little bit smaller like we don't want to count one plus one plus one
+[51:23] count one plus one plus one so instead we want to count
+[51:26] so instead we want to count 0.1 plus 0.1 plus 0.1
+[51:30] 0.1 plus 0.1 plus 0.1 and we could just do that by adding a
+[51:32] and we could just do that by adding a math in here
+[51:35] and changing the range
+[51:37] and changing the range instead of two range 0 1 we could just
+[51:41] instead of two range 0 1 we could just type 0.1
+[51:45] like this
+[51:47] like this and then the step
+[51:50] and then the step smaller
+[51:51] smaller voila
+[51:54] um yes then of course
+[51:57] um yes then of course you could also use this on your
+[52:00] you could also use this on your background noise
+[52:02] background noise so the background changes its color as
+[52:05] so the background changes its color as well
+[52:09] [Music]
+[52:12] [Music] basically if you
+[52:15] basically if you oh yeah another thing I can show is if
+[52:19] oh yeah another thing I can show is if you don't want this to be this colorful
+[52:22] you don't want this to be this colorful thing you could also just use
+[52:27] thing you could also just use oops
+[52:30] oops like this
+[52:32] like this white thing or you could also make this
+[52:35] white thing or you could also make this all white
+[52:37] all white by using a constant
+[52:41] by using a constant with the operation mode
+[52:44] with the operation mode inside here so you just have this white
+[52:50] inside here so you just have this white areas without those gray areas and you
+[52:54] areas without those gray areas and you could also of course
+[52:55] could also of course make this a negative form I don't know
+[52:59] make this a negative form I don't know whatever you you want to use
+[53:02] whatever you you want to use um
+[53:03] um changed the color here so it's more like
+[53:05] changed the color here so it's more like a how it's called a cyanos cyanotype I
+[53:09] a how it's called a cyanos cyanotype I don't know it's also a form of analog
+[53:12] don't know it's also a form of analog Printing and yes
+[53:16] Printing and yes that's also a very enjoyable look
+[53:21] um
+[53:22] um so
+[53:24] so that's it with the tutorial it's it took
+[53:27] that's it with the tutorial it's it took a while even though it's not a very
+[53:30] a while even though it's not a very techy and very professional
+[53:32] techy and very professional coding
+[53:34] coding thing
+[53:35] thing um instead it's very Visual and very
+[53:38] um instead it's very Visual and very much
+[53:39] much post processing but I still find it very
+[53:41] post processing but I still find it very pleasurable and I wanted to show how it
+[53:44] pleasurable and I wanted to show how it works
+[53:45] works and I hope you enjoyed as well
+[53:48] and I hope you enjoyed as well and I hope you uh enjoy your day as well
+[53:53] and I hope you uh enjoy your day as well after you completed this tutorial with
+[53:55] after you completed this tutorial with this groundbreaking cool look
+[53:58] this groundbreaking cool look and yeah thanks for watching
+[54:02] and yeah thanks for watching thanks for the support and have a nice
+[54:04] thanks for the support and have a nice day
+[54:06] day kind and bye bye

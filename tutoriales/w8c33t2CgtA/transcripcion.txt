@@ -1,0 +1,393 @@
+# Datamoshing on TouchDesigner, a tutorial
+# Neurotypique · https://www.youtube.com/watch?v=w8c33t2CgtA · 20 min
+
+[00:00] hi everyone today's topic is uh data
+[00:03] hi everyone today's topic is uh data mhing in touch designer so it's a data
+[00:05] mhing in touch designer so it's a data mhing effect it's not actually editing
+[00:08] mhing effect it's not actually editing the B frame I frames that you have in
+[00:10] the B frame I frames that you have in your like encoding your videos the
+[00:12] your like encoding your videos the typical way people have been doing data
+[00:15] typical way people have been doing data mhing for um decades
+[00:18] mhing for um decades now uh but it's still a fun effect and
+[00:20] now uh but it's still a fun effect and it's based on the same principles so
+[00:23] it's based on the same principles so that works uh it's pretty simple but
+[00:25] that works uh it's pretty simple but we're going to really uh dive into
+[00:29] we're going to really uh dive into what's feedback what's really uh
+[00:32] what's feedback what's really uh displacement and let's
+[00:34] displacement and let's go so a quick disclaimer before we start
+[00:38] go so a quick disclaimer before we start uh unfortunately this tutorial we only
+[00:40] uh unfortunately this tutorial we only apply to uh Windows operating system
+[00:43] apply to uh Windows operating system which tried to my Discord uh members uh
+[00:46] which tried to my Discord uh members uh that were on Mac and it didn't work
+[00:49] that were on Mac and it didn't work because one of the operator we use
+[00:51] because one of the operator we use Optical flow top is only working uh on
+[00:54] Optical flow top is only working uh on Windows operating system so yeah sorry
+[00:56] Windows operating system so yeah sorry for that I try to find the work around
+[00:59] for that I try to find the work around but for now uh I think it still be
+[01:01] but for now uh I think it still be interesting until that point but yeah I
+[01:04] interesting until that point but yeah I try to find something so first of all I
+[01:07] try to find something so first of all I put just a flip to flip my image uh like
+[01:12] put just a flip to flip my image uh like from left to right uh just because it's
+[01:15] from left to right uh just because it's pretty disturbing to have my webcam and
+[01:17] pretty disturbing to have my webcam and not have it like behaving like a
+[01:20] not have it like behaving like a mirror uh so yeah that's flip
+[01:23] mirror uh so yeah that's flip top and first we'll see what's really a
+[01:26] top and first we'll see what's really a feedback loop so feedback loop for now
+[01:29] feedback loop so feedback loop for now we'll make a really really simple one
+[01:31] we'll make a really really simple one I'm dragging a connection feedback top
+[01:36] I'm dragging a connection feedback top like this and a
+[01:41] null now to end the feedback loop I can
+[01:44] null now to end the feedback loop I can select the feedback and say the end of
+[01:47] select the feedback and say the end of my feedback loop is this operator so I
+[01:50] my feedback loop is this operator so I can write null null one or drag and drop
+[01:53] can write null null one or drag and drop in this
+[01:54] in this field and now this is a feedback loop
+[01:58] field and now this is a feedback loop like this is already working how to to
+[02:00] like this is already working how to to check like how it's behaving we can
+[02:02] check like how it's behaving we can insert an operator on this connection
+[02:05] insert an operator on this connection between the
+[02:06] between the two and if we put a transform like
+[02:10] two and if we put a transform like usually when we put a transform like
+[02:14] usually when we put a transform like this and I say I want it to be like 10
+[02:19] this and I say I want it to be like 10 pixels to the right I do 10 pixels and
+[02:22] pixels to the right I do 10 pixels and it just moves 10 pixels if I do this on
+[02:27] it just moves 10 pixels if I do this on this transform top I select as a unit on
+[02:30] this transform top I select as a unit on this drop down menu pixels and I say 10
+[02:33] this drop down menu pixels and I say 10 pixels to the
+[02:35] pixels to the right now it not only displays the image
+[02:38] right now it not only displays the image like 10 pixels but it displaces 10
+[02:41] like 10 pixels but it displaces 10 pixels every frame because the image
+[02:44] pixels every frame because the image first come when I hit refresh like a
+[02:47] first come when I hit refresh like a reset here it comes from this
+[02:50] reset here it comes from this connection and then it goes through the
+[02:53] connection and then it goes through the transform moved 10 fra 10 pixels to the
+[02:57] transform moved 10 fra 10 pixels to the right then to the n on the next frame
+[03:00] right then to the n on the next frame the image goes back to feedback and then
+[03:03] the image goes back to feedback and then 10 pixels to the right and then 10
+[03:06] 10 pixels to the right and then 10 pixels to the right 10 pixel to the
+[03:08] pixels to the right 10 pixel to the right and the image just leaves the
+[03:11] right and the image just leaves the screen so this is the principle of a
+[03:13] screen so this is the principle of a feedback loop so for it to be a bit
+[03:16] feedback loop so for it to be a bit easier to refresh this feedback let me
+[03:19] easier to refresh this feedback let me put a keyboard in
+[03:23] chop and I'll use it as the
+[03:27] chop and I'll use it as the reset on my feedback
+[03:31] reset on my feedback uh I leave it on uh this like uh on the
+[03:35] uh I leave it on uh this like uh on the feedback you have two different
+[03:37] feedback you have two different parameters first one is reset like
+[03:39] parameters first one is reset like toggle on
+[03:40] toggle on off and second one is
+[03:43] off and second one is pulse uh pulse is only when you unclick
+[03:47] pulse uh pulse is only when you unclick like when you release your click that
+[03:49] like when you release your click that it's going to reset and this one uh when
+[03:52] it's going to reset and this one uh when it's on it's just perpetually reset and
+[03:55] it's on it's just perpetually reset and it's it's going to be a bit easier for
+[03:57] it's it's going to be a bit easier for us to use the first one so
+[04:00] us to use the first one so I activate my
+[04:02] I activate my operator I hover when it's green release
+[04:05] operator I hover when it's green release on reset chop
+[04:07] on reset chop reference and perfect now when I hit my
+[04:11] reference and perfect now when I hit my one key uh is taking like this uh image
+[04:17] one key uh is taking like this uh image as an
+[04:18] as an input then it's going here and when I
+[04:21] input then it's going here and when I release it uh it's like the image gets
+[04:25] release it uh it's like the image gets uh Frozen in the feedback and it's uh
+[04:29] uh Frozen in the feedback and it's uh moved 10 maybe I put five five frames to
+[04:33] moved 10 maybe I put five five frames to the
+[04:35] the right so what's really important to
+[04:38] right so what's really important to understand is this system of having like
+[04:40] understand is this system of having like this switch of uh right now the image
+[04:43] this switch of uh right now the image when I hit feedback it's coming from
+[04:46] when I hit feedback it's coming from here and when I leave the feedback it's
+[04:49] here and when I leave the feedback it's coming from here and it's stuck in this
+[04:52] coming from here and it's stuck in this Loop this is why we call it a feedback
+[04:54] Loop this is why we call it a feedback loop it's because it's literally looping
+[04:56] loop it's because it's literally looping like this
+[04:58] like this okay uh let's put something else than uh
+[05:03] okay uh let's put something else than uh transform uh I'll just e one time to
+[05:06] transform uh I'll just e one time to have like my image back and let's put a
+[05:10] have like my image back and let's put a displace so insert operator
+[05:14] displace so insert operator displace
+[05:15] displace top so what does display stop do it
+[05:19] top so what does display stop do it takes a first input like this and a
+[05:22] takes a first input like this and a second input named input one displace
+[05:26] second input named input one displace image so input zero Source image it's
+[05:30] image so input zero Source image it's the actual pixels and uh second input
+[05:33] the actual pixels and uh second input input one is the image that we're using
+[05:36] input one is the image that we're using it like to display the first one uh let
+[05:39] it like to display the first one uh let me just show you how it works with a
+[05:42] me just show you how it works with a constant you don't have to do it just to
+[05:47] constant you don't have to do it just to show uh I'm making it the same size as
+[05:50] show uh I'm making it the same size as my image uh 1280 by
+[05:55] my image uh 1280 by 720 okay uh I want it to be very precise
+[05:59] 720 okay uh I want it to be very precise colors 32bit
+[06:01] colors 32bit floats and I leave it as a gray like
+[06:06] floats and I leave it as a gray like middle gray 0 five 05
+[06:08] middle gray 0 five 05 Z5 when I put it as the display
+[06:14] Z5 when I put it as the display uh like display image we see that
+[06:19] uh like display image we see that nothing happens let me activate this so
+[06:23] nothing happens let me activate this so what's it doing it's taking the first
+[06:25] what's it doing it's taking the first image and displacing it with the second
+[06:28] image and displacing it with the second if we want our image to go
+[06:30] if we want our image to go uh like horizontally we can twe the red
+[06:34] uh like horizontally we can twe the red value so when I
+[06:36] value so when I increase the red color it moves to the
+[06:39] increase the red color it moves to the left when I decrease it it moves to the
+[06:44] right if we want to uh move our image
+[06:48] right if we want to uh move our image vertically we uh change it with the blue
+[06:51] vertically we uh change it with the blue color when I inre increase it it goes uh
+[06:55] color when I inre increase it it goes uh like down and I when I decrease it it
+[06:57] like down and I when I decrease it it goes up
+[06:59] goes up so when I
+[07:01] so when I refresh my image it's like
+[07:06] this
+[07:08] this okay so this is how you see like
+[07:11] okay so this is how you see like horizontal Source red vertical Source
+[07:13] horizontal Source red vertical Source blue it takes this image and it displays
+[07:15] blue it takes this image and it displays the first image based on the color of it
+[07:18] the first image based on the color of it so now it's the same color for the whole
+[07:20] so now it's the same color for the whole screen so it displays
+[07:21] screen so it displays uniformly uh all the
+[07:24] uniformly uh all the pixels uh but if we take something else
+[07:26] pixels uh but if we take something else for instance a noise
+[07:30] for instance a noise let's make our noise same 1280 by 720
+[07:36] let's make our noise same 1280 by 720 now you can do it if you want pixel
+[07:38] now you can do it if you want pixel format let's take 22 uh S2 bit float
+[07:43] format let's take 22 uh S2 bit float rgba and in the first tab Let's uh put
+[07:48] rgba and in the first tab Let's uh put it as like uh toggle of the monochrome
+[07:52] it as like uh toggle of the monochrome value now when we replace our texture
+[07:55] value now when we replace our texture with this it's is instant chaos oh let
+[07:59] with this it's is instant chaos oh let me just skip this one yeah instant
+[08:03] me just skip this one yeah instant chaos uh if you remember when we put our
+[08:06] chaos uh if you remember when we put our constant like the
+[08:08] constant like the slightest move like of color 0 five for
+[08:13] slightest move like of color 0 five for instance just putting it at 501 it's
+[08:18] instance just putting it at 501 it's already like a big
+[08:20] already like a big change same like
+[08:23] change same like 499 is still a big change big change
+[08:26] 499 is still a big change big change like in in
+[08:27] like in in Translation so here we have that go from
+[08:31] Translation so here we have that go from uh like zero to one from really dark to
+[08:34] uh like zero to one from really dark to really
+[08:36] really saturated so when we plug it in it's rep
+[08:39] saturated so when we plug it in it's rep putting our pixels all over the place
+[08:42] putting our pixels all over the place what we can do either we take our noise
+[08:45] what we can do either we take our noise and we reduce the amplitude
+[08:49] and we reduce the amplitude 0.001 for instance and now I refresh my
+[08:54] 0.001 for instance and now I refresh my feedback so this is an
+[08:56] feedback so this is an option but now we don't really see what
+[08:59] option but now we don't really see what what's happening here so what we can do
+[09:02] what's happening here so what we can do is leave the amplitude as 0.5 so we see
+[09:06] is leave the amplitude as 0.5 so we see what's going on here and on the displace
+[09:09] what's going on here and on the displace we say uh don't be so drastic on the
+[09:12] we say uh don't be so drastic on the displacement uh reduce a bit the
+[09:14] displacement uh reduce a bit the amplitude this parameter is displace
+[09:17] amplitude this parameter is displace weight and when I click on the word I
+[09:21] weight and when I click on the word I put zero in both and I just increase
+[09:24] put zero in both and I just increase back to yeah 0.002
+[09:30] so now it's we have
+[09:33] so now it's we have the like advantage of seeing what's
+[09:36] the like advantage of seeing what's going on in our texture and also uh here
+[09:40] going on in our texture and also uh here we can uh mitigate the
+[09:43] we can uh mitigate the effect and it's the same as the
+[09:45] effect and it's the same as the transform it's moving the pixel like
+[09:47] transform it's moving the pixel like displacing the pixels every frame based
+[09:49] displacing the pixels every frame based on the same texture and if we animate
+[09:52] on the same texture and if we animate this texture we can only like do a apps
+[09:56] this texture we can only like do a apps time doc so abs macale time do
+[10:03] time doc so abs macale time do seconds if we move this image then it
+[10:06] seconds if we move this image then it will displace uh the pixels like every
+[10:10] will displace uh the pixels like every frame based on the this value this color
+[10:14] frame based on the this value this color values but you see that it's not
+[10:16] values but you see that it's not refreshing the the the image like this
+[10:19] refreshing the the the image like this it's the same distorted image that gets
+[10:23] it's the same distorted image that gets dist started again and again because
+[10:25] dist started again and again because we're in the feedback loop
+[10:32] okay so now for our effect for our data
+[10:36] okay so now for our effect for our data mching effect what we want is to be able
+[10:40] mching effect what we want is to be able to uh know uh like to analyze what's
+[10:44] to uh know uh like to analyze what's going on in our
+[10:47] going on in our webcam so here we
+[10:50] webcam so here we just drag a
+[10:53] just drag a connection take Optical flow so again
+[10:56] connection take Optical flow so again this will only work with um uh Windows
+[11:00] this will only work with um uh Windows operating system sorry for Mac
+[11:03] operating system sorry for Mac users and we can uh plug it in the
+[11:08] users and we can uh plug it in the display as a
+[11:11] display as a texture so when I refresh first I see
+[11:14] texture so when I refresh first I see that it's kind of doing something but
+[11:18] that it's kind of doing something but not really here I see that when I go
+[11:21] not really here I see that when I go from left to
+[11:22] from left to right uh I I get like brighter or darker
+[11:27] right uh I I get like brighter or darker and when I go like up down like this
+[11:31] and when I go like up down like this here on my green Channel I see uh like
+[11:35] here on my green Channel I see uh like the the colors moving okay so it seems
+[11:37] the the colors moving okay so it seems to be working here but not
+[11:39] to be working here but not here uh first thing let's put a null
+[11:42] here uh first thing let's put a null just to see what's going on like what
+[11:45] just to see what's going on like what the texture looks like it's it looks
+[11:47] the texture looks like it's it looks like this okay so when I go uh to the
+[11:51] like this okay so when I go uh to the right I'm red to the
+[11:53] right I'm red to the left uh actually I I don't see any
+[11:57] left uh actually I I don't see any colors uh but when I don't move I I see
+[12:00] colors uh but when I don't move I I see like black what's really going on is
+[12:03] like black what's really going on is that it's not
+[12:04] that it's not taking uh like the constant we were
+[12:08] taking uh like the constant we were using before and the noise it's not
+[12:10] using before and the noise it's not taking gray as the rest uh Point like
+[12:15] taking gray as the rest uh Point like the point that is not getting distorted
+[12:17] the point that is not getting distorted it's taking black so in our display we
+[12:20] it's taking black so in our display we need to say our source midpoint so the
+[12:23] need to say our source midpoint so the color that is considered as not moving
+[12:26] color that is considered as not moving it's not 0.5 0.5 it's not our middle
+[12:29] it's not 0.5 0.5 it's not our middle green gray it's Z 0 it's black and then
+[12:34] green gray it's Z 0 it's black and then we use uh 32bit float colors that enable
+[12:39] we use uh 32bit float colors that enable us to have negative colors so that's why
+[12:41] us to have negative colors so that's why when we move to the left we don't see it
+[12:44] when we move to the left we don't see it but it registers as a
+[12:47] but it registers as a color okay let me refresh and now okay
+[12:51] color okay let me refresh and now okay it's kind of working from left to right
+[12:54] it's kind of working from left to right but it doesn't seem to be working from
+[12:57] but it doesn't seem to be working from like up and down I only get displays
+[12:59] like up and down I only get displays left and
+[13:01] left and right um for this like the reason for
+[13:05] right um for this like the reason for that is uh here our texture is red
+[13:09] that is uh here our texture is red horizontal and green vertical but the
+[13:12] horizontal and green vertical but the base parameters of this place is
+[13:15] base parameters of this place is horizontal red so that's good but
+[13:17] horizontal red so that's good but vertical is blue so we need to set it to
+[13:21] vertical is blue so we need to set it to green and
+[13:23] green and now seems to be working a bit
+[13:26] now seems to be working a bit better okay let me increase
+[13:29] better okay let me increase the dis displace
+[13:31] the dis displace weight
+[13:34] weight okay but one thing is when I like it
+[13:37] okay but one thing is when I like it seems to be kind of inverted like when I
+[13:40] seems to be kind of inverted like when I move my hands up it takes the texture
+[13:43] move my hands up it takes the texture down uh and yeah left right up down it
+[13:47] down uh and yeah left right up down it seems to be inverted so what I can do
+[13:49] seems to be inverted so what I can do really simply is uh put a minus before
+[13:53] really simply is uh put a minus before the display
+[13:55] the display weights and now when I refresh
+[14:00] weights and now when I refresh should be working
+[14:10] correctly so this is already a really
+[14:13] correctly so this is already a really fun effect uh what you can do with
+[14:16] fun effect uh what you can do with Optical flow here is to tweak the
+[14:17] Optical flow here is to tweak the parameters to get exactly the effect you
+[14:19] parameters to get exactly the effect you want uh threshold will
+[14:23] want uh threshold will um attenuate like the small smaller
+[14:26] um attenuate like the small smaller effect when you put it up like
+[14:30] effect when you put it up like it's uh you have less
+[14:33] it's uh you have less noisy like small movement you have only
+[14:36] noisy like small movement you have only your big movement that
+[14:39] your big movement that count and Gamma it's it will change like
+[14:43] count and Gamma it's it will change like the actual like gray middle point of
+[14:46] the actual like gray middle point of your uh like on a level effect in
+[14:49] your uh like on a level effect in Photoshop or something like
+[14:51] Photoshop or something like that so for that you need just to test
+[14:54] that so for that you need just to test try it move it and see what works for
+[14:57] try it move it and see what works for you so below one not really what I
+[15:02] you so below one not really what I want I leave it around
+[15:05] want I leave it around one
+[15:09] okay so this is this is
+[15:12] okay so this is this is cool one thing uh that I see here is
+[15:16] cool one thing uh that I see here is that it's flickering like every frame
+[15:19] that it's flickering like every frame it's going like uh it's really really
+[15:21] it's going like uh it's really really flickering if I put texture
+[15:23] flickering if I put texture 3D you see that
+[15:26] 3D you see that one over two frames
+[15:29] one over two frames is just black like we have one black
+[15:32] is just black like we have one black frame one color
+[15:36] frame uh to mitigate that
+[15:40] frame uh to mitigate that let's uh let's just put a
+[15:44] let's uh let's just put a cache
+[15:47] cache okay we only want cache
+[15:50] okay we only want cache size uh to
+[15:53] size uh to image I want to Output what image the
+[15:56] image I want to Output what image the one like minus one frame so the one just
+[16:00] one like minus one frame so the one just before this
+[16:01] before this Frame and then I'll just
+[16:04] Frame and then I'll just combine this Optical flow with a
+[16:08] combine this Optical flow with a comp I just combine it to my
+[16:13] cache okay let me make some
+[16:17] cache okay let me make some room and now I use operation average and
+[16:22] room and now I use operation average and now I don't have any like
+[16:24] now I don't have any like drops okay and now it's really more
+[16:27] drops okay and now it's really more stable
+[16:29] stable why do I want to do that um I want to
+[16:33] why do I want to do that um I want to have something re stable because what
+[16:35] have something re stable because what makes the uh data motion effects really
+[16:38] makes the uh data motion effects really effective is when it just repeats the
+[16:41] effective is when it just repeats the same movement over and over again so to
+[16:44] same movement over and over again so to do that I can just put another
+[16:50] cache
+[16:54] okay uh cache size one I I don't really
+[16:57] okay uh cache size one I I don't really need a a cache and I
+[17:02] need a a cache and I replace my uh first like I replace it as
+[17:06] replace my uh first like I replace it as my displace image and when I pose the
+[17:09] my displace image and when I pose the effect like this when I POS the
+[17:13] effect so I uh remove the toggle
+[17:18] effect so I uh remove the toggle unactive it's going to just freeze the
+[17:22] unactive it's going to just freeze the movement and so it's going to repeat
+[17:25] movement and so it's going to repeat over and over again this movement
+[17:32] so even if I refresh my uh my
+[17:35] so even if I refresh my uh my feedback it's just
+[17:37] feedback it's just repeating this movement like uh me
+[17:41] repeating this movement like uh me moving to the right this moving a bit up
+[17:45] moving to the right this moving a bit up Etc what's really funny with that is is
+[17:47] Etc what's really funny with that is is we can use our keyboard input that we're
+[17:50] we can use our keyboard input that we're using for the feedback also on the cache
+[17:55] using for the feedback also on the cache and now when I uh have the the keyboard
+[17:59] and now when I uh have the the keyboard pressed it's my normal feed and when I
+[18:02] pressed it's my normal feed and when I release
+[18:03] release it it just like it's just the texture
+[18:07] it it just like it's just the texture like the Frozen
+[18:10] texture if you want you can put it in
+[18:12] texture if you want you can put it in two different on two different keys so
+[18:15] two different on two different keys so keyboard in One keyboard in
+[18:18] keyboard in One keyboard in two this one I want the key number two I
+[18:23] two this one I want the key number two I put this as the active so if I only if I
+[18:27] put this as the active so if I only if I only push the two I have the image is
+[18:30] only push the two I have the image is frozen but the texture is live and if I
+[18:34] frozen but the texture is live and if I release the two uh
+[18:37] release the two uh the display textures gets
+[18:42] the display textures gets posed and if I push the two keys it's
+[18:44] posed and if I push the two keys it's just like normal and when I release the
+[18:47] just like normal and when I release the two at the same time we have this kind
+[18:49] two at the same time we have this kind of
+[18:50] of effect it's really funny with the hand
+[18:52] effect it's really funny with the hand movement I
+[18:54] movement I think okay so thank you for watching now
+[18:56] think okay so thank you for watching now you see how to make this data motioning
+[18:59] you see how to make this data motioning um have fun with the optical flow
+[19:03] um have fun with the optical flow parameters and also the display
+[19:05] parameters and also the display parameters and maybe combine uh in a way
+[19:08] parameters and maybe combine uh in a way with a comb something I play with uh
+[19:12] with a comb something I play with uh yeah combining the original image
+[19:14] yeah combining the original image to uh to the display
+[19:17] to uh to the display image uh and also have fun with what you
+[19:20] image uh and also have fun with what you use to uh trigger the different uh
+[19:24] use to uh trigger the different uh buffer like to to trigger the cache and
+[19:28] buffer like to to trigger the cache and also so to trigger the feedback
+[19:30] also so to trigger the feedback loop um and yeah so this file is kind of
+[19:34] loop um and yeah so this file is kind of already available in my uh uh Patron but
+[19:38] already available in my uh uh Patron but I'll put this exact file uh on the
+[19:41] I'll put this exact file uh on the patreon uh if you follow the tutorial
+[19:43] patreon uh if you follow the tutorial it's exactly the same file so you don't
+[19:45] it's exactly the same file so you don't have to to pay for it uh or at least if
+[19:48] have to to pay for it uh or at least if you follow the tutorial you'll get the
+[19:50] you follow the tutorial you'll get the same thing from the patreon and also
+[19:53] same thing from the patreon and also thank you to my Discord uh
+[19:56] thank you to my Discord uh members uh that support me and help me
+[20:00] members uh that support me and help me uh like make this tutorial actually I
+[20:03] uh like make this tutorial actually I bet tested on on them earlier so if you
+[20:07] bet tested on on them earlier so if you want to join the server and uh
+[20:10] want to join the server and uh participate in the Discord um challenge
+[20:13] participate in the Discord um challenge where we recreate some images to to
+[20:17] where we recreate some images to to improve ourselves like improve our touch
+[20:19] improve ourselves like improve our touch designer knowledge uh feel free to to
+[20:22] designer knowledge uh feel free to to join I put the uh Link in the
+[20:26] join I put the uh Link in the description and yeah I don't to tag me
+[20:29] description and yeah I don't to tag me if you do something with that cuz I'm
+[20:30] if you do something with that cuz I'm curious what you might come up with and
+[20:32] curious what you might come up with and uh see you next time bye
