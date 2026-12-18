@@ -1,0 +1,413 @@
+# A More Accurate Beat Detection – TouchDesigner Tutorial 77
+# bileam tschepe (elekktronaut) · https://www.youtube.com/watch?v=H2ZvNA7UvQo · 16 min
+
+[00:01] All right, welcome back to new Touchd
+[00:02] All right, welcome back to new Touchd Designer tutorial. And in this one, we
+[00:05] Designer tutorial. And in this one, we are going to look at beat detection once
+[00:07] are going to look at beat detection once again. And I know we have done that
+[00:09] again. And I know we have done that before, but this is actually a new
+[00:11] before, but this is actually a new technique and a way more accurate one.
+[00:13] technique and a way more accurate one. And I think there is a little uh juicy
+[00:15] And I think there is a little uh juicy trick in there that's going to be
+[00:16] trick in there that's going to be interesting for you to learn. So
+[00:19] interesting for you to learn. So basically, you can go ahead and use this
+[00:22] basically, you can go ahead and use this component right away. You can download
+[00:24] component right away. You can download that on my Patreon. The link is in the
+[00:26] that on my Patreon. The link is in the description. And it gives you a bit more
+[00:28] description. And it gives you a bit more stuff to work with like info about the
+[00:30] stuff to work with like info about the song. Basically, I kind of use this as a
+[00:32] song. Basically, I kind of use this as a drag and drop instead of using like I
+[00:34] drag and drop instead of using like I don't use this audio file in anymore. I
+[00:37] don't use this audio file in anymore. I don't use the audio analysis. I just
+[00:39] don't use the audio analysis. I just drop this into my network and I get all
+[00:41] drop this into my network and I get all the stuff that I need basic things for
+[00:43] the stuff that I need basic things for working with audio. Can also turn on my
+[00:46] working with audio. Can also turn on my level and spectrum here. I can also
+[00:49] level and spectrum here. I can also output my spectrum. So, everything is
+[00:51] output my spectrum. So, everything is kind of pre-made. So, you can go ahead
+[00:53] kind of pre-made. So, you can go ahead and download that. What we're going to
+[00:55] and download that. What we're going to be focusing on in this video is only
+[00:57] be focusing on in this video is only this part. So basically the audio
+[00:59] this part. So basically the audio analysis of the the kick or the lows,
+[01:01] analysis of the the kick or the lows, snare or mids, and the high hats or
+[01:03] snare or mids, and the high hats or highs. You can also obviously always use
+[01:06] highs. You can also obviously always use the audio analysis that you can find
+[01:07] the audio analysis that you can find here under tools and just drag into your
+[01:09] here under tools and just drag into your network as you probably have done
+[01:11] network as you probably have done before, but I don't actually like this
+[01:13] before, but I don't actually like this much. Uh neither the way you can control
+[01:15] much. Uh neither the way you can control this here, nor the output. So I don't
+[01:18] this here, nor the output. So I don't think it's very accurate. I'm pretty
+[01:19] think it's very accurate. I'm pretty happy with how this turned out. So
+[01:21] happy with how this turned out. So basically, if I turn on the output
+[01:23] basically, if I turn on the output volume,
+[01:25] volume, So, this is an old uh random song that I
+[01:27] So, this is an old uh random song that I made to evade um [music]
+[01:31] made to evade um [music] &gt;&gt; copyright problems.
+[01:35] &gt;&gt; You can see it really nicely even
+[01:37] &gt;&gt; You can see it really nicely even detects highs, right? So, I think it's
+[01:39] detects highs, right? So, I think it's pretty powerful, right? So, instead of
+[01:42] pretty powerful, right? So, instead of rebuilding this, so actually just
+[01:44] rebuilding this, so actually just quickly, this is what it looks like from
+[01:45] quickly, this is what it looks like from the inside, but we're going to focus on
+[01:47] the inside, but we're going to focus on this part. And uh it might look
+[01:50] this part. And uh it might look intimidating, but it's actually not that
+[01:52] intimidating, but it's actually not that bad. So yeah, this is the network we're
+[01:54] bad. So yeah, this is the network we're going to be building. This is going to
+[01:55] going to be building. This is going to be the output. Let's go. So I'm going to
+[01:59] be the output. Let's go. So I'm going to delete everything except for this. So uh
+[02:02] delete everything except for this. So uh I've got an audio file in [snorts] where
+[02:04] I've got an audio file in [snorts] where I have the both the original standard
+[02:06] I have the both the original standard file. I've got an audio device out
+[02:08] file. I've got an audio device out connected to it. So we can listen to
+[02:11] connected to it. So we can listen to this for the untenth time. And I can uh
+[02:15] this for the untenth time. And I can uh turn it on to this. And I've got my uh
+[02:18] turn it on to this. And I've got my uh keyboard in with key set to two
+[02:22] keyboard in with key set to two connected to my poles here. So if I
+[02:24] connected to my poles here. So if I press two on my keyboard and again this
+[02:26] press two on my keyboard and again this is already integrated and you can select
+[02:29] is already integrated and you can select the key here into the uh component. This
+[02:31] the key here into the uh component. This is a really nice way I think to work
+[02:33] is a really nice way I think to work with also when we're generally working
+[02:34] with also when we're generally working with audio files and an audio project
+[02:37] with audio files and an audio project that you can really nicely reset to
+[02:39] that you can really nicely reset to whatever like juicy interesting part of
+[02:42] whatever like juicy interesting part of the track that you want to be working
+[02:44] the track that you want to be working with. So, I've set it to 83 seconds.
+[02:46] with. So, I've set it to 83 seconds. That's where the beat starts. So, I can
+[02:49] That's where the beat starts. So, I can start it there anytime. [music]
+[02:52] start it there anytime. [music] Cool. But I'm going to be uh working
+[02:54] Cool. But I'm going to be uh working with the
+[02:56] with the default audio. So, let me bypass that so
+[02:59] default audio. So, let me bypass that so we don't have to listen to it. I'm going
+[03:01] we don't have to listen to it. I'm going to add a math and I'm going to combine
+[03:05] to add a math and I'm going to combine the channels by average as we've done
+[03:07] the channels by average as we've done before because uh I just want to have
+[03:10] before because uh I just want to have the left and the right right licks left
+[03:12] the left and the right right licks left and right uh merged into one mono
+[03:14] and right uh merged into one mono channel. And then I'm going to add an
+[03:16] channel. And then I'm going to add an audio spectrum as we have also done
+[03:19] audio spectrum as we have also done before. On my audio spectrum, I want to
+[03:21] before. On my audio spectrum, I want to change the FFT size to the highest. It's
+[03:23] change the FFT size to the highest. It's like 16 something K. I'm going to go up
+[03:26] like 16 something K. I'm going to go up with the higher frequency boost even
+[03:28] with the higher frequency boost even though I don't think that actually makes
+[03:29] though I don't think that actually makes a difference. We don't want to use
+[03:30] a difference. We don't want to use logarithmic scaling but frequency which
+[03:33] logarithmic scaling but frequency which is a more accurate output. Actually the
+[03:35] is a more accurate output. Actually the cool thing is if we leave this to match
+[03:38] cool thing is if we leave this to match length to frequency. The thing is that
+[03:40] length to frequency. The thing is that now our samples represent our frequency.
+[03:44] now our samples represent our frequency. So uh we have a frequency range here
+[03:46] So uh we have a frequency range here between 0 and 2250
+[03:49] between 0 and 2250 which is kind of the hertz range that we
+[03:52] which is kind of the hertz range that we want to be working with. So that now
+[03:54] want to be working with. So that now enables us to add a trim chop. And on
+[03:57] enables us to add a trim chop. And on the trim chop, we can set this to
+[03:59] the trim chop, we can set this to absolute. And then, for example, I can
+[04:02] absolute. And then, for example, I can set this to 50 by 300. And now that
+[04:06] set this to 50 by 300. And now that means that we actually only have the
+[04:08] means that we actually only have the frequency range between 50 and 300 htz
+[04:11] frequency range between 50 and 300 htz because samples equals frequency. And we
+[04:15] because samples equals frequency. And we got samples here. So that means that we
+[04:17] got samples here. So that means that we got that frequency range. Simple as
+[04:18] got that frequency range. Simple as that. You can change this to whatever
+[04:21] that. You can change this to whatever you like. This is just uh for the kick
+[04:23] you like. This is just uh for the kick right now. So this is kind of where the
+[04:25] right now. So this is kind of where the kick usually hits the most. But
+[04:27] kick usually hits the most. But obviously there's also it's not that
+[04:29] obviously there's also it's not that simple and there's more frequencies than
+[04:31] simple and there's more frequencies than just the lows for a kick for example.
+[04:33] just the lows for a kick for example. But this is what we're going to be
+[04:35] But this is what we're going to be working with now. Feel free to adjust.
+[04:38] working with now. Feel free to adjust. We can add an analyze as well or we
+[04:41] We can add an analyze as well or we should. [laughter] And that will give us
+[04:44] should. [laughter] And that will give us uh the one sample average of all of
+[04:47] uh the one sample average of all of these 250 samples. So this is something
+[04:50] these 250 samples. So this is something that you might be already familiar with
+[04:53] that you might be already familiar with that you've done before. But now what we
+[04:55] that you've done before. But now what we want to do is actually use a lag in
+[04:58] want to do is actually use a lag in combination with a slope. And the slope
+[05:00] combination with a slope. And the slope is really the main interesting part
+[05:02] is really the main interesting part here. So I'm going to do a bit of an
+[05:03] here. So I'm going to do a bit of an excursion to show you how that slope
+[05:06] excursion to show you how that slope works. I'm going to add a constant and a
+[05:08] works. I'm going to add a constant and a filter and a slope. And then I'm going
+[05:10] filter and a slope. And then I'm going to add that to a trail. Actually I'm
+[05:14] to add that to a trail. Actually I'm going to add this to a trail and then
+[05:17] going to add this to a trail and then then this to a trail. So I'm I'm just
+[05:19] then this to a trail. So I'm I'm just using the filter maybe with like 0.5. So
+[05:21] using the filter maybe with like 0.5. So this is this is just temporary, right?
+[05:23] this is this is just temporary, right? We're going to do differently. But let
+[05:25] We're going to do differently. But let me show you. So what the slope is doing
+[05:27] me show you. So what the slope is doing basically it's looking for how fast the
+[05:30] basically it's looking for how fast the input channel is changing. If it's
+[05:33] input channel is changing. If it's changing going from lower to higher,
+[05:35] changing going from lower to higher, then that's going to be output as an
+[05:37] then that's going to be output as an upward movement and the slope and the
+[05:39] upward movement and the slope and the other way around. So let me just show
+[05:40] other way around. So let me just show you. If I move this up from 0 to one,
+[05:42] you. If I move this up from 0 to one, you can now see it moved from 0 to one.
+[05:45] you can now see it moved from 0 to one. And now the slope also moved up because
+[05:47] And now the slope also moved up because it showed okay right now it's changing
+[05:49] it showed okay right now it's changing fast and then it stops changing. So if
+[05:52] fast and then it stops changing. So if we now go down
+[05:55] we now go down it now like showed us okay now the value
+[05:57] it now like showed us okay now the value changed quickly downwards right. So this
+[06:00] changed quickly downwards right. So this is a really like this is basically
+[06:02] is a really like this is basically showing the slope what it's doing. It's
+[06:04] showing the slope what it's doing. It's very simple and we want to use that now
+[06:07] very simple and we want to use that now on our hits from the kick. So, if we go
+[06:11] on our hits from the kick. So, if we go ahead and delete this for now, we can
+[06:13] ahead and delete this for now, we can add a lag, which I'm going to bypass,
+[06:16] add a lag, which I'm going to bypass, and a slope. And then I'm going to add
+[06:18] and a slope. And then I'm going to add trail from here, and put that into the
+[06:21] trail from here, and put that into the second input. What we want to be looking
+[06:23] second input. What we want to be looking at here right now, we can see, okay,
+[06:25] at here right now, we can see, okay, there's hits here and here and here. And
+[06:27] there's hits here and here and here. And wherever there is a hit, we also get a
+[06:30] wherever there is a hit, we also get a like upward movement in the slope, and
+[06:32] like upward movement in the slope, and then it moves down quickly again. So,
+[06:34] then it moves down quickly again. So, the also the slope moves down quickly.
+[06:36] the also the slope moves down quickly. So, actually, this might not seem like
+[06:37] So, actually, this might not seem like much of an improvement. Actually, it
+[06:39] much of an improvement. Actually, it kind of seems like it's worse than
+[06:40] kind of seems like it's worse than before. So, that's where the lag now
+[06:42] before. So, that's where the lag now comes in. So, let me move this down one
+[06:44] comes in. So, let me move this down one step and put this into the second input.
+[06:47] step and put this into the second input. Usually, we're using the lag as a kind
+[06:49] Usually, we're using the lag as a kind of as a filter, right, to smooth out the
+[06:51] of as a filter, right, to smooth out the signal. But actually, in this case, I
+[06:53] signal. But actually, in this case, I just want to set this to zero. And we're
+[06:54] just want to set this to zero. And we're interested in the slope. So, I'm going
+[06:58] interested in the slope. So, I'm going to clamp the slope. So, if we just use
+[07:00] to clamp the slope. So, if we just use the default values one and one, you can
+[07:02] the default values one and one, you can see it slightly changes, but it's not
+[07:04] see it slightly changes, but it's not really like helping us that much. you
+[07:07] really like helping us that much. you you can see a difference
+[07:09] you can see a difference also in the output of the slope. But
+[07:11] also in the output of the slope. But what we're mainly interested in here is
+[07:13] what we're mainly interested in here is that we want to have a strong input
+[07:15] that we want to have a strong input slope. So like this moves up a lot when
+[07:18] slope. So like this moves up a lot when there is a kick hitting and a low output
+[07:21] there is a kick hitting and a low output slope. So we're actually not showing a
+[07:23] slope. So we're actually not showing a strong like downward movement when the
+[07:26] strong like downward movement when the hit is over basically. So I'm going to
+[07:27] hit is over basically. So I'm going to do one and point uh two and 0.1 here.
+[07:30] do one and point uh two and 0.1 here. And now you can see what we get is a
+[07:32] And now you can see what we get is a really nice clean output here. So, let
+[07:35] really nice clean output here. So, let me turn on the sound.
+[07:39] And like this uh lag uh channel here
+[07:42] And like this uh lag uh channel here looks pretty funky, right? It's just
+[07:45] looks pretty funky, right? It's just like a very strong hit, like very fast
+[07:48] like a very strong hit, like very fast upward movement and a very slow outward
+[07:50] upward movement and a very slow outward movement. And that that's why it results
+[07:52] movement. And that that's why it results in this very clean slope output.
+[07:56] in this very clean slope output. So you can already see like the huge
+[07:58] So you can already see like the huge difference between our original just
+[08:00] difference between our original just analyze uh average channel and our
+[08:04] analyze uh average channel and our sloped channel right. So you can already
+[08:06] sloped channel right. So you can already see this is something much nicer to work
+[08:09] see this is something much nicer to work with.
+[08:11] with. So now we can uh go further with this.
+[08:14] So now we can uh go further with this. So first off obviously you can now play
+[08:16] So first off obviously you can now play around with the uh max slope here. So
+[08:18] around with the uh max slope here. So you can add a stronger input max slope
+[08:22] you can add a stronger input max slope or uh like a a weaker output, whatever,
+[08:25] or uh like a a weaker output, whatever, right? Just mess around with these
+[08:27] right? Just mess around with these values to kind of get a sense of how
+[08:28] values to kind of get a sense of how this works. But for the kick, I found
+[08:31] this works. But for the kick, I found these to work really well. Obviously,
+[08:33] these to work really well. Obviously, you could also lag it or even use the
+[08:35] you could also lag it or even use the overshoot. Just mess around with this.
+[08:37] overshoot. Just mess around with this. But again, I found this to work well as
+[08:40] But again, I found this to work well as it is. So now I'm going to add a math
+[08:42] it is. So now I'm going to add a math afterwards. And I'm going to call this
+[08:44] afterwards. And I'm going to call this math gain.
+[08:46] math gain. And on my mold ad, I'm just going to
+[08:48] And on my mold ad, I'm just going to multiply it by two.
+[08:53] And so this is basically the gain for
+[08:55] And so this is basically the gain for the kick. We're going to copy the entire
+[08:58] the kick. We're going to copy the entire network here uh several times. So we
+[09:00] network here uh several times. So we have that also for the snare and the
+[09:02] have that also for the snare and the hats. And you might want to adjust the
+[09:04] hats. And you might want to adjust the gain based on what element you're
+[09:06] gain based on what element you're working with. Next step I want to do is
+[09:08] working with. Next step I want to do is because you can see it's actually kind
+[09:09] because you can see it's actually kind of in starting at minus.2 and if you
+[09:11] of in starting at minus.2 and if you look here, it's also moving above one.
+[09:14] look here, it's also moving above one. So what I can do to to have a nicer
+[09:17] So what I can do to to have a nicer range is use a limit. Change this to
+[09:20] range is use a limit. Change this to clamp 0 and one. And now if I put that
+[09:22] clamp 0 and one. And now if I put that into here, you can see this value is
+[09:25] into here, you can see this value is actually nicely working between 0 and
+[09:28] actually nicely working between 0 and one.
+[09:31] And then the next step is that so this
+[09:33] And then the next step is that so this is a value that we can already work with
+[09:35] is a value that we can already work with as is. We could use that and export it
+[09:38] as is. We could use that and export it on some kind of parameter. But there is
+[09:40] on some kind of parameter. But there is another thing we can do. So I'm going to
+[09:42] another thing we can do. So I'm going to add a switch actually. and then in the
+[09:44] add a switch actually. and then in the second chain here. And then I'm going to
+[09:48] second chain here. And then I'm going to do trigger and put that into the switch.
+[09:51] do trigger and put that into the switch. Let's change the switch to index one
+[09:52] Let's change the switch to index one because we want to use the trigger, but
+[09:54] because we want to use the trigger, but I also want to be able to use the
+[09:56] I also want to be able to use the original channel without the trigger.
+[09:58] original channel without the trigger. That's why I added the switch. So now
+[10:00] That's why I added the switch. So now you've got to find the threshold value,
+[10:03] you've got to find the threshold value, which for the kick is pretty high. Going
+[10:05] which for the kick is pretty high. Going to set it to 0.9.
+[10:09] And [music] you can see this doesn't
+[10:11] And [music] you can see this doesn't look very clean. So what I can do is I
+[10:12] look very clean. So what I can do is I can go to attack, turn these off. Go to
+[10:15] can go to attack, turn these off. Go to sustain, turn these off, and then set
+[10:18] sustain, turn these off, and then set the sustain level to one. And instead of
+[10:21] the sustain level to one. And instead of this one, let's input that one. And
+[10:24] this one, let's input that one. And let's also just output a null here. And
+[10:26] let's also just output a null here. And yeah, so you can see this is a very uh
+[10:29] yeah, so you can see this is a very uh nice and clean input value.
+[10:33] nice and clean input value. So you might want to adjust the trigger
+[10:35] So you might want to adjust the trigger threshold. So it really picks up every
+[10:37] threshold. So it really picks up every kick. So you can see it kind of drops
+[10:39] kick. So you can see it kind of drops that one kick sometimes. So you might
+[10:41] that one kick sometimes. So you might want to also adjust the uh uh input gain
+[10:44] want to also adjust the uh uh input gain here. So it's really about finding a
+[10:46] here. So it's really about finding a balance between the gain and the
+[10:48] balance between the gain and the threshold. So these really work well
+[10:51] threshold. So these really work well together. So we could also color these
+[10:53] together. So we could also color these red so we know these are actually like
+[10:55] red so we know these are actually like super important. There's a few more
+[10:57] super important. There's a few more things I want to add here. So one being
+[10:59] things I want to add here. So one being just a simple rename. So we're going to
+[11:01] just a simple rename. So we're going to call this kick so we know which which
+[11:03] call this kick so we know which which channel we're working with. I'm also
+[11:05] channel we're working with. I'm also then going to add a merge because we
+[11:07] then going to add a merge because we want to add the other channels in a
+[11:09] want to add the other channels in a second. And then we also might want to
+[11:12] second. And then we also might want to add a trail just to see uh what we're
+[11:15] add a trail just to see uh what we're working with. So again, I might want to
+[11:18] working with. So again, I might want to use a different uh different song. So
+[11:22] use a different uh different song. So you can
+[11:26] [music]
+[11:33] &gt;&gt; Yeah. And the cool thing about this is
+[11:35] &gt;&gt; Yeah. And the cool thing about this is that it's kind of independent of the
+[11:37] that it's kind of independent of the bass. So there might be a bass, right?
+[11:39] bass. So there might be a bass, right? like a kick drum and then a a bass. And
+[11:42] like a kick drum and then a a bass. And that bass, as you can as you probably
+[11:44] that bass, as you can as you probably often have experienced, especially with
+[11:46] often have experienced, especially with uh our default file, is that the the
+[11:51] uh our default file, is that the the normal audio analysis picks up the bass
+[11:53] normal audio analysis picks up the bass as well, and we just want to have the
+[11:54] as well, and we just want to have the kick. So, this is actually working
+[11:56] kick. So, this is actually working really well with that. All right, let's
+[11:58] really well with that. All right, let's keep on going. We just need to copy and
+[12:00] keep on going. We just need to copy and paste uh this part between trim and
+[12:02] paste uh this part between trim and rename. Going to copy and paste that
+[12:05] rename. Going to copy and paste that here. and let's get rid of that trail.
+[12:09] here. and let's get rid of that trail. For here, I will want to use a different
+[12:11] For here, I will want to use a different uh frequency range. So, I'm going to go
+[12:13] uh frequency range. So, I'm going to go with 25,500x 4,500. Again, you can use a
+[12:17] with 25,500x 4,500. Again, you can use a different one. This is just uh pretty
+[12:18] different one. This is just uh pretty typical for the snare. For the lag, I'm
+[12:22] typical for the snare. For the lag, I'm going to change it to actually here I
+[12:24] going to change it to actually here I wanted to use 2 as an output and here I
+[12:28] wanted to use 2 as an output and here I want to use 0.1. But yeah, feel free to
+[12:31] want to use 0.1. But yeah, feel free to adjust as you like. I don't know how
+[12:33] adjust as you like. I don't know how many times I've said that now. And for
+[12:36] many times I've said that now. And for the gain, um, yeah, I usually want to go
+[12:38] the gain, um, yeah, I usually want to go with two for the kick and three for the
+[12:40] with two for the kick and three for the snare. But again, like if you look at
+[12:42] snare. But again, like if you look at the component that I built here that you
+[12:44] the component that I built here that you can technically also rebuild, you we get
+[12:47] can technically also rebuild, you we get the gain here. And you can you can
+[12:49] the gain here. And you can you can adjust that or you usually do adjust
+[12:50] adjust that or you usually do adjust that also based on the track. Of course,
+[12:52] that also based on the track. Of course, every every track's different. So I'm
+[12:55] every every track's different. So I'm going to rename this snare. And just
+[12:57] going to rename this snare. And just merge that here. And now
+[13:02] merge that here. And now now you can see that we get a really
+[13:03] now you can see that we get a really nice snare head.
+[13:07] We might have to adjust the uh threshold
+[13:10] We might have to adjust the uh threshold here.
+[13:13] here. Yeah, we might also.
+[13:16] Yeah, we might also. So, that's kind of it. Uh let's just do
+[13:18] So, that's kind of it. Uh let's just do the same thing again. Copy paste. And
+[13:21] the same thing again. Copy paste. And I'm going to change it to
+[13:24] I'm going to change it to 8,000
+[13:26] 8,000 by 15,000. And I'm going to change the
+[13:29] by 15,000. And I'm going to change the lag to five and two. So, I found this to
+[13:32] lag to five and two. So, I found this to work well with the highs. And then for
+[13:35] work well with the highs. And then for the gain, I want to go all the way up to
+[13:36] the gain, I want to go all the way up to 10. And also the trigger. Usually, I
+[13:39] 10. And also the trigger. Usually, I want this to be lower for the kicks. So,
+[13:41] want this to be lower for the kicks. So, maybe I'm going to go with three. Then
+[13:44] maybe I'm going to go with three. Then I'm going to call this hats. Put that
+[13:46] I'm going to call this hats. Put that into my merge.
+[13:49] into my merge. And now you can see it picks up the
+[13:50] And now you can see it picks up the hats. So, in this case, actually, it
+[13:52] hats. So, in this case, actually, it doesn't even pick up all the hats. So,
+[13:54] doesn't even pick up all the hats. So, we might want to go down with the
+[13:57] we might want to go down with the threshold or we have to go up with the
+[13:59] threshold or we have to go up with the gain maybe to 12. Again, as I said, it's
+[14:02] gain maybe to 12. Again, as I said, it's a it's a very much a game between
+[14:05] a it's a very much a game between balancing these two values. So, I might
+[14:09] balancing these two values. So, I might also want to go to my math here uh in
+[14:12] also want to go to my math here uh in the beginning and go to molt add. So,
+[14:14] the beginning and go to molt add. So, this is kind of you can think of it as
+[14:15] this is kind of you can think of it as the global gain. So if you notice that
+[14:18] the global gain. So if you notice that it's hard for the whole system here to
+[14:20] it's hard for the whole system here to pick up any kind of inputs, then you
+[14:22] pick up any kind of inputs, then you might want to either increase or
+[14:24] might want to either increase or decrease this number. So it could be
+[14:26] decrease this number. So it could be like two or three so maybe it picks up
+[14:28] like two or three so maybe it picks up the values better. So again, I'm going
+[14:31] the values better. So again, I'm going to show you with the other file,
+[14:36] but you can really nicely see it here.
+[14:39] but you can really nicely see it here. &gt;&gt; So this is a very straight hat, right?
+[14:41] &gt;&gt; So this is a very straight hat, right? And it picks up perfectly every hat
+[14:44] And it picks up perfectly every hat there.
+[14:49] And for the snare, it kind of feels like
+[14:51] And for the snare, it kind of feels like it's picking up almost too many. So, we
+[14:54] it's picking up almost too many. So, we might want to go up with the threshold.
+[15:00] &gt;&gt; Just adjust to whatever you need. Right.
+[15:04] &gt;&gt; Just adjust to whatever you need. Right. One last thing is that we might want to
+[15:06] One last thing is that we might want to add some lagging here. So, I could add a
+[15:10] add some lagging here. So, I could add a lag here or it could also be a filter.
+[15:12] lag here or it could also be a filter. So,
+[15:14] So, &gt;&gt; so basically we're filtering out uh the
+[15:16] &gt;&gt; so basically we're filtering out uh the output here. You could also kind of
+[15:18] output here. You could also kind of achieve the same thing if we don't use a
+[15:20] achieve the same thing if we don't use a lag but go to trigger and adjust attack
+[15:23] lag but go to trigger and adjust attack and uh sustain release. So, for example,
+[15:26] and uh sustain release. So, for example, we could add a release
+[15:28] we could add a release then you can see it kind of fades out
+[15:30] then you can see it kind of fades out the kick, right?
+[15:33] the kick, right? And again, we could switch to
+[15:34] And again, we could switch to &gt;&gt; [music]
+[15:34] &gt;&gt; [music] &gt;&gt; um for example like I want to show you
+[15:37] &gt;&gt; um for example like I want to show you with the uh maybe with the hats we go
+[15:40] with the uh maybe with the hats we go down here. Actually, with the gain so
+[15:43] down here. Actually, with the gain so high, it's very hard to see.
+[15:48] &gt;&gt; Maybe if you go down with the gain,
+[15:53] &gt;&gt; you can kind of see instead of it being
+[15:55] &gt;&gt; you can kind of see instead of it being like a value between zero and one
+[15:56] like a value between zero and one always, it kind of picks up on the
+[15:58] always, it kind of picks up on the differences of each hat because usually
+[16:01] differences of each hat because usually with most songs, the hat isn't like with
+[16:04] with most songs, the hat isn't like with every hit, it's not the the same volume,
+[16:06] every hit, it's not the the same volume, right? So, we might want to uh kind of
+[16:09] right? So, we might want to uh kind of see that difference. uh output in our in
+[16:13] see that difference. uh output in our in our actual visual or however we're using
+[16:15] our actual visual or however we're using this. So in that case, we might want to
+[16:17] this. So in that case, we might want to not use the trigger, right?
+[16:19] not use the trigger, right? &gt;&gt; But yeah, again, really it's uh the main
+[16:22] &gt;&gt; But yeah, again, really it's uh the main thing here, the juicy part is the slope
+[16:24] thing here, the juicy part is the slope and the lag. I'm very happy I found out
+[16:26] and the lag. I'm very happy I found out about this. And again, you can get this
+[16:29] about this. And again, you can get this uh already pre-made component on my
+[16:32] uh already pre-made component on my Patreon. I'm very happy if you support
+[16:34] Patreon. I'm very happy if you support me there. Thanks deeply to everybody who
+[16:36] me there. Thanks deeply to everybody who already is supporting me there. If you
+[16:38] already is supporting me there. If you have any questions, feel free to ask.
+[16:40] have any questions, feel free to ask. and I'll see you on the next video.

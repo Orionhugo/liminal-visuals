@@ -1,0 +1,30 @@
+# Pesado o regenerable
+node_modules/
+.hyperframes/
+renders/
+frames/
+tutoriales/*/video.*
+tutoriales/*/frames/
+tutoriales/*/hoja_*.jpg
+*.mov
+*.mp4
+
+# Audio y material personal de Hugo (música sin publicar): no sale del PC
+*.wav
+*.aif
+*.aiff
+*.mp3
+*.flac
+entrada/*
+!entrada/LEEME.md
+
+# TouchDesigner: copias y backups automáticos
+touchdesigner/backup/
+touchdesigner/Backup/
+touchdesigner/*.toe.toe
+touchdesigner/NewProject*.toe
+
+# Ajustes personales de Claude Code en este PC
+.claude/settings.local.json
+.claude/skills-respaldo-*/
+respaldo/

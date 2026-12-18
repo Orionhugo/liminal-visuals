@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Unbounded";
+        src: url("assets/fonts/Unbounded-VariableFont_wght.ttf") format("truetype");
+        font-weight: 200 900;
+      }
+      :root {
+        --base: #0d0907;
+        --crema: #efdcb8;
+        --ambar: #e09a4a;
+        --font-display: "Unbounded", sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--base); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--base); }
+      #materia { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      .capa { position: absolute; left: 0; width: 1080px; text-align: center; }
+      .mono {
+        font-family: var(--font-mono);
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--crema);
+        line-height: 1.5;
+      }
+      #cabecera { top: 300px; }
+      #banda {
+        top: 860px;
+        font-family: var(--font-display);
+        font-weight: 300;
+        font-size: 62px;
+        letter-spacing: 0.16em;
+        padding-left: 0.16em;
+        color: var(--crema);
+      }
+      #sub { top: 952px; color: var(--crema); }
+      #pie { top: 1180px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <canvas id="materia" class="clip" width="1080" height="1920" data-start="0" data-duration="15" data-track-index="0"></canvas>
+      <div id="cabecera" class="capa mono clip" data-start="0" data-duration="15" data-track-index="1">LIMINAL RECORDS [LR]</div>
+      <div id="banda" class="capa clip" data-start="0" data-duration="15" data-track-index="2">TRANSMISSION</div>
+      <div id="sub" class="capa mono clip" data-start="0" data-duration="15" data-track-index="3">[003] · ENERO 2027</div>
+      <div id="pie" class="capa mono clip" data-start="0" data-duration="15" data-track-index="4">00:00 — END</div>
+    </div>
+
+    <script>
+      // ============ MATERIA: fotos de Hugo + mosaico pictórico + posterizado + mapa de color nostálgico + grano ============
+      const DUR = 15, BAR = 1.875, FPS = 30;
+      // Escenas: foto, punto de foco (x,y en 0-1 de la foto), zoom inicial y final, paleta
+      const ESCENAS = [
+        { src: "assets/ref-puerta.jpg",     t0: 0,        t1: 2 * BAR, fx: 0.50, fy: 0.55, z0: 1.00, z1: 1.07, pal: 2 },
+        { src: "assets/ref-cueva.jpg",      t0: 2 * BAR,  t1: 4 * BAR, fx: 0.47, fy: 0.55, z0: 1.06, z1: 1.00, pal: 1 },
+        { src: "assets/ref-movimiento.jpg", t0: 4 * BAR,  t1: 6 * BAR, fx: 0.50, fy: 0.50, z0: 1.00, z1: 1.08, pal: 0 },
+        { src: "assets/ref-arcos.jpg",      t0: 6 * BAR,  t1: 8 * BAR, fx: 0.52, fy: 0.45, z0: 1.05, z1: 1.00, pal: 0 },
+      ];
+      const FLASH = { src: "assets/ref-rejilla.jpg", fx: 0.45, fy: 0.5, pal: 1 };   // destellos de 1 frame en los parpadeos
+
+      const canvas = document.getElementById("materia");
+      const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false });
+      const VS = `#version 300 es
+        in vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
+      const FS = `#version 300 es
+        precision highp float;
+        out vec4 o;
+        uniform sampler2D uTex; uniform vec2 uTexSize; uniform vec2 uRes;
+        uniform float uFrame; uniform vec2 uFocus; uniform float uZoom; uniform float uExpo; uniform int uPal;
+        float hash(vec2 p){ vec3 p3=fract(vec3(p.xyx)*.1031); p3+=dot(p3,p3.yzx+33.33); return fract((p3.x+p3.y)*p3.z); }
+        vec2 hash2(vec2 p){ return vec2(hash(p),hash(p+19.19)); }
+        // coordenadas de pantalla -> uv de la foto (cover, centrado en el foco, con zoom)
+        vec2 toUV(vec2 fc){
+          float sr=uRes.x/uRes.y, ir=uTexSize.x/uTexSize.y;
+          vec2 s = (ir>sr) ? vec2(sr/ir,1.) : vec2(1.,ir/sr);   // fracción visible de la foto
+          s/=uZoom;
+          vec2 c=clamp(uFocus, s*.5, 1.-s*.5);
+          vec2 uv=(fc/uRes - .5)*s + c;
+          return vec2(uv.x, 1.-uv.y);
+        }
+        vec3 rampa(float l){
+          // tres paletas de película vieja: 0 óxido-ámbar, 1 oliva-oro, 2 tinta-ámbar
+          vec3 c0,c1,c2,c3,c4,c5;
+          if(uPal==0){ c0=vec3(13,9,7); c1=vec3(30,34,40); c2=vec3(90,42,31); c3=vec3(162,72,42); c4=vec3(216,138,58); c5=vec3(242,228,200); }
+          else if(uPal==1){ c0=vec3(12,13,9); c1=vec3(35,43,30); c2=vec3(79,90,46); c3=vec3(150,128,62); c4=vec3(214,180,101); c5=vec3(240,228,196); }
+          else { c0=vec3(7,9,13); c1=vec3(20,34,58); c2=vec3(36,85,113); c3=vec3(140,106,74); c4=vec3(217,154,78); c5=vec3(240,226,200); }
+          c0/=255.;c1/=255.;c2/=255.;c3/=255.;c4/=255.;c5/=255.;
+          if(l<.18) return mix(c0,c1,l/.18);
+          if(l<.38) return mix(c1,c2,(l-.18)/.20);
+          if(l<.58) return mix(c2,c3,(l-.38)/.20);
+          if(l<.78) return mix(c3,c4,(l-.58)/.20);
+          return mix(c4,c5,(l-.78)/.22);
+        }
+        float luma(vec3 c){ return dot(c,vec3(.299,.587,.114)); }
+        void main(){
+          vec2 weave=(hash2(vec2(uFrame,3.))-.5)*1.4;          // gate weave ±0.7 px
+          vec2 fc=gl_FragCoord.xy+weave;
+          // --- mosaico pictórico (Voronoi): celdas de ~11 px, color tomado en el centro de cada celda
+          float cs=11.;
+          vec2 g=fc/cs, gi=floor(g), gf=fract(g);
+          float f1=9., f2=9.; vec2 best=vec2(0.);
+          for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){
+            vec2 nb=vec2(i,j); vec2 pt=nb+hash2(gi+nb)*.85;
+            float d=length(pt-gf);
+            if(d<f1){ f2=f1; f1=d; best=gi+pt; } else if(d<f2){ f2=d; }
+          }
+          vec3 cell=texture(uTex,toUV(best*cs)).rgb;
+          vec3 raw =texture(uTex,toUV(fc)).rgb;
+          float edge=1.-smoothstep(.0,.12,f2-f1);              // borde oscuro entre celdas
+          float l=luma(mix(raw,cell,.75));
+          // contraste tipo copia vieja y posterizado en 7 niveles con dither del grano
+          l=smoothstep(.06,.92,l);
+          float gr=hash(fc+uFrame*17.13);
+          l=floor(l*7.+gr*.55)/7.;
+          l*=1.-edge*.45;
+          vec3 src=mix(raw,cell,.75);
+          vec3 srcP=floor(src*6.+gr*.5)/6.*(1.-edge*.45);   // color propio posterizado
+          vec3 col=mix(rampa(clamp(l,0.,1.)),srcP,.5);
+          // exposición (la luz que se enciende y se apaga) + viñeta
+          vec2 p=fc/uRes-.5;
+          float vig=smoothstep(.85,.25,length(p*vec2(1.,.75)));
+          col*=uExpo*mix(.55,1.,vig);
+          // velo bajo el texto: oscurece lo claro en la franja de la banda (y 840-1010 px) y del pie
+          float yTop=uRes.y-fc.y;
+          float velo=smoothstep(780.,880.,yTop)*(1.-smoothstep(1000.,1100.,yTop))
+                    +smoothstep(1130.,1170.,yTop)*(1.-smoothstep(1240.,1290.,yTop))*.6;
+          col*=1.-velo*.5*smoothstep(.25,.85,luma(col));
+          // grano de película (luma) + polvo
+          col+=(gr-.5)*.10;
+          float dust=step(.9993,hash(floor(fc/3.)+uFrame*7.7));
+          col=mix(col,vec3(.93,.86,.72),dust*.6*uExpo);
+          o=vec4(col,1.);
+        }`;
+      function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog); gl.useProgram(prog);
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const U = (n) => gl.getUniformLocation(prog, n);
+      const u = { tex: U("uTex"), texSize: U("uTexSize"), res: U("uRes"), frame: U("uFrame"), focus: U("uFocus"), zoom: U("uZoom"), expo: U("uExpo"), pal: U("uPal") };
+      gl.viewport(0, 0, 1080, 1920);
+
+      // Carga de texturas (registrada para que el render espere)
+      function cargar(src) {
+        return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; })
+          .then((im) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            return { t, w: im.naturalWidth, h: im.naturalHeight }; });
+      }
+      let TEX = null;
+      const listo = Promise.all([...ESCENAS, FLASH].map((e) => cargar(e.src))).then((arr) => { TEX = arr; draw(reloj.t); });
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["materia"] = listo;
+
+      // ---- Exposición: encendido de fluorescente, respiración y apagado (todo función del tiempo) ----
+      const sine = (x) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(Math.max(x, 0), 1));
+      const h1 = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+      function exposicion(t, e, i) {
+        const local = t - e.t0, len = e.t1 - e.t0, f = Math.floor(local * FPS);
+        // encendido: 0-0.5 s parpadeos (on/off por frames), luego sube
+        let on;
+        if (local < 0.5) on = h1(f + i * 50) > 0.55 ? 0.35 + 0.5 * h1(f * 3 + i) : 0.04;
+        else on = 0.55 + 0.45 * sine((local - 0.5) / 0.6);
+        // respiración: ciclo de 1 compás, amplitud 18 %
+        const resp = 1 - 0.18 * (0.5 - 0.5 * Math.cos((2 * Math.PI * local) / BAR));
+        // fallo de luz a mitad de escena: 3 frames casi apagados
+        const mid = Math.floor((len * 0.62) * FPS);
+        const fallo = f >= mid && f < mid + 3 ? 0.25 : 1;
+        // apagado antes del corte: 0.35 s
+        const off = 1 - sine((local - (len - 0.35)) / 0.35);
+        // la última escena se apaga más lento (fin de la pieza)
+        const fin = i === ESCENAS.length - 1 ? 1 - 0.85 * sine((local - (len - 1.4)) / 1.4) : off;
+        return on * resp * fallo * (i === ESCENAS.length - 1 ? fin : off);
+      }
+
+      function draw(t) {
+        if (!TEX) return;
+        let i = ESCENAS.findIndex((e) => t >= e.t0 && t < e.t1); if (i < 0) i = ESCENAS.length - 1;
+        const e = ESCENAS[i], k = (t - e.t0) / (e.t1 - e.t0);
+        const local = t - e.t0, f = Math.floor(local * FPS);
+        // destello: en el encendido, algún frame apagado muestra otra imagen (como un proyector que salta)
+        const flash = i > 0 && local < 0.5 && h1(f * 7 + i * 13) > 0.8;
+        const ti = flash ? ESCENAS.length : i, sc = flash ? FLASH : e;
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, TEX[ti].t);
+        gl.uniform1i(u.tex, 0);
+        gl.uniform2f(u.texSize, TEX[ti].w, TEX[ti].h);
+        gl.uniform2f(u.res, 1080, 1920);
+        gl.uniform1f(u.frame, Math.floor(t * FPS + 0.5));
+        gl.uniform2f(u.focus, sc.fx, sc.fy);
+        gl.uniform1f(u.zoom, flash ? 1.0 : e.z0 + (e.z1 - e.z0) * sine(k));
+        gl.uniform1f(u.expo, flash ? 0.85 : exposicion(t, e, i));
+        gl.uniform1i(u.pal, sc.pal);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const reloj = { t: 0 };
+      tl.to(reloj, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(reloj.t) }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

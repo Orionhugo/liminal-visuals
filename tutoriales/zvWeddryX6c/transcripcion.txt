@@ -1,0 +1,159 @@
+# Designing Impactful Flash Effects for Music Videos and Live Visuals [TOUCHDESIGNER TUTORIAL]
+# Xtal · https://www.youtube.com/watch?v=zvWeddryX6c · 14 min
+
+[00:00] This is XTL. In this tutorial, we're
+[00:03] This is XTL. In this tutorial, we're exploring glow and flash effects
+[00:05] exploring glow and flash effects designed to catch the eye in music
+[00:06] designed to catch the eye in music videos and live visuals. It's not just
+[00:09] videos and live visuals. It's not just about aesthetics. It's about shaping the
+[00:11] about aesthetics. It's about shaping the mood and timing of the screen. The
+[00:14] mood and timing of the screen. The system is built in Touch Designer with a
+[00:16] system is built in Touch Designer with a minimal impact driven structure. I'll
+[00:18] minimal impact driven structure. I'll walk you through the process step by
+[00:20] walk you through the process step by step. Let's get into
+[00:23] step. Let's get into it. First, bring in a video to apply the
+[00:26] it. First, bring in a video to apply the Flash effect using a movie file in Node.
+[00:28] Flash effect using a movie file in Node. I'm using a video clip from a previous
+[00:30] I'm using a video clip from a previous project. A standard MP4 or Move will
+[00:32] project. A standard MP4 or Move will work just
+[00:37] [Music]
+[00:51] fine. Use a transform node to scale up
+[00:54] fine. Use a transform node to scale up the video. Slightly enlarging the frame
+[00:56] the video. Slightly enlarging the frame helps create a tighter, more focused
+[00:58] helps create a tighter, more focused composition.
+[01:04] [Music]
+[01:19] [Music] Next, adjust the black level and gamma
+[01:21] Next, adjust the black level and gamma in the level node to deepen the overall
+[01:23] in the level node to deepen the overall tone. This helps create stronger
+[01:26] tone. This helps create stronger contrast and a more intense visual
+[01:28] contrast and a more intense visual presence.
+[01:44] [Music]
+[01:59] Connect a blur node and set the filter
+[02:01] Connect a blur node and set the filter size to five. This gives a soft spread
+[02:04] size to five. This gives a soft spread without overdoing it. Setting the base
+[02:06] without overdoing it. Setting the base for the glow
+[02:10] [Music]
+[02:22] [Music] effect. Connect a monochrome node and
+[02:24] effect. Connect a monochrome node and set the value to its maximum. This
+[02:27] set the value to its maximum. This converts the video to a single color,
+[02:29] converts the video to a single color, enhancing the focus for the glow effect.
+[02:37] [Music]
+[02:50] Add another level node and connect an
+[02:53] Add another level node and connect an LFO to its brightness parameter. This
+[02:56] LFO to its brightness parameter. This sets up the flash effect using a simple
+[02:58] sets up the flash effect using a simple oscillation to create repeating bursts
+[03:00] oscillation to create repeating bursts of light across the screen.
+[03:05] [Music]
+[03:23] Create an LFO node and switch the type
+[03:25] Create an LFO node and switch the type to square. Adjust the sequence and
+[03:27] to square. Adjust the sequence and offset values to control the flash
+[03:29] offset values to control the flash timing. Since this is the first flash,
+[03:32] timing. Since this is the first flash, I'm going with a slightly slower pulse.
+[03:44] [Music]
+[03:55] Connect a math node to the LFO. Adjust
+[03:58] Connect a math node to the LFO. Adjust the from range and to range parameters
+[04:01] the from range and to range parameters to control the output range going into
+[04:03] to control the output range going into brightness. This lets you fine-tune the
+[04:06] brightness. This lets you fine-tune the intensity and brightness level of the
+[04:17] flash. Connect a trail node to the math.
+[04:21] flash. Connect a trail node to the math. It gives you a clear visual feedback of
+[04:23] It gives you a clear visual feedback of how the LFO is oscillating in terms of
+[04:25] how the LFO is oscillating in terms of intensity.
+[04:35] Apply the math node as a chop reference
+[04:37] Apply the math node as a chop reference to the brightness parameter of the level
+[04:39] to the brightness parameter of the level node we created earlier. This is what
+[04:42] node we created earlier. This is what triggers the actual flashing effect on
+[04:44] triggers the actual flashing effect on screen.
+[04:51] [Music]
+[05:01] To layer the flashing effect on top of
+[05:03] To layer the flashing effect on top of the original video, use an ad node.
+[05:06] the original video, use an ad node. Connect both the movie file in and the
+[05:09] Connect both the movie file in and the flash line into the ad node.
+[05:18] [Music]
+[05:35] Next, add a feedback filter and increase
+[05:37] Next, add a feedback filter and increase the opacity. This enhances the flash
+[05:39] the opacity. This enhances the flash effect by adding a subtle after image or
+[05:42] effect by adding a subtle after image or boosting the overall intensity.
+[06:07] [Music]
+[06:22] Then add another transform node to scale
+[06:24] Then add another transform node to scale up the image once more.
+[06:27] up the image once more. Slight zoom during the flash enhances
+[06:29] Slight zoom during the flash enhances the sense of impact and immersion.
+[06:34] [Music]
+[07:01] To create the second flash, add another
+[07:03] To create the second flash, add another level note. This one will be more
+[07:05] level note. This one will be more intense, so we'll increase the
+[07:06] intense, so we'll increase the oscillation speed to create a sharper,
+[07:09] oscillation speed to create a sharper, more aggressive flash.
+[07:13] [Music]
+[07:25] As with the previous setup, drop an LFO
+[07:28] As with the previous setup, drop an LFO node to adjust the oscillation.
+[07:30] node to adjust the oscillation. Fine-tune the sequence, offset, and
+[07:32] Fine-tune the sequence, offset, and amplitude to control the speed and
+[07:34] amplitude to control the speed and intensity of the second flash.
+[07:40] [Music]
+[07:58] Connect a math node to the LFO and
+[08:00] Connect a math node to the LFO and adjust the range values. This time we'll
+[08:03] adjust the range values. This time we'll set the range to a larger value to
+[08:05] set the range to a larger value to create a more intense flash effect.
+[08:08] create a more intense flash effect. [Music]
+[08:22] By connecting a trail node to the math,
+[08:24] By connecting a trail node to the math, you can visually confirm that the second
+[08:27] you can visually confirm that the second flash oscillates more intensely than the
+[08:29] flash oscillates more intensely than the first. This provides a clear view of how
+[08:32] first. This provides a clear view of how the flash intensity is evolving.
+[08:34] the flash intensity is evolving. [Music]
+[08:46] Connect the created math node as a chop
+[08:48] Connect the created math node as a chop reference to the brightness parameter of
+[08:50] reference to the brightness parameter of the level node. This will trigger the
+[08:53] the level node. This will trigger the second flash on screen.
+[09:01] [Music]
+[09:05] Create a comp node and connect it to the
+[09:08] Create a comp node and connect it to the last level node. Change the operation of
+[09:11] last level node. Change the operation of the comp to luminous difference.
+[09:13] the comp to luminous difference. Experiment with different operations to
+[09:16] Experiment with different operations to find your own style. I'll go with
+[09:18] find your own style. I'll go with luminous difference to bring out a sharp
+[09:21] luminous difference to bring out a sharp and deep visual
+[09:24] and deep visual atmosphere. Connect a second ad node to
+[09:26] atmosphere. Connect a second ad node to the comp. This will blend the flash
+[09:29] the comp. This will blend the flash effect with the video, making both
+[09:30] effect with the video, making both elements visible on the
+[09:34] elements visible on the [Music]
+[09:44] screen. To add more depth to the mood of
+[09:47] screen. To add more depth to the mood of the flash visual, connect a solarized
+[09:49] the flash visual, connect a solarized node and adjust it. This effect helps
+[09:51] node and adjust it. This effect helps create a more unique and intense
+[09:53] create a more unique and intense atmosphere.
+[10:09] [Music]
+[11:03] Before the final step, enable the
+[11:06] Before the final step, enable the resolution node. This ensures the output
+[11:09] resolution node. This ensures the output image is rendered with more clarity,
+[11:11] image is rendered with more clarity, improving the quality of the final
+[11:13] improving the quality of the final visual.
+[11:26] Finally, connect the out node and the
+[11:28] Finally, connect the out node and the movie file out node in sequence and
+[11:30] movie file out node in sequence and you're ready to output the visualizer.
+[11:37] [Music]
+[11:55] Now try inserting different video
+[11:57] Now try inserting different video materials to explore various looks. By
+[12:00] materials to explore various looks. By experimenting with different footage,
+[12:02] experimenting with different footage, you can see how the flash effect and
+[12:03] you can see how the flash effect and atmosphere change.
+[12:17] [Music]
+[12:25] With that, I've designed an impactful
+[12:28] With that, I've designed an impactful flash effect for music videos and live
+[12:30] flash effect for music videos and live visuals using Touch Designer. While
+[12:33] visuals using Touch Designer. While working on this video, I reflected on
+[12:35] working on this video, I reflected on the direction I want to take with Xtal.
+[12:37] the direction I want to take with Xtal. Through Extel, I hope to inspire users
+[12:40] Through Extel, I hope to inspire users to develop their visual sensibilities
+[12:42] to develop their visual sensibilities and create their own unique visualizers.
+[12:44] and create their own unique visualizers. I'm determined to pursue that mission. I
+[12:47] I'm determined to pursue that mission. I hope this sharing can inspire and help
+[12:49] hope this sharing can inspire and help someone along the way. You can download
+[12:52] someone along the way. You can download today's project on my Patreon. I'd like
+[12:55] today's project on my Patreon. I'd like to express my gratitude to the artists
+[12:57] to express my gratitude to the artists who support me, and I'll return with
+[13:00] who support me, and I'll return with even more captivating visuals. Take care
+[13:03] even more captivating visuals. Take care and see you soon.

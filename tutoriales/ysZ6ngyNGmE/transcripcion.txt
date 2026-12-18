@@ -1,0 +1,373 @@
+# Film Look Color Grading [TouchDesigner Tutorial]
+# Xtal · https://www.youtube.com/watch?v=ysZ6ngyNGmE · 20 min
+
+[00:04] Hello, I'm Axtell.
+[00:06] Hello, I'm Axtell. In this tutorial, we'll build a color
+[00:08] In this tutorial, we'll build a color grading system that creates four
+[00:10] grading system that creates four distinct film moods from a single video
+[00:11] distinct film moods from a single video source.
+[00:13] source. The overall network begins with a single
+[00:14] The overall network begins with a single movie file in. From there, the same
+[00:17] movie file in. From there, the same source is split into four parallel
+[00:19] source is split into four parallel branches, each designed as an
+[00:21] branches, each designed as an independent color grading process.
+[00:23] independent color grading process. Each branch targets a different look.
+[00:25] Each branch targets a different look. The first creates a dreamy vintage film
+[00:27] The first creates a dreamy vintage film tone based on bloom and overexposure.
+[00:30] tone based on bloom and overexposure. The second produces a monochrome film
+[00:32] The second produces a monochrome film look that emphasizes contrast and
+[00:34] look that emphasizes contrast and texture. The third explores a solarized
+[00:36] texture. The third explores a solarized based inversion effect, and the fourth
+[00:38] based inversion effect, and the fourth generates an analog inspired red film
+[00:40] generates an analog inspired red film burn aesthetic.
+[00:42] burn aesthetic. The core idea of this structure is to
+[00:44] The core idea of this structure is to develop a recipe style system that
+[00:46] develop a recipe style system that transforms one source into multiple
+[00:48] transforms one source into multiple cinematic moods.
+[00:50] cinematic moods. Because the branches are built in
+[00:51] Because the branches are built in parallel, the workflow allows you to
+[00:53] parallel, the workflow allows you to quickly compare different looks and
+[00:55] quickly compare different looks and select the most suitable tone for
+[00:56] select the most suitable tone for commercial projects such as lookbooks
+[00:59] commercial projects such as lookbooks and music videos.
+[01:00] and music videos. Now, we'll go through each branch
+[01:02] Now, we'll go through each branch step-by-step [music] and analyze how the
+[01:04] step-by-step [music] and analyze how the film mood is constructed at the node
+[01:05] film mood is constructed at the node level.
+[01:10] The system begins with a movie file in
+[01:12] The system begins with a movie file in node. This node loads the original video
+[01:14] node. This node loads the original video source that will serve as the foundation
+[01:16] source that will serve as the foundation for all subsequent color grading
+[01:18] for all subsequent color grading branches.
+[01:19] branches. At this stage, no color manipulation or
+[01:22] At this stage, no color manipulation or stylistic processing is applied.
+[01:24] stylistic processing is applied. Maintaining a clean and neutral input is
+[01:26] Maintaining a clean and neutral input is important since every film look will be
+[01:28] important since every film look will be built on top of this base signal.
+[01:31] built on top of this base signal. Rather than being just a media loader,
+[01:32] Rather than being just a media loader, the movie file in functions as the
+[01:34] the movie file in functions as the reference source for the entire film
+[01:36] reference source for the entire film recipe system.
+[01:43] The first step of this branch is a level
+[01:45] The first step of this branch is a level [music] top.
+[01:46] [music] top. At this stage, the overall exposure and
+[01:48] At this stage, the overall exposure and tonal balance of the source are adjusted
+[01:50] tonal balance of the source are adjusted to prepare the image for bloom and
+[01:52] to prepare the image for bloom and overexposure.
+[01:54] overexposure. Brightness is increased to lift the
+[01:55] Brightness is increased to lift the overall luminance, while gamma is
+[01:57] overall luminance, while gamma is adjusted to soften and expand the
+[01:59] adjusted to soften and expand the midtones.
+[02:00] midtones. Contrast is kept relatively controlled
+[02:02] Contrast is kept relatively controlled to allow highlights to roll off smoothly
+[02:04] to allow highlights to roll off smoothly instead of clipping harshly.
+[02:07] instead of clipping harshly. The purpose of this step is not simply
+[02:08] The purpose of this step is not simply to make the image brighter, but to
+[02:10] to make the image brighter, but to expand the highlight range so that light
+[02:12] expand the highlight range so that light can naturally spread in the following
+[02:13] can naturally spread in the following bloom process.
+[02:15] bloom process. In other words, the level top
+[02:16] In other words, the level top establishes the exposure foundation that
+[02:18] establishes the exposure foundation that defines the density and softness of the
+[02:20] defines the density and softness of the dream bloom look.
+[02:30] The next step is a threshold top.
+[02:32] The next step is a threshold top. This node isolates the brighter areas of
+[02:34] This node isolates the brighter areas of the image by selecting pixels above a
+[02:36] the image by selecting pixels above a defined luminance level.
+[02:38] defined luminance level. These extracted highlights will later
+[02:39] These extracted highlights will later serve as the foundation for the bloom
+[02:41] serve as the foundation for the bloom effect.
+[02:41] effect. &gt;&gt; [music]
+[02:42] &gt;&gt; [music] &gt;&gt; By adjusting the threshold value, you
+[02:44] &gt;&gt; By adjusting the threshold value, you control how much of the image is
+[02:45] control how much of the image is considered light.
+[02:47] considered light. A lower value expands the selected
+[02:48] A lower value expands the selected region, while a higher value restricts
+[02:50] region, while a higher value restricts it to only the strongest highlights.
+[02:53] it to only the strongest highlights. The key idea here is to avoid applying
+[02:54] The key idea here is to avoid applying bloom uniformly across the frame.
+[02:57] bloom uniformly across the frame. Instead, bloom is selectively driven by
+[02:59] Instead, bloom is selectively driven by the natural highlight areas of the
+[03:00] the natural highlight areas of the image.
+[03:01] image. In this [music] branch, the threshold
+[03:03] In this [music] branch, the threshold top defines the spatial distribution of
+[03:05] top defines the spatial distribution of light, shaping how the bloom will expand
+[03:07] light, shaping how the bloom will expand in the next stages.
+[03:21] The next step is a blur top.
+[03:23] The next step is a blur top. After isolating the highlights with the
+[03:25] After isolating the highlights with the threshold node, blur is applied to those
+[03:27] threshold node, blur is applied to those extracted areas to simulate light
+[03:29] extracted areas to simulate light diffusion.
+[03:30] diffusion. This is the core stage where the bloom
+[03:32] This is the core stage where the bloom effect begins to visually form.
+[03:34] effect begins to visually form. Increasing the filter size expands the
+[03:36] Increasing the filter size expands the spread of light and enhances the dreamy
+[03:38] spread of light and enhances the dreamy atmosphere.
+[03:39] atmosphere. Reducing it keeps the glow tighter and
+[03:41] Reducing it keeps the glow tighter and more controlled. The key point is that
+[03:43] more controlled. The key point is that the blur is applied only to the
+[03:45] the blur is applied only to the highlight mask, not the entire image.
+[03:47] highlight mask, not the entire image. This prevents the frame from becoming
+[03:49] This prevents the frame from becoming globally soft while allowing light to
+[03:51] globally soft while allowing light to naturally diffuse outward.
+[03:56] The next step is a composite top.
+[03:58] The next step is a composite top. In this node, the blurred highlight
+[04:00] In this node, the blurred highlight layer is merged back with the original
+[04:02] layer is merged back with the original image.
+[04:03] image. The operation is set to screen, which
+[04:05] The operation is set to screen, which preserves darker areas while naturally
+[04:07] preserves darker areas while naturally brightening the highlights.
+[04:09] brightening the highlights. Unlike a simple add operation, screen
+[04:11] Unlike a simple add operation, screen blending prevents harsh clipping and
+[04:13] blending prevents harsh clipping and produces a softer light expansion.
+[04:16] produces a softer light expansion. This creates a bloom effect that feels
+[04:17] This creates a bloom effect that feels more physically diffused rather than
+[04:19] more physically diffused rather than digitally overlaid.
+[04:21] digitally overlaid. The key here is that the bloom layer
+[04:23] The key here is that the bloom layer behaves like added light energy rather
+[04:25] behaves like added light energy rather than an opaque layer covering the image.
+[04:28] than an opaque layer covering the image. This maintains underlying detail while
+[04:29] This maintains underlying detail while introducing a dreamy atmospheric glow.
+[04:40] The final step in this branch is a bloom
+[04:42] The final step in this branch is a bloom top.
+[04:43] top. While the previous threshold, blur, and
+[04:45] While the previous threshold, blur, and composite stages establish the core
+[04:47] composite stages establish the core diffusion structure,
+[04:48] diffusion structure, the bloom node refines and enhances that
+[04:50] the bloom node refines and enhances that effect in a more cohesive way.
+[04:52] effect in a more cohesive way. By adjusting bloom threshold and
+[04:54] By adjusting bloom threshold and intensity, you can precisely control how
+[04:56] intensity, you can precisely control how much light spreads and how strong the
+[04:58] much light spreads and how strong the glow appears.
+[05:00] glow appears. The min and max bloom radius parameters
+[05:02] The min and max bloom radius parameters are especially important for defining
+[05:03] are especially important for defining the spatial range of diffusion and
+[05:05] the spatial range of diffusion and reinforcing the dreamy atmosphere.
+[05:08] reinforcing the dreamy atmosphere. The goal here is not simply to increase
+[05:09] The goal here is not simply to increase brightness, but to create a sense of
+[05:11] brightness, but to create a sense of light density that feels naturally
+[05:13] light density that feels naturally integrated within the frame.
+[05:15] integrated within the frame. In this branch, the bloom top acts as
+[05:17] In this branch, the bloom top acts as the final refinement stage,
+[05:18] the final refinement stage, &gt;&gt; [music]
+[05:19] &gt;&gt; [music] &gt;&gt; balancing overall luminosity and
+[05:20] &gt;&gt; balancing overall luminosity and unifying the dream bloom aesthetic.
+[05:34] This stage uses an add top to merge the
+[05:36] This stage uses an add top to merge the bloom processed layer back with the
+[05:38] bloom processed layer back with the original image once more.
+[05:40] original image once more. Rather than simply preserving the
+[05:41] Rather than simply preserving the previous diffusion, the add operation
+[05:44] previous diffusion, the add operation reinforces the light energy by directly
+[05:46] reinforces the light energy by directly accumulating brightness onto the base
+[05:48] accumulating brightness onto the base signal.
+[05:50] signal. Because add blending emphasizes luminous
+[05:52] Because add blending emphasizes luminous areas, it plays a critical role in
+[05:54] areas, it plays a critical role in controlling the perceived intensity of
+[05:56] controlling the perceived intensity of overexposure within the dream bloom
+[05:58] overexposure within the dream bloom aesthetic.
+[06:27] At this stage, [music] a noise top is
+[06:29] At this stage, [music] a noise top is introduced to add film texture.
+[06:31] introduced to add film texture. After building the bloom and
+[06:32] After building the bloom and overexposure structure, subtle grain is
+[06:34] overexposure structure, subtle grain is applied to reduce the overly clean
+[06:36] applied to reduce the overly clean digital appearance of the image.
+[06:38] digital appearance of the image. The noise functions as controlled
+[06:40] The noise functions as controlled luminance variation rather than random
+[06:42] luminance variation rather than random distortion, simulating the organic grain
+[06:44] distortion, simulating the organic grain found in analog film.
+[06:46] found in analog film. By adjusting input scale and noise
+[06:48] By adjusting input scale and noise scale, you can control the size and
+[06:50] scale, you can control the size and density of the grain.
+[06:52] density of the grain. Depending on the blending method, the
+[06:54] Depending on the blending method, the texture can be integrated softly without
+[06:56] texture can be integrated softly without overwhelming the highlights.
+[07:39] At this stage, a level top is used after
+[07:41] At this stage, a level top is used after the mono conversion to refine the tonal
+[07:43] the mono conversion to refine the tonal structure of the black and white image.
+[07:46] structure of the black and white image. Simply removing color is not enough to
+[07:48] Simply removing color is not enough to achieve a cinematic monochrome look.
+[07:50] achieve a cinematic monochrome look. Brightness, gamma, and contrast must be
+[07:53] Brightness, gamma, and contrast must be carefully adjusted to reshape the
+[07:55] carefully adjusted to reshape the luminance distribution.
+[07:57] luminance distribution. Brightness defines the overall exposure
+[07:59] Brightness defines the overall exposure baseline, while gamma controls midtone
+[08:01] baseline, while gamma controls midtone density and perceived depth.
+[08:03] density and perceived depth. Contrast determines the separation
+[08:05] Contrast determines the separation between highlights and shadows and
+[08:07] between highlights and shadows and should be balanced to avoid an overly
+[08:09] should be balanced to avoid an overly harsh digital appearance.
+[08:51] This branch uses a solarized top to
+[08:53] This branch uses a solarized top to create an inversion based film effect.
+[08:55] create an inversion based film effect. Unlike a simple invert operation,
+[08:57] Unlike a simple invert operation, solarize rearranges tonal values around
+[08:59] solarize rearranges tonal values around a specific luminance threshold.
+[09:02] a specific luminance threshold. This produces a non-linear reversal of
+[09:04] This produces a non-linear reversal of highlights and shadows, similar to the
+[09:06] highlights and shadows, similar to the tonal distortions seen in analog film
+[09:07] tonal distortions seen in analog film development.
+[09:09] development. After structuring the monochrome tones
+[09:11] After structuring the monochrome tones with mono and level, applying solarize
+[09:13] with mono and level, applying solarize enhances contrast in a more dramatic and
+[09:15] enhances contrast in a more dramatic and unconventional way.
+[09:16] unconventional way. The image retains its structure while
+[09:18] The image retains its structure while introducing a surreal visual tension.
+[09:56] &gt;&gt; This branch begins with a level top to
+[09:57] &gt;&gt; This branch begins with a level top to establish the exposure foundation for
+[09:59] establish the exposure foundation for the red film look.
+[10:01] the red film look. Brightness and gamma are adjusted to
+[10:03] Brightness and gamma are adjusted to create a tonal structure that allows the
+[10:05] create a tonal structure that allows the upcoming red tint to integrate naturally
+[10:07] upcoming red tint to integrate naturally into the image.
+[10:13] At this stage, a threshold top is used
+[10:15] At this stage, a threshold top is used to isolate brighter regions of the
+[10:16] to isolate brighter regions of the image. Instead of applying the red tone
+[10:19] image. Instead of applying the red tone uniformly across the frame, this step
+[10:21] uniformly across the frame, this step creates a luminance mask so that the
+[10:23] creates a luminance mask so that the color interacts primarily with areas of
+[10:25] color interacts primarily with areas of higher light intensity.
+[10:27] higher light intensity. By adjusting the threshold value, you
+[10:28] By adjusting the threshold value, you define the luminance range where the red
+[10:30] define the luminance range where the red tint will be active.
+[10:32] tint will be active. Lower values expand the affected area,
+[10:34] Lower values expand the affected area, while higher values restrict the effect
+[10:36] while higher values restrict the effect to stronger highlights.
+[10:54] Next, a lookup top is used in
+[10:56] Next, a lookup top is used in combination with a ramp to remap
+[10:57] combination with a ramp to remap luminance values into color.
+[11:00] luminance values into color. Based on the threshold mask, the lookup
+[11:02] Based on the threshold mask, the lookup node converts pixel brightness into a
+[11:03] node converts pixel brightness into a defined color gradient.
+[11:06] defined color gradient. The ramp serves as the color reference,
+[11:08] The ramp serves as the color reference, typically centered around red tones for
+[11:09] typically centered around red tones for this film aesthetic. Unlike simple
+[11:12] this film aesthetic. Unlike simple multiply or overlay blending, this
+[11:14] multiply or overlay blending, this approach remaps tonal information
+[11:16] approach remaps tonal information directly into chromatic space.
+[11:18] directly into chromatic space. Highlights receive stronger red
+[11:19] Highlights receive stronger red intensity, midtones transition smoothly,
+[11:22] intensity, midtones transition smoothly, &gt;&gt; [music]
+[11:22] &gt;&gt; [music] &gt;&gt; and darker areas remain less affected.
+[11:25] &gt;&gt; and darker areas remain less affected. The key idea is not to overlay red, but
+[11:27] The key idea is not to overlay red, but to translate light intensity into color
+[11:29] to translate light intensity into color response.
+[12:12] &gt;&gt; Next, a blur top is applied to diffuse
+[12:15] &gt;&gt; Next, a blur top is applied to diffuse the red tones generated by the lookup
+[12:16] the red tones generated by the lookup node.
+[12:17] node. After luminance has been remapped into
+[12:19] After luminance has been remapped into red color, the result is still
+[12:21] red color, the result is still relatively defined.
+[12:22] relatively defined. By applying blur, the red regions expand
+[12:25] By applying blur, the red regions expand outward, simulating the light bleed
+[12:26] outward, simulating the light bleed characteristic of analog film burn.
+[12:29] characteristic of analog film burn. Adjusting the filter size controls
+[12:31] Adjusting the filter size controls [music] the radius and softness of the
+[12:32] [music] the radius and softness of the red diffusion.
+[12:34] red diffusion. Larger values create a wider spread and
+[12:36] Larger values create a wider spread and enhance the atmospheric quality of the
+[12:37] enhance the atmospheric quality of the effect.
+[12:45] Next, a composite top is used to merge
+[12:47] Next, a composite top is used to merge the original footage with the blurred
+[12:49] the original footage with the blurred red film layer.
+[12:51] red film layer. The composite operation is set to
+[12:52] The composite operation is set to screen, which brightens the image by
+[12:54] screen, which brightens the image by emphasizing lighter values while
+[12:56] emphasizing lighter values while preserving darker areas.
+[12:58] preserving darker areas. This blending mode is ideal for
+[12:59] This blending mode is ideal for simulating film burn behavior, where
+[13:01] simulating film burn behavior, where light leaks primarily affect highlights.
+[13:04] light leaks primarily affect highlights. The blurred red tones are now layered
+[13:06] The blurred red tones are now layered over the source image, allowing the
+[13:07] over the source image, allowing the diffusion to behave like optical light
+[13:09] diffusion to behave like optical light bleed rather than a simple color
+[13:11] bleed rather than a simple color overlay.
+[13:50] &gt;&gt; At this stage, a ramp top is introduced
+[13:53] &gt;&gt; At this stage, a ramp top is introduced to create a controlled color gradient
+[13:55] to create a controlled color gradient layer, which is then blended using a
+[13:56] layer, which is then blended using a composite top set to soft light.
+[13:59] composite top set to soft light. The ramp is not simply adding color, it
+[14:01] The ramp is not simply adding color, it defines spatial color density across the
+[14:03] defines spatial color density across the frame. This allows the red film effect
+[14:05] frame. This allows the red film effect to feel directional and atmospheric,
+[14:08] to feel directional and atmospheric, rather than evenly distributed.
+[14:10] rather than evenly distributed. The soft light blending mode produces a
+[14:12] The soft light blending mode produces a more subtle and filmic response compared
+[14:14] more subtle and filmic response compared to screen.
+[14:15] to screen. It preserves luminance structure while
+[14:17] It preserves luminance structure while gently enhancing color depth and
+[14:18] gently enhancing color depth and contrast.
+[14:20] contrast. The goal here is not to intensify red,
+[14:22] The goal here is not to intensify red, but to simulate the sensation of dye
+[14:24] but to simulate the sensation of dye interacting with the film surface.
+[14:26] interacting with the film surface. As a result, the red bleed evolves into
+[14:28] As a result, the red bleed evolves into a more organic, emulsion-like color
+[14:30] a more organic, emulsion-like color response within the [music] image.
+[15:18] Next, a level top is applied to the ramp
+[15:20] Next, a level top is applied to the ramp to refine its luminance range and
+[15:22] to refine its luminance range and contrast. While the ramp defines the
+[15:24] contrast. While the ramp defines the spatial color density of the red film
+[15:26] spatial color density of the red film effect, its raw output may appear either
+[15:28] effect, its raw output may appear either too intense or too flat. By adjusting
+[15:31] too intense or too flat. By adjusting black level, gamma, [music] and
+[15:33] black level, gamma, [music] and contrast, we precisely control the
+[15:35] contrast, we precisely control the density and spread of the red tones.
+[15:46] Next, a final level top is used to
+[15:48] Next, a final level top is used to rebalance the overall brightness and
+[15:50] rebalance the overall brightness and contrast of the red film branch.
+[15:52] contrast of the red film branch. While the previous steps focused on
+[15:54] While the previous steps focused on constructing the red diffusion and color
+[15:56] constructing the red diffusion and color density, this stage stabilizes the
+[15:58] density, this stage stabilizes the completed image within a cohesive tonal
+[16:00] completed image within a cohesive tonal system.
+[17:11] At this point, all four branches are
+[17:13] At this point, all four branches are fully constructed as independent film
+[17:15] fully constructed as independent film mood systems.
+[17:17] mood systems. The top left represents a bloom driven
+[17:19] The top left represents a bloom driven vintage cinematic tone. The top right
+[17:21] vintage cinematic tone. The top right emphasizes contrast and texture in a
+[17:24] emphasizes contrast and texture in a black and white film aesthetic. The
+[17:26] black and white film aesthetic. The bottom left explores a solarize based
+[17:28] bottom left explores a solarize based inverted film response, and the bottom
+[17:30] inverted film response, and the bottom right integrates red bleed and film burn
+[17:32] right integrates red bleed and film burn for an analog color atmosphere.
+[17:34] for an analog color atmosphere. The core idea of the system is not
+[17:36] The core idea of the system is not simply creating four effects, but
+[17:38] simply creating four effects, but designing four distinct film response
+[17:39] designing four distinct film response structures from a single source input.
+[17:43] structures from a single source input. Although each branch begins from the
+[17:44] Although each branch begins from the same footage, variations in luminance
+[17:46] same footage, variations in luminance interpretation, color remapping,
+[17:49] interpretation, color remapping, diffusion strategy, and blending [music]
+[17:50] diffusion strategy, and blending [music] mode result in completely different
+[17:52] mode result in completely different emotional outputs. This structure can
+[17:55] emotional outputs. This structure can function as a flexible color recipe
+[17:57] function as a flexible color recipe system for lookbooks, music videos,
+[17:59] system for lookbooks, music videos, &gt;&gt; [music]
+[17:59] &gt;&gt; [music] &gt;&gt; and brand promotional content, allowing
+[18:01] &gt;&gt; and brand promotional content, allowing fast mood comparison and selection.
+[18:04] fast mood comparison and selection. Ultimately, the focus is not the effect
+[18:06] Ultimately, the focus is not the effect itself, but how light and color are
+[18:08] itself, but how light and color are engineered to respond within the image.
+[18:11] engineered to respond within the image. With this system, you now have a
+[18:12] With this system, you now have a framework for generating multiple film
+[18:14] framework for generating multiple film aesthetics from a single video source.
+[18:17] aesthetics from a single video source. Today, we built a color grading system
+[18:20] Today, we built a color grading system that generates four distinct [music]
+[18:21] that generates four distinct [music] film moods from a single video source.
+[18:24] film moods from a single video source. You can use this structure as it is, or
+[18:26] You can use this structure as it is, or extend it further by developing your own
+[18:28] extend it further by developing your own color interpretation and diffusion
+[18:29] color interpretation and diffusion logic.
+[18:31] logic. Ultimately, what matters is not the
+[18:33] Ultimately, what matters is not the specific node combination, but how you
+[18:35] specific node combination, but how you design the interaction between light and
+[18:37] design the interaction between light and color.
+[18:38] color. I hope this tutorial becomes a starting
+[18:40] I hope this tutorial becomes a starting point for experimenting with new visual
+[18:42] point for experimenting with new visual moods in your lookbooks, music videos,
+[18:44] moods in your lookbooks, music videos, and commercial projects.
+[18:46] and commercial projects. The project files are available on
+[18:47] The project files are available on Patreon if you'd like to explore the
+[18:49] Patreon if you'd like to explore the structure in detail and adapt it to your
+[18:51] structure in detail and adapt it to your own workflow.
+[18:53] own workflow. Thank you for watching. This was Xtel.
+[19:59] &gt;&gt; Mhm.

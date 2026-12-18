@@ -1,0 +1,190 @@
+# Vintage Grain [TOUCHDESIGNER TUTORIAL]
+# Xtal · https://www.youtube.com/watch?v=j1YEivd1ISI · 16 min
+
+[00:09] Hello, this is Xtal. In this tutorial,
+[00:13] Hello, this is Xtal. In this tutorial, we'll be creating a vintage grain FX in
+[00:15] we'll be creating a vintage grain FX in Touch Designer. This walkthrough focuses
+[00:18] Touch Designer. This walkthrough focuses on simulating analog film grain through
+[00:20] on simulating analog film grain through procedural generation and compositing
+[00:22] procedural generation and compositing techniques. The main focus areas are
+[00:25] techniques. The main focus areas are signal layering, noise modulation, and
+[00:27] signal layering, noise modulation, and feedback integration. From input
+[00:30] feedback integration. From input normalization and contrast shaping to
+[00:32] normalization and contrast shaping to additive noise blending and final
+[00:34] additive noise blending and final post-processing, we'll analyze how each
+[00:36] post-processing, we'll analyze how each node contributes to the overall
+[00:37] node contributes to the overall structure while building the effect step
+[00:39] structure while building the effect step by step. Let's get started.
+[00:50] Start by importing the base footage
+[00:52] Start by importing the base footage using a movie file in top. This node
+[00:54] using a movie file in top. This node will serve as the primary input for the
+[00:56] will serve as the primary input for the entire grain composition.
+[01:05] Connect the movie file in top to an
+[01:07] Connect the movie file in top to an intop. This connection establishes the
+[01:10] intop. This connection establishes the input interface for the network,
+[01:11] input interface for the network, allowing the video stream to be accessed
+[01:13] allowing the video stream to be accessed from a parent component or reused inside
+[01:16] from a parent component or reused inside other operator structures.
+[01:20] [Music]
+[01:37] Add a noise top and connect it to the
+[01:39] Add a noise top and connect it to the previous input chain. This node
+[01:41] previous input chain. This node generates the base procedural texture
+[01:43] generates the base procedural texture that will later define the intensity and
+[01:45] that will later define the intensity and pattern of the grain effect. Keeping the
+[01:48] pattern of the grain effect. Keeping the global resolution consistent prevents
+[01:50] global resolution consistent prevents sampling errors and maintains uniform
+[01:52] sampling errors and maintains uniform pixel distribution during feedback and
+[01:54] pixel distribution during feedback and composite operations.
+[02:21] Adjust the noise top parameters to
+[02:23] Adjust the noise top parameters to refine the base grain texture. Set the
+[02:26] refine the base grain texture. Set the type to simplex 3D for higher quality
+[02:28] type to simplex 3D for higher quality noise generation and optimize GPU
+[02:31] noise generation and optimize GPU performance. At this stage, focus on
+[02:34] performance. At this stage, focus on achieving a balanced noise structure
+[02:35] achieving a balanced noise structure with clear tonal variation and
+[02:37] with clear tonal variation and consistent spatial distribution.
+[03:24] To introduce motion into the noise,
+[03:26] To introduce motion into the noise, animate the translate Z parameter inside
+[03:28] animate the translate Z parameter inside the noise top. This continuously offsets
+[03:31] the noise top. This continuously offsets the 3D noise field over time, producing
+[03:33] the 3D noise field over time, producing a smooth evolving pattern rather than a
+[03:36] a smooth evolving pattern rather than a static texture.
+[04:20] [Music]
+[04:26] Connect the noise to a bloom to refine
+[04:29] Connect the noise to a bloom to refine the tonal balance and add controlled
+[04:31] the tonal balance and add controlled diffusion to the brighter regions of the
+[04:33] diffusion to the brighter regions of the noise. The bloom amplifies highlights
+[04:36] noise. The bloom amplifies highlights and softens transitions between
+[04:37] and softens transitions between luminance levels, creating a smoother
+[04:40] luminance levels, creating a smoother and more filmike grain distribution.
+[05:39] Insert a function after the bloom output
+[05:41] Insert a function after the bloom output to refine the tonal response of the
+[05:43] to refine the tonal response of the noise texture. This node is used to
+[05:45] noise texture. This node is used to apply mathematical operations such as
+[05:47] apply mathematical operations such as exponentiation and scaling to adjust
+[05:50] exponentiation and scaling to adjust contrast, luminance distribution, and
+[05:53] contrast, luminance distribution, and signal response range. This operation
+[05:55] signal response range. This operation helps normalize the noise signal,
+[05:57] helps normalize the noise signal, reducing flat areas while amplifying
+[05:59] reducing flat areas while amplifying fine variations in brightness. It
+[06:02] fine variations in brightness. It ensures that when the grain texture is
+[06:04] ensures that when the grain texture is later composited over footage, it
+[06:06] later composited over footage, it contributes consistent tonal density
+[06:08] contributes consistent tonal density across the entire frame. In summary,
+[06:11] across the entire frame. In summary, this step defines the optical dynamic
+[06:13] this step defines the optical dynamic range of the procedural noise before
+[06:15] range of the procedural noise before merging it with the video source.
+[06:42] Connect the processed function top
+[06:43] Connect the processed function top output and the original video input into
+[06:46] output and the original video input into an adtop to merge both layers. The adtop
+[06:50] an adtop to merge both layers. The adtop performs pixel-wise addition, combining
+[06:52] performs pixel-wise addition, combining the luminance data of the noise with the
+[06:54] the luminance data of the noise with the underlying footage. This effectively
+[06:56] underlying footage. This effectively embeds the procedural grain pattern into
+[06:58] embeds the procedural grain pattern into the image while preserving the base
+[07:00] the image while preserving the base color and exposure of the source.
+[07:20] [Music]
+[07:28] Add a level after the compositing stage
+[07:30] Add a level after the compositing stage to fine-tune the overall tonal response
+[07:32] to fine-tune the overall tonal response and control the transparency of the
+[07:34] and control the transparency of the grain overlay.
+[07:36] grain overlay. This final step calibrates the perceived
+[07:38] This final step calibrates the perceived intensity of the procedural grain,
+[07:40] intensity of the procedural grain, ensuring it blends naturally with
+[07:42] ensuring it blends naturally with different lighting conditions in the
+[07:43] different lighting conditions in the source video.
+[07:51] Add a new noise and set the type to
+[07:53] Add a new noise and set the type to random GPU to generate high frequency
+[07:55] random GPU to generate high frequency color noise. This layer introduces
+[07:58] color noise. This layer introduces subtle chromatic variation simulating
+[08:00] subtle chromatic variation simulating the color grain found in analog film
+[08:02] the color grain found in analog film stocks. The colored noise acts as a
+[08:04] stocks. The colored noise acts as a chromatic modulation layer, blending
+[08:06] chromatic modulation layer, blending with the base grayscale grain to produce
+[08:08] with the base grayscale grain to produce a more authentic filmic texture.
+[08:41] Connect a level to the colored noise
+[08:43] Connect a level to the colored noise output to refine tonal balance and
+[08:45] output to refine tonal balance and reduce opacity for smoother integration
+[08:47] reduce opacity for smoother integration with the base footage. In this stage,
+[08:50] with the base footage. In this stage, the level is used to control the gamma,
+[08:52] the level is used to control the gamma, brightness, and opacity parameters to
+[08:55] brightness, and opacity parameters to achieve a subtle chromatic texture that
+[08:57] achieve a subtle chromatic texture that complements the primary image rather
+[08:59] complements the primary image rather than overpowering it.
+[09:34] Add a composite to prepare for the final
+[09:36] Add a composite to prepare for the final merging of all layers, including the
+[09:38] merging of all layers, including the base footage, grayscale grain, and
+[09:40] base footage, grayscale grain, and colored noise overlay.
+[09:45] Add another ad top to build the first
+[09:47] Add another ad top to build the first composite output from the existing grain
+[09:49] composite output from the existing grain footage integration. This output will
+[09:51] footage integration. This output will serve as the base layer for additional
+[09:53] serve as the base layer for additional video overlays or motion reactive
+[09:55] video overlays or motion reactive blending in the next stage.
+[10:12] Duplicate the existing node chain using
+[10:14] Duplicate the existing node chain using CRL +V to create a second independent
+[10:18] CRL +V to create a second independent structure for the new video input.
+[10:20] structure for the new video input. [Music]
+[10:47] Insert a mirror top after the function
+[10:49] Insert a mirror top after the function processed noise to introduce spatial
+[10:51] processed noise to introduce spatial symmetry and organic variation within
+[10:53] symmetry and organic variation within the noise pattern. This step helps
+[10:56] the noise pattern. This step helps transform the previously uniform
+[10:58] transform the previously uniform procedural noise into a more visually
+[11:00] procedural noise into a more visually complex structure by reflecting portions
+[11:02] complex structure by reflecting portions of the texture across the x-axis.
+[11:48] Combine the two independent noise chains
+[11:50] Combine the two independent noise chains using an ad top and connect their
+[11:52] using an ad top and connect their outputs to the pre-established
+[11:54] outputs to the pre-established composite. This stage integrates both
+[11:56] composite. This stage integrates both the primary grain layer and the
+[11:58] the primary grain layer and the secondary mirrored noise layer,
+[12:00] secondary mirrored noise layer, resulting in a more intricate visual
+[12:02] resulting in a more intricate visual texture. The goal here is to merge two
+[12:04] texture. The goal here is to merge two distinct procedural noise sources. One
+[12:07] distinct procedural noise sources. One providing structural grain modulation
+[12:09] providing structural grain modulation and the other introducing spatial
+[12:11] and the other introducing spatial variation and analog distortion.
+[12:44] Connect a null to the final AD or
+[12:46] Connect a null to the final AD or composite output to finalize the visual
+[12:48] composite output to finalize the visual stream. The null acts as a buffer node
+[12:50] stream. The null acts as a buffer node that stabilizes the output signal,
+[12:52] that stabilizes the output signal, ensuring that any downstream operations
+[12:54] ensuring that any downstream operations such as exporting, further color
+[12:56] such as exporting, further color correction, or additional compositing
+[12:58] correction, or additional compositing receive a clean and consistent image.
+[13:08] After stabilizing the composite with a
+[13:10] After stabilizing the composite with a null, apply a level to refine the tonal
+[13:12] null, apply a level to refine the tonal balance of the final output. In this
+[13:15] balance of the final output. In this step, the goal is to emulate the soft
+[13:17] step, the goal is to emulate the soft contrast curve characteristic of vintage
+[13:19] contrast curve characteristic of vintage film footage. Slightly raised midtones,
+[13:22] film footage. Slightly raised midtones, gentle highlights, and reduced shadow
+[13:24] gentle highlights, and reduced shadow density.
+[13:38] To finalize the output, connect the tone
+[13:41] To finalize the output, connect the tone corrected image in the following order.
+[13:42] corrected image in the following order. resolution out, movie file out. Through
+[13:45] resolution out, movie file out. Through this node chain, the network transitions
+[13:47] this node chain, the network transitions from a procedural compositing structure
+[13:49] from a procedural compositing structure to a productionready output system. The
+[13:52] to a productionready output system. The completed vintage grain FX can now be
+[13:54] completed vintage grain FX can now be rendered as an independent video file,
+[13:57] rendered as an independent video file, preserving both the analog texture and
+[13:59] preserving both the analog texture and the compositional fidelity of the final
+[14:01] the compositional fidelity of the final image.
+[14:45] In this tutorial, we built a complete
+[14:47] In this tutorial, we built a complete vintage grain effect system in Touch
+[14:50] vintage grain effect system in Touch Designer from input normalization to
+[14:52] Designer from input normalization to procedural noise modulation,
+[14:54] procedural noise modulation, compositing, and final export.
+[14:57] compositing, and final export. Each stage was designed to maintain
+[14:58] Each stage was designed to maintain signal integrity while adding visual
+[15:00] signal integrity while adding visual complexity, creating an authentic filmic
+[15:03] complexity, creating an authentic filmic texture that merges digital precision
+[15:05] texture that merges digital precision with analog imperfection.
+[15:08] with analog imperfection. Thank you for following this tutorial.
+[15:10] Thank you for following this tutorial. Continue experimenting with parameter
+[15:12] Continue experimenting with parameter variations and compositing techniques to
+[15:14] variations and compositing techniques to build your own unique analog inspired
+[15:16] build your own unique analog inspired looks. This is XTL and I'll see you in
+[15:19] looks. This is XTL and I'll see you in the next tutorial.

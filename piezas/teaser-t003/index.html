@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Unbounded";
+        src: url("assets/fonts/Unbounded-VariableFont_wght.ttf") format("truetype");
+        font-weight: 200 900;
+      }
+      /* Paleta Liminal (brand/ADN-VISUAL.md) */
+      :root {
+        --base: #111213;
+        --cera: #d9d3bf;
+        --gris: #9c9e99;
+        --ambar: #cb8a2c;
+        --font-display: "Unbounded", sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--base); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--base); }
+      #umbral { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      .capa { position: absolute; left: 0; width: 1080px; text-align: center; }
+      .mono {
+        font-family: var(--font-mono);
+        font-size: 28px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--gris);
+        line-height: 1.5;
+      }
+      .mono b { color: var(--cera); font-weight: 600; }
+      #cabecera { top: 300px; }
+      #banda {
+        top: 770px;
+        font-family: var(--font-display);
+        font-weight: 250;
+        font-size: 50px;
+        letter-spacing: 0.18em;
+        padding-left: 0.18em;
+        color: var(--cera);
+      }
+      #numero {
+        top: 858px;
+        font-family: var(--font-display);
+        font-weight: 200;
+        font-size: 150px;
+        letter-spacing: 0.08em;
+        padding-left: 0.08em;
+        color: var(--cera);
+      }
+      #fecha { top: 1160px; }
+      #manifiesto { top: 392px; }
+      #logo { top: 1530px; }
+      #logo img { width: 210px; filter: invert(1); mix-blend-mode: screen; opacity: 0.8; }
+      .in { opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <canvas id="umbral" class="clip" width="1080" height="1920" data-start="0" data-duration="15" data-track-index="0"></canvas>
+
+      <div id="cabecera" class="capa mono clip" data-start="1.875" data-duration="13.125" data-track-index="1">
+        <div id="cabecera-txt" class="tecleo">LIMINAL RECORDS — <b>TRANSMISSION_003</b></div>
+      </div>
+      <div id="banda" class="capa clip" data-start="3.75" data-duration="11.25" data-track-index="2">
+        <div class="in">TRANSMISSION</div>
+      </div>
+      <div id="numero" class="capa clip" data-start="5.625" data-duration="9.375" data-track-index="3">
+        <div class="in">003</div>
+      </div>
+      <div id="fecha" class="capa mono clip" data-start="9.375" data-duration="5.625" data-track-index="4">
+        <div class="tecleo"><b>ENERO 2027</b></div>
+      </div>
+      <div id="manifiesto" class="capa mono clip" data-start="11.25" data-duration="3.75" data-track-index="5">
+        <div class="in">NOT TO BE UNDERSTOOD,<br />BUT TO BE EXPERIENCED.</div>
+      </div>
+      <div id="logo" class="capa clip" data-start="11.25" data-duration="3.75" data-track-index="6" data-layout-allow-overflow>
+        <div class="in"><img src="assets/Liminal.records.logo.png" alt="Liminal Records" /></div>
+      </div>
+    </div>
+
+    <script>
+      // ---------- Shader del umbral: L1 curvas de nivel + L3 brasa + L4 grano + L5 respiración ----------
+      const DUR = 15, BAR = 1.875;
+      const canvas = document.getElementById("umbral");
+      const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false });
+      const VS = `#version 300 es
+        in vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
+      const FS = `#version 300 es
+        precision highp float;
+        out vec4 o;
+        uniform vec2 uRes; uniform float uT; uniform float uPush; uniform float uIgnite; uniform float uFade;
+        float hash(vec2 p){ vec3 p3=fract(vec3(p.xyx)*.1031); p3+=dot(p3,p3.yzx+33.33); return fract((p3.x+p3.y)*p3.z); }
+        float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+          return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+        float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<5;i++){ v+=a*noise(p); p=p*2.03+vec2(17.1,9.2); a*=.5; } return v; }
+        // Arco: rectángulo + medio círculo. Centro del arco en q=(0,0).
+        float sdArch(vec2 q){ float w=.11; float top=.02, bot=-.20;
+          vec2 r=q-vec2(0., (top+bot)*.5); vec2 d=abs(r)-vec2(w,(top-bot)*.5);
+          float box=length(max(d,0.))+min(max(d.x,d.y),0.);
+          float circ=length(q-vec2(0.,top))-w; return min(box,circ); }
+        vec3 hex(float r,float g,float b){ return vec3(r,g,b)/255.; }
+        void main(){
+          float frame=floor(uT*30.+.5);
+          vec2 weave=(vec2(hash(vec2(frame,1.)),hash(vec2(frame,7.)))-.5)*1.2;   // L4 gate weave ±0.6 px
+          vec2 fc=gl_FragCoord.xy+weave;
+          vec2 p=(fc-.5*uRes)/uRes.y;              // y: -0.5..0.5, x: -0.28..0.28
+          p/=1.+uPush;                              // push-in lento
+          vec2 q=p-vec2(0.,.08);                    // el arco algo por encima del centro
+          float sd=sdArch(q);
+          float t=uT;
+          // L1: curvas de nivel que fluyen hacia dentro del arco
+          vec2 w=vec2(fbm(q*2.2+vec2(0.,t*.03)), fbm(q*2.2+vec2(5.2,1.3)-vec2(t*.02,0.)));
+          float v=sd*34.+ (fbm(q*1.6+w*1.3)-.5)*5.5 + t*.55;   // ~34 bandas por unidad
+          float d=abs(fract(v)-.5);
+          float aa=fwidth(v)*1.2;
+          float px=(.5-d)/max(fwidth(v),1e-4);            // distancia al centro de la línea en píxeles
+          float line=1.-smoothstep(.9,2.1,px);         // línea de ~3 px con antialias
+          // las líneas se apagan lejos del arco y en los bordes
+          float near=exp(-max(sd,0.)*3.2);
+          float vig=smoothstep(.95,.2,length(p*vec2(1.25,1.)));
+          vec3 base=mix(hex(17.,18.,19.),hex(29.,40.,35.),.35*vig*(.6+.4*fbm(p*3.)));
+          vec3 musgo=hex(63.,71.,49.), liquen=hex(130.,150.,82.);
+          vec3 lc=mix(musgo,liquen,near*.85);
+          vec3 col=mix(base,lc,line*(.25+.75*near)*vig);
+          // Dentro del arco: vacío casi negro
+          float inside=1.-smoothstep(-.002,.002,sd);
+          col=mix(col,hex(11.,12.,12.),inside*.9);
+          // L3 + L5: brasa con anillos posterizados que respira (ciclo 2 compases = 3.75 s)
+          float breath=.7+.3*sin(6.2831853*t/3.75 - 1.5708);
+          vec2 e=q-vec2(0.,-.12);
+          float rad=mix(.018,.05,uIgnite);
+          float g=exp(-length(e*vec2(1.,.8))/rad)*breath*(.55+.45*uIgnite);
+          g=floor(g*6.)/6.;                         // posterizado en 6 escalones (técnica T1/T4)
+          vec3 ambar=hex(203.,138.,44.), brasa=hex(201.,89.,29.), oro=hex(217.,189.,105.);
+          vec3 warm=mix(brasa,mix(ambar,oro,step(.66,g)),step(.33,g));
+          float warmMask=inside*smoothstep(0.,.17,g);
+          // ignición: el ámbar sube desde el suelo del arco (solo dentro)
+          float rise=0.;
+          col=mix(col,warm,clamp(warmMask*g*1.4+rise*.0,0.,1.));
+          col+=brasa*rise*.25;
+          // líneas dentro del arco toman el ámbar al encenderse
+          col=mix(col,ambar*.9,line*inside*uIgnite*.55);
+          // fundido final (la brasa se mantiene)
+          col=mix(col*uFade, col, warmMask*g);
+          // L4 grano por frame
+          float gr=hash(fc+frame*17.13)-.5;
+          col+=gr*.07;
+          o=vec4(col,1.);
+        }`;
+      function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog); gl.useProgram(prog);
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const U = (n) => gl.getUniformLocation(prog, n);
+      const uRes = U("uRes"), uT = U("uT"), uPush = U("uPush"), uIgnite = U("uIgnite"), uFade = U("uFade");
+      gl.viewport(0, 0, 1080, 1920);
+
+      const sine = (x) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(Math.max(x, 0), 1));
+      function draw(t) {
+        gl.uniform2f(uRes, 1080, 1920);
+        gl.uniform1f(uT, t);
+        gl.uniform1f(uPush, 0.06 * sine(t / DUR));
+        gl.uniform1f(uIgnite, sine((t - 4 * BAR) / (2 * BAR)));
+        gl.uniform1f(uFade, 1 - 0.6 * sine((t - 7 * BAR) / BAR));
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+
+      // ---------- Timeline ----------
+      const tl = gsap.timeline({ paused: true });
+      const reloj = { t: 0 };
+      tl.to(reloj, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(reloj.t) }, 0);
+
+      // Tecleo mono: letra a letra (35 ms por carácter), luego quieto
+      function tecleo(el, start) {
+        const walk = (node) => [...node.childNodes].forEach((n) => {
+          if (n.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            [...n.textContent].forEach((ch) => { const s = document.createElement("span"); s.textContent = ch; s.style.opacity = 0; frag.appendChild(s); });
+            n.replaceWith(frag);
+          } else walk(n);
+        });
+        walk(el);
+        el.querySelectorAll("span").forEach((s, i) => tl.to(s, { opacity: 1, duration: 0.001 }, start + i * 0.035));
+      }
+      tecleo(document.querySelector("#cabecera .tecleo"), 1.875);
+      tecleo(document.querySelector("#fecha .tecleo"), 9.375);
+
+      // Fundidos (sine.inOut, sin movimiento)
+      tl.to("#banda .in", { opacity: 1, duration: 1.0, ease: "sine.inOut" }, 3.75);
+      tl.to("#numero .in", { opacity: 1, duration: 1.0, ease: "sine.inOut" }, 5.625);
+      tl.to("#manifiesto .in", { opacity: 1, duration: 0.9, ease: "sine.inOut" }, 11.25);
+      tl.to("#logo .in", { opacity: 1, duration: 1.2, ease: "sine.inOut" }, 11.6);
+      // compás 8: todo baja menos la brasa
+      tl.to(["#cabecera .tecleo", "#banda .in", "#numero .in", "#fecha .tecleo", "#manifiesto .in", "#logo .in"],
+        { opacity: 0.55, duration: BAR, ease: "sine.inOut" }, 7 * BAR);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+      draw(0);
+    </script>
+  </body>
+</html>
