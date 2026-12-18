@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "touchdesigner": { "type": "http", "url": "http://127.0.0.1:13316/mcp" },
+    "remotion": { "type": "http", "url": "https://remotion.dev/mcp" },
+    "hyperframes": { "type": "http", "url": "https://mcp.heygen.com/mcp/hyperframes/" }
+  }
+}
