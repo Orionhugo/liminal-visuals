@@ -1,6 +1,6 @@
 # Referencias de Pangea
 
-Los 35 vídeos que estudiamos, en capturas. En cada uno: **izquierda**, 5 segundos en movimiento (sin sonido); **derecha**, 12 fotogramas del vídeo entero. Pulsa una imagen para verla más grande.
+Los 35 vídeos que estudiamos, en capturas. En cada uno: **primero**, 5 segundos en movimiento (sin sonido); **después**, 12 fotogramas del vídeo entero. Pulsa una imagen para verla más grande.
 
 Originales en Instagram: [@pangea_collective](https://www.instagram.com/pangea_collective/) y [@fleiss.pangea](https://www.instagram.com/fleiss.pangea/).
 
