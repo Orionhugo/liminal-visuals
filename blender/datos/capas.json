@@ -1,0 +1,47 @@
+{
+ "brote_s": {
+  "fotogramas": 72,
+  "ancho": 432,
+  "alto": 540
+ },
+ "tulipan": {
+  "fotogramas": 73,
+  "ancho": 432,
+  "alto": 540
+ },
+ "mano_s": {
+  "fotogramas": 120,
+  "ancho": 432,
+  "alto": 540
+ },
+ "baileA_mov": {
+  "fotogramas": 101,
+  "ancho": 432,
+  "alto": 540
+ },
+ "baileB_mov": {
+  "fotogramas": 161,
+  "ancho": 432,
+  "alto": 540
+ },
+ "libelula_s": {
+  "fotogramas": 16,
+  "ancho": 432,
+  "alto": 540
+ },
+ "luna_s": {
+  "fotogramas": 106,
+  "ancho": 432,
+  "alto": 540
+ },
+ "puntos_s": {
+  "fotogramas": 1,
+  "ancho": 432,
+  "alto": 540
+ },
+ "diente": {
+  "fotogramas": 1,
+  "ancho": 432,
+  "alto": 540
+ }
+}

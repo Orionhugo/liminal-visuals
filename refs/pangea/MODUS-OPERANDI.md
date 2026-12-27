@@ -70,3 +70,15 @@ Método:
 | Revelado por umbral | Igual: con la luz baja solo se ve el contorno de la figura, el agua o el ciervo |
 | Sombras de bailarinas, manos | **Siluetas y sombras propias**: figura de espaldas, sombra en hormigón, animales en niebla. Nada de ojo, flor, serpientes ni masas de cuerpos |
 | Doble exposición puntual | Solo en el cruce entre dos planos, y que rimen (figura → árbol, mano → agua) |
+
+## Segunda mirada (26 dic 2026): cómo entra y se va cada cosa
+
+Visto en secuencias a 8 fotogramas por segundo (4 s) de seis vídeos: `DZGIgrUkYxw`, `Db6UBgkETSw`, `DayK9ztER94`, `DayK9zukdCI`, `Db6UCZJkd0s` y `Dga0FxsEY3D`.
+
+- **Una sola luz para la cosa y el lugar:** cuando algo crece, el fondo se hunde; cuando se va, vuelve. Nada parece puesto encima.
+- **Cambio de lado:** el mismo objeto (las manos) es claro sobre oscuro y, al subir la luz, silueta oscura sobre claro.
+- **Contorno primero, masa después**, por oleadas.
+- **Ritmo desigual:** ratos vacíos y luego golpes seguidos.
+- **Sombras en la pared:** las figuras pertenecen al edificio.
+
+Aplicado en `lab/brota-26dic/` (técnica, sin sus motivos ni su naranja).

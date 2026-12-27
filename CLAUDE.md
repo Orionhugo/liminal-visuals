@@ -49,6 +49,9 @@ Para una imagen fija (post, portada): mismo flujo, `snapshot --at <t>` del frame
 - **Instalado desde fuentes oficiales:** plugin `hyperframes@hyperframes` 0.10.49 (GitHub heygen-com/hyperframes, scope proyecto; las skills antiguas están en `.claude/skills-respaldo-2026-12-18/`), Remotion 4.0.550 (npm) + skills `remotion-*`, MCP `remotion` (https://remotion.dev/mcp: solo licencias) y MCP `hyperframes` (https://mcp.heygen.com/mcp/hyperframes/: nube de HeyGen; Hugo tiene que autenticarse con `/mcp`; subir material o renderizar ahí, solo con su OK por pieza).
 - **Permisos sin preguntar:** `.claude/settings.local.json` (web, navegador, TD, lectura de Drive/Figma, Canva para generar, comandos del flujo de vídeo).
 
+## Blender (27 dic 2026)
+Para trabajar en Blender: lee primero `blender/CONTEXTO.md` (vídeos, capas sueltas con transparencia, datos de la escena y del groove, y lo que Hugo quiere).
+
 ## Reglas
 - **Privacidad**: no enviar la "usage note" ni `events`/`usage` de HyperFrames, y no usar `share`, `publish`, `cloud render` ni subir nada fuera sin el OK de Hugo.
 - Nada se publica en redes desde aquí. Se entrega el archivo; publica Hugo.

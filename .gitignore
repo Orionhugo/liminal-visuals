@@ -28,3 +28,16 @@ touchdesigner/NewProject*.toe
 .claude/settings.local.json
 .claude/skills-respaldo-*/
 respaldo/
+
+# Vídeos para trabajar en Blender desde otro PC (Hugo, 27 dic 2026). Repositorio privado.
+!blender/videos/*.mp4
+blender/renders/
+*.blend1
+
+# Laboratorio: solo viaja el código de raiz-26dic
+lab/*
+!lab/raiz-26dic/
+lab/raiz-26dic/*
+!lab/raiz-26dic/*.py
+!lab/raiz-26dic/*.sh
+!lab/raiz-26dic/*.cube
